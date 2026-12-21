@@ -1,0 +1,60 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font: var(--weight-regular) var(--size-body) / var(--leading-body) var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+:where(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+
+:where(h1, h2) {
+  font-size: var(--size-heading);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+:where(code, kbd, samp) {
+  font: var(--size-label) / var(--leading-label) var(--font-label);
+}
+
+:where(img, video, svg) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+:where(input, textarea, button, select) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(a) {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

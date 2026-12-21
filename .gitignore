@@ -15,6 +15,7 @@ out/
 build/
 dist/
 .next-cache/
+next-env.d.ts
 
 # Environment variables and secrets
 .env
@@ -22,13 +23,19 @@ dist/
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+.npmrc
 
 # Testing and visual review artifacts
 coverage/
 playwright-report/
-playwright/.cache/
+**/playwright/.cache/
 test-results/
 review-screenshots/
+**/artifacts/review/
+blob-report/
+**/playwright/.auth/
 
 # Cache and temporary files
 .cache/

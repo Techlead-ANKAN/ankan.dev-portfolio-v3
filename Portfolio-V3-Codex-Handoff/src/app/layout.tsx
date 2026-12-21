@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { site } from "../content/site";
+import "@fontsource-variable/inter";
+import "../content/theme.css";
+import "./globals.css";
+import styles from "./layout.module.css";
+
+export const metadata: Metadata = {
+  title: site.title,
+  description: site.description,
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang={site.language}>
+      <body>
+        <a className={styles.skip} href="#main">{site.labels.skip}</a>
+        <main id="main" tabIndex={-1} className={styles.main}>
+          {children}
+        </main>
+      </body>
+    </html>
+  );
+}

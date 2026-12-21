@@ -1,0 +1,23 @@
+.skip {
+  position: fixed;
+  z-index: 1;
+  inset-block-start: var(--space-sm);
+  inset-inline-start: var(--gutter);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--background);
+  color: var(--foreground);
+  border: var(--hairline);
+  border-radius: var(--radius);
+}
+
+.skip:not(:focus) {
+  transform: translateY(calc(-100% - var(--space-sm) - 1rem));
+}
+
+.main {
+  min-block-size: 100svh;
+}
+
+.main:focus-visible {
+  outline-offset: -0.25rem;
+}

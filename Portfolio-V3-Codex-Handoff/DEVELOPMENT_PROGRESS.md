@@ -1,6 +1,6 @@
 # Development progress · Portfolio V3
 
-**21 December 2026 · Milestone 0 ready for owner review.** The workspace audit is verified with all 29 indexed assets present. The application is uninitialized. Stop here. Start only the milestone explicitly assigned by the owner. The original starter prompt through Home is historical.
+**21 December 2026 · Milestone 1A · Ready for review.** Milestone 0 approved. Checkpoints A, B and C verified. No portfolio sections implemented. Stop for owner review. Only after explicit 1B approval, check the original stack artwork against the three Home references before replacing the temporary title.
 
 ## Milestone register
 
@@ -8,8 +8,8 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 
 | Milestone | Status | Completed | Remaining | Files changed | Verification | Known issues | Next action or resume point |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 · Workspace audit | Ready for review | Workspace, Git, tools, content, media map and planning | Owner review only | DEVELOPMENT_PROGRESS.md, AI_HANDOVER.md | 7/7 tests, 29/29 references, manual inspection below | Standalone assets and conflicting copy below | Stop. If interrupted, check the final session record and report findings. |
-| 1A · Foundation and design system | Pending | None | Static configuration, scripts, fonts, theme, responsive grid and checks | None | Not run | Nonempty app root, private Reference folder in Git scope, font sourcing | Recheck scoped status and manifest, then configure the documented stack in place without overwriting the handoff. |
+| 0 · Workspace audit | Verified and approved | Workspace, Git, tools, media map and content | None | DEVELOPMENT_PROGRESS.md, AI_HANDOVER.md | 29/29 references and 7/7 tests | Later artwork and copy decisions below | Preserve the audit as history |
+| 1A · Foundation and design system | Ready for review | A static foundation, B design system, C layout and browser verification | Owner review and manual Git decision only | See 1A checkpoint paths below and both tracking files | 29/29 references, 7/7 content tests, lint, typecheck, static build and 10/10 Chromium tests passed | No 1A blocker. Standalone stack artwork remains unresolved for 1B | Stop for owner review. Only after explicit 1B approval, check the original stack artwork against the three Home references before replacing the temporary title. |
 | 1B · Homepage and layered illustration | Pending | None | Bind Home, responsive name, CTA, plates, labels and leaders | None | Not run | Stack original absent | Compare the three Home PNGs and verify artwork source against the four ordered labels. |
 | 1C · Navigation and homepage verification | Pending | None | Shared ruler, anchors, history, CTA, keyboard, captures and Home review | None | Not run | Mobile Contact variant, later sections pending | Map site.navigation to six IDs and check marker alignment at all targets. Use only temporary local destinations until sections exist. |
 | 2A · About | Pending | None | Photo, location, bio, education and captures | None | Not run | Original photo absent | Verify bridge photo and crops against About PNGs and about.ts. |
@@ -24,6 +24,36 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | 5B · Responsive refinement | Pending | None | Target captures, intermediate widths, zoom, keyboard, safe areas and long pages | None | Not run | Contact interpolation, long-page overflow | Capture at 390×844, 1440×900 and 2560×1440 at 100% and scale 1, then check 320, 768 and 1024 widths. |
 | 6 · Complete QA and optimization | Pending | None | Lint, types, content, browser, static build, routes, motion, accessibility and performance | None | Not run | Requires implemented app and verified content | Run the acceptance suite and serve the export locally for direct-link and failure checks. |
 | 7 · Production preparation | Pending | None | Review metadata, privacy, rights, export, hosting, smoke-test and rollback plan | None | Not run | Host and release authorization unspecified | Review verified output and target with owner. Stop before push or deployment unless explicitly authorized. |
+
+## Milestone 1A foundation and design system
+
+### A · Verified repository and application foundation
+
+- Owner approved Milestone 0. Started from clean `master` at `413bc70`, tracking `origin/master`. `git rev-parse --show-toplevel` returned `C:/IMPORTANT/Portfolio.Ankan.Latest`. The 0 Git snapshot below is historical. Work only inside this repository. No staging, commit, push or deployment.
+- Extended `../.gitignore` for generated types, credentials, Playwright and review paths. `git check-ignore -v` verified the existing reference and environment rules plus nested artifacts. Created `package.json`, `package-lock.json`, `tsconfig.json`, `next.config.ts`, `src/app/layout.tsx` and `src/app/page.tsx`. Configured static export, trailing slashes, unoptimized local images, strict TypeScript and a temporary title only.
+- Node 24.7.0 and npm 11.12.1. Locked Next 16.5.3, React and React DOM 19.3.1, @fontsource-variable/inter 5.3.2, TypeScript 6.0.3, @types/node 24.19.5, @types/react 19.3.4, @types/react-dom 19.3.0, ESLint 10.17.0, @eslint/js 10.0.1, @next/eslint-plugin-next 16.5.3, eslint-plugin-react-hooks 7.1.1, typescript-eslint 8.76.0, @playwright/test 1.66.1 and sirv-cli 3.0.1.
+- `node tools/check-references.mjs "../Reference"` 29/29 and `node --test tools/content.test.mjs` 7/7. Resolved npm peer conflicts with the Next preset by using the official Next plugin directly with compatible ESLint 10 plugins. No forced peer overrides. `npm ci --no-fund --prefer-offline` passed, zero reported vulnerabilities. `npm ls --depth=0` exited 0 and labels three optional lockfile entries extraneous on Windows (@img/sharp-wasm32, @emnapi/runtime and tslib), even on clean install. `npm run typecheck` and `npm run build` passed. Confirmed `out/index.html` and `out/404.html`.
+
+### B · Verified design system
+
+Reviewed Home at three sizes. Measured paper #f4f5f3 and checked ruler positions against the planned gutters. Extended `src/content/theme.css` with the approved palette, font stack, weights, fluid type and spacing, line heights, hairlines, 56ch reading width and 140rem container cap. Breakpoints at 48, 64 and 120rem. Added `src/app/globals.css` for base elements, keyboard focus and reduced motion. Updated `src/app/layout.tsx` to import the local [Inter variable package](https://fontsource.org/fonts/inter) and styles. Preserved the upstream OFL 1.1 notice in `public/licenses/Inter-OFL.txt`.
+
+`npm run build` passed. Inspected compiled CSS with Node for Inter, focus, reduced motion, gutter and paper tokens. Seven WOFF2 subsets were exported. `Get-FileHash` matched the public license to the package license. Browser checks follow in C.
+
+### C · Verified structure and responsive behavior
+
+- Updated `src/app/layout.tsx` and `src/app/page.tsx`. Added `src/app/layout.module.css`, `src/app/page.module.css`, `src/components/Container.tsx` and `src/components/Container.module.css`. The layout owns language, metadata, skip link and focusable main. The temporary test surface renders only `site.title`. Retire the temporary sample and its styles when Home is authorized. Reuse the container and avoid a second main landmark.
+- Added `eslint.config.mjs`, `playwright.config.ts` and `tests/e2e/foundation.spec.ts`. ESLint initially flagged Node globals in the supplied tools. Declared the four read-only globals for tool modules. No existing test or script was edited. The Playwright check measures the current container inside main. Keep equivalent coverage as real sections replace the title.
+- From the app root, `node tools/check-references.mjs "../Reference"` matched 29/29. `node --test tools/content.test.mjs` passed 7/7. `npm run lint` and `npm run typecheck` exited 0. `npm run build` generated static HTML for / and the error page. `npx playwright install chromium --only-shell` installed Chromium headless shell 1260. `npm run test:e2e` passed 10/10 against `out/` served by `npm run preview` on loopback port 4173. No preview left running.
+- Chromium at scale 1 verified local Inter loading, metadata, paper and ink, typography, balanced margins and zero horizontal overflow at 320, 390, 768, 1024, 1440, 1920 and 2560 pixels wide. Also verified keyboard focus transfer, reduced transitions and doubled text at 320, HTML without JavaScript, unknown-route 404 and license delivery. No homepage or cross-browser sign-off implied.
+- Inspected temporary captures in ignored `artifacts/review/1a/` named `390x844.png`, `1440x900.png` and `2560x1440.png`. Respective side gutters approximately 22, 88 and 160 px, content widths 346, 1264 and 2240 px. No reference copied into the export.
+- `git diff --check` passed. Four tracked files modified including both tracking documents, plus 15 new files. Nothing staged. No change to the parent repository. Owner will review and handle version control.
+
+### Resume after 1A
+
+Read both logs and verify Git status first. On a fresh checkout use Node 24 and `npm ci`, then install the Playwright shell if absent. Use `npm run dev` for development. Run `npm run build` before `npm run test:e2e` so tests use the current export. For manual inspection after build, run `npm run preview` at http://127.0.0.1:4173 and stop it before Playwright uses that port. No owner approval for 1B recorded.
+
+The Milestone 0 snapshot below preserves the original audit. Its repository, dependency and font findings are superseded by 1A.
 
 ## Milestone 0 · Workspace audit
 
@@ -97,3 +127,6 @@ Earlier rows describe the state at that checkpoint. The 0 recheck supersedes the
 | 21 Dec 2026 | 0 final checks | Same two tracking files | Repeated both Node checks with identical results. Verified all 16 rows, eight columns each, and local document links. Compared SHA-256 hashes for all 55 files | Only the two logs changed. No files added or removed. Git status counts unchanged | Await owner review |
 | 21 Dec 2026 | 0 recheck | DEVELOPMENT_PROGRESS.md and AI_HANDOVER.md only | Owner supplied both MP4s. `node tools/check-references.mjs "../Reference"` and `node --test tools/content.test.mjs` both exited 0 | 29/29 matched, 7/7 passed. Sampled six frames per new video. Existing 25 PNGs, Inventory MP4 and SVG unchanged by SHA-256 | Stop for owner review. Recommend 1A only on request |
 | 21 Dec 2026 | 0 Git recheck | Both tracking files | Rechecked Git root, status, tracked paths, staging and remotes after a workspace .git appeared | Workspace root now contains both folders. Reference is unignored. 57 non-Git files, only the two logs changed during recheck | Keep Reference private before future staging. Await owner review |
+| 21 Dec 2026 | 1A A | See checkpoint A and both logs | 29/29 references, 7/7 tests, npm ci, typecheck and build passed | Checkpoint A verified. | Resume at B by measuring the Home references and loading licensed Inter locally. |
+| 21 Dec 2026 | 1A B | See checkpoint B and both logs | Static build, CSS token inspection and Inter license comparison passed | Checkpoints A and B verified. | Resume at C by adding the CSS Module container and metadata around the temporary title. |
+| 21 Dec 2026 | 1A C | See checkpoint C and both logs | 29/29 references, 7/7 content tests, lint, typecheck, static build and 10/10 Chromium tests passed | Checkpoints A, B and C verified. No portfolio sections implemented. | Stop for owner review. Only after explicit 1B approval, check the original stack artwork against the three Home references before replacing the temporary title. |

@@ -1,0 +1,12 @@
+/* Temporary type sample for the foundation check. */
+.sample {
+  min-block-size: 100svh;
+  display: grid;
+  place-content: center;
+  padding-block: var(--section-padding);
+  text-align: center;
+  font-size: var(--size-body);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-body);
+  letter-spacing: normal;
+}
