@@ -1,0 +1,64 @@
+.stack {
+  position: relative;
+  inline-size: var(--plate-width);
+  container-type: inline-size;
+}
+
+.stack img,
+.leaders {
+  inline-size: 100%;
+}
+
+.leaders {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  fill: none;
+}
+
+.leaders circle {
+  fill: var(--ink);
+  stroke: white;
+  stroke-width: 3;
+}
+
+.labels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font: var(--weight-regular) clamp(0.75rem, 2.87cqw, 1.4375rem) / 1.2 var(--font-label);
+  letter-spacing: 0.05em;
+  text-rendering: geometricPrecision;
+}
+
+.labels li {
+  position: absolute;
+  inset-inline-start: 112.25%;
+  translate: 0 -50%;
+  white-space: nowrap;
+}
+
+@media (max-width: 63.999rem) {
+  .labels li {
+    inset-inline-start: 114%;
+  }
+}
+
+/* At high text zoom, let the ordered key occupy its own rows. */
+@container (width < 10rem) {
+  .leaders {
+    display: none;
+  }
+
+  .labels {
+    margin-block-start: var(--space-sm);
+  }
+
+  .labels li {
+    position: static;
+    translate: none;
+    white-space: normal;
+  }
+}

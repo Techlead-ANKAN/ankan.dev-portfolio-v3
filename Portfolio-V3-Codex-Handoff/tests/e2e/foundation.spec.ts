@@ -58,10 +58,6 @@ for (const { width, height, gutter } of viewports) {
     expect(metrics.overflow).toBe(0);
     expect(metrics.size).toBeCloseTo(15 + 0.005 * width, 1);
     expect(errors).toEqual([]);
-
-    if ([390, 1440, 2560].includes(width)) {
-      await page.screenshot({ path: `artifacts/review/1a/${width}x${height}.png`, fullPage: true });
-    }
   });
 }
 

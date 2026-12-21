@@ -1,6 +1,6 @@
 # Development progress · Portfolio V3
 
-**21 December 2026 · Milestone 1A · Ready for review.** Milestone 0 approved. Checkpoints A, B and C verified. No portfolio sections implemented. Stop for owner review. Only after explicit 1B approval, check the original stack artwork against the three Home references before replacing the temporary title.
+**21 December 2026 · Milestone 1B · Implemented and verified, owner review pending.** 1A approved at `9fa629e`. A, B and C1–C4 complete. Stop for owner review. Begin 1C only with explicit authorization. No authorization for 1C.
 
 ## Milestone register
 
@@ -9,8 +9,8 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | Milestone | Status | Completed | Remaining | Files changed | Verification | Known issues | Next action or resume point |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 · Workspace audit | Verified and approved | Workspace, Git, tools, media map and content | None | DEVELOPMENT_PROGRESS.md, AI_HANDOVER.md | 29/29 references and 7/7 tests | Later artwork and copy decisions below | Preserve the audit as history |
-| 1A · Foundation and design system | Ready for review | A static foundation, B design system, C layout and browser verification | Owner review and manual Git decision only | See 1A checkpoint paths below and both tracking files | 29/29 references, 7/7 content tests, lint, typecheck, static build and 10/10 Chromium tests passed | No 1A blocker. Standalone stack artwork remains unresolved for 1B | Stop for owner review. Only after explicit 1B approval, check the original stack artwork against the three Home references before replacing the temporary title. |
-| 1B · Homepage and layered illustration | Pending | None | Bind Home, responsive name, CTA, plates, labels and leaders | None | Not run | Stack original absent | Compare the three Home PNGs and verify artwork source against the four ordered labels. |
+| 1A · Foundation and design system | Verified and approved | A static foundation, B design system, C layout and browser verification | None | See 1A checkpoint paths below and both tracking files | 29/29 references, 7/7 content tests, lint, typecheck, static build and 10/10 Chromium tests passed | No 1A blocker | Approved at `9fa629e`. Preserve existing foundation checks. |
+| 1B · Homepage and layered illustration | Implemented and verified, owner review pending | A, B and C1–C4 complete | Owner visual approval and manual Git review | Both logs and checkpoint files below | 29/29 references, 7/7 content tests, lint, typecheck, static export, 30/30 Chromium tests, three primary visual comparisons and git diff --check passed | Vector material and type rasterization differences remain. Projects destination and navigation ruler deferred | Stop for owner review. Begin 1C only with explicit authorization. |
 | 1C · Navigation and homepage verification | Pending | None | Shared ruler, anchors, history, CTA, keyboard, captures and Home review | None | Not run | Mobile Contact variant, later sections pending | Map site.navigation to six IDs and check marker alignment at all targets. Use only temporary local destinations until sections exist. |
 | 2A · About | Pending | None | Photo, location, bio, education and captures | None | Not run | Original photo absent | Verify bridge photo and crops against About PNGs and about.ts. |
 | 2B · Experience | Pending | None | Both roles, selection, previews, study access and captures | None | Not run | Tiger preview, mobile layout and role differences | Compare experience.ts with both visible rows and check approved media and role wording. |
@@ -24,6 +24,58 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | 5B · Responsive refinement | Pending | None | Target captures, intermediate widths, zoom, keyboard, safe areas and long pages | None | Not run | Contact interpolation, long-page overflow | Capture at 390×844, 1440×900 and 2560×1440 at 100% and scale 1, then check 320, 768 and 1024 widths. |
 | 6 · Complete QA and optimization | Pending | None | Lint, types, content, browser, static build, routes, motion, accessibility and performance | None | Not run | Requires implemented app and verified content | Run the acceptance suite and serve the export locally for direct-link and failure checks. |
 | 7 · Production preparation | Pending | None | Review metadata, privacy, rights, export, hosting, smoke-test and rollback plan | None | Not run | Host and release authorization unspecified | Review verified output and target with owner. Stop before push or deployment unless explicitly authorized. |
+
+## Milestone 1B homepage and stack
+
+### 1B A · Stack artwork and label component
+
+Verified clean master and inspected all three Home PNGs at native resolution. Added `public/media/stack.svg`, `src/components/SoftwareStack.tsx` and `src/components/SoftwareStack.module.css`. Changed only the artwork path in `src/content/home.ts`. The 800×820 SVG uses beveled paths, gradients, vent patterns, grain and soft occlusion shadows with no copied reference pixels. Decoded the SVG locally and checked the four plates. Label order stays in home.layers. Leader anchors follow the same projection. No new dependency.
+
+29/29 references, 7/7 content tests, lint and typecheck passed. SVG reconstruction requires browser comparison. Resume B by replacing the title surface with Home inside Container.
+
+### 1B B · Homepage content and responsive composition
+
+Replaced `src/app/page.tsx` and removed the obsolete temporary `src/app/page.module.css`. Added `src/components/sections/Home.tsx` and `Home.module.css`. Reused the existing Container, local Inter, home.ts and main landmark. Server-rendered the editable two-line name, orange period, eyebrow, intro and CTA. The static preview has no navigation or invented target. Captured from the static build with Playwright at scale 1 after font readiness and SVG decoding.
+
+Production build passed, first captures from out at nine widths showed no horizontal overflow. First pass needs dot, type, shadow and spacing adjustments. CTA points to /#projects which belongs to a later milestone. Resume C with the captures under artifacts/review/1b and compare the hero above the deferred ruler.
+
+### 1B C1 · Recovered 1B source and tests
+
+Recovered on master, approved base `9fa629e`. Logs ended at B, but code already includes monitor and period alignment, SVG lighting corrections, fallback font metrics and 11 Home tests. The last run passed 21 browser tests. No staged changes. The two new blocks in `AGENTS.md` match the installed `node_modules/next/dist/server/lib/generate-agent-files.js` markers. Preserve separately for owner review. Existing port 3000 listener left untouched. No reinstallation or restart needed.
+
+Checked working tree, unstaged and staged diffs, recent commits, untracked sources and nine captures. AGENTS.md contains Next-generated additions outside the homepage implementation. Continue at C2 with the existing calibrated build and compare against all three originals.
+
+### 1B C2 · Final comparison and SVG calibration
+
+Compared the implementation and approved native PNGs. The previous heading baseline, period spacing, CTA and fallback adjustments were already present. Measured first heading pixels at y=74, 192 and 318 on mobile, laptop and monitor in both versions. Kept layout and future ruler space. Adjusted only `public/media/stack.svg` in C2 for a cooler smoked top, orange saturation, darker aluminium shadow and smoother base shading. The reference uses more complex reflections than this vector reconstruction.
+
+Static rebuild and nine viewport captures passed, compared with all three originals. Some reflections, shadows, fin detail and text antialiasing differ. Ruler deferred to 1C. Resume C3 by adding a delayed-font check and final capture filenames, then run all mandatory commands.
+
+### 1B C3 · Regression suite and production verification
+
+Kept all ten 1A regressions in `tests/e2e/foundation.spec.ts` and moved screenshot responsibility to `tests/e2e/home.spec.ts`. Added nine layout, nine cold-font and two interaction tests. Checked focus, reduced motion, JavaScript-disabled content, real mobile-size touch emulation and static 404. A 250 ms font delay yielded no Chromium layout-shift entries across the nine widths. An additional manual 200% root text-size probe had no horizontal overflow. At high text zoom the narrow key moves under the plates.
+
+From the application root on Node v24.7.0 ran `node tools/check-references.mjs "../Reference"`, `node --test tools/content.test.mjs`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm run test:e2e` and `git diff --check`. Playwright served the fresh export on port 4173. Git emitted Windows line-ending notices only. No reinstall, new dependencies, staging, commit, push or deployment.
+
+29/29 indexed references, 7/7 content tests, 30/30 Chromium tests, lint, typecheck, build and whitespace checks passed. CTA verifies the configured fragment only. No Projects section or navigation system implemented. Resume C4 by checking the three named files in artifacts/review/1b, Git exclusions and the final comparison.
+
+### 1B C4 · A, B and C1–C4 complete
+
+**Final evidence** · Chromium at 100% zoom and device scale 1, after local fonts and SVG decode. Captured from the production export. Each named PNG matches its corresponding C2 capture byte for byte.
+
+| Capture in `artifacts/review/1b/` | Compared with reference above the ruler |
+| --- | --- |
+| `mobile-390x844.png` | Two name lines, 167×47 CTA at (24,372), artwork below. Slightly different dot edge and label rendering. |
+| `laptop-1440x900.png` | 192×54 CTA at (88,583), one pixel below reference. Heading and artwork edges differ by a few pixels. |
+| `monitor-2560x1440.png` | 284×78 CTA at (193,913). Name begins at y=318. Cover reflections and ground shadow are approximations. |
+
+At 320×640, 390×844 and 768×1024 the illustration follows the CTA. At 1024×768, 1280×720, 1366×768, 1440×900, 1920×1080 and 2560×1440 the illustration sits to the right. Each width passed the two-line, label, visibility, spacing and overflow checks. 320×640 uses a 689px document with natural vertical scrolling. Reserved space is intentional. No ruler, scroll sync or Projects section was built. The link retains `/#projects`.
+
+**Files for review** · Modified both logs, `src/app/page.tsx`, `src/content/home.ts`, `tests/e2e/foundation.spec.ts`. Removed the retired 1A sample stylesheet `src/app/page.module.css`. New `public/media/stack.svg`, `src/components/SoftwareStack.tsx`, `src/components/SoftwareStack.module.css`, `src/components/sections/Home.tsx`, `src/components/sections/Home.module.css` and `tests/e2e/home.spec.ts`. Also present is the independently generated `AGENTS.md` diff described in C1. No package changes. The 10,195-byte SVG matches the export. No indexed reference file was found there. All 29 matched by name and size, with SHA-256 values stable across final verification.
+
+**Git and preview** · Verified ignored references, environment, node_modules, .next, out, test outputs and all named screenshots. Ready for owner Git review with generated instructions considered separately. No staging or publishing. Existing preview http://localhost:3000 returned 200 with the SVG. Restart only if needed with `npm run dev`. For a static preview use `npm run build` and `npm run preview` at http://127.0.0.1:4173. Stop the static preview before running Playwright.
+
+29/29 references, 7/7 content tests, lint, typecheck, static export, 30/30 Chromium tests, three primary visual comparisons and git diff --check passed. Vector material and type rasterization differences remain. Projects destination and navigation ruler deferred. Stop for owner review. Begin 1C only with explicit authorization.
 
 ## Milestone 1A foundation and design system
 
@@ -130,3 +182,9 @@ Earlier rows describe the state at that checkpoint. The 0 recheck supersedes the
 | 21 Dec 2026 | 1A A | See checkpoint A and both logs | 29/29 references, 7/7 tests, npm ci, typecheck and build passed | Checkpoint A verified. | Resume at B by measuring the Home references and loading licensed Inter locally. |
 | 21 Dec 2026 | 1A B | See checkpoint B and both logs | Static build, CSS token inspection and Inter license comparison passed | Checkpoints A and B verified. | Resume at C by adding the CSS Module container and metadata around the temporary title. |
 | 21 Dec 2026 | 1A C | See checkpoint C and both logs | 29/29 references, 7/7 content tests, lint, typecheck, static build and 10/10 Chromium tests passed | Checkpoints A, B and C verified. No portfolio sections implemented. | Stop for owner review. Only after explicit 1B approval, check the original stack artwork against the three Home references before replacing the temporary title. |
+| 21 Dec 2026 | 1B A | Both logs and 1B A paths | 29/29 references, 7/7 content tests, lint and typecheck passed | SVG reconstruction requires browser comparison | Resume B by replacing the title surface with Home inside Container. |
+| 21 Dec 2026 | 1B B | Both logs and 1B B paths | Production build passed, first captures from out at nine widths showed no horizontal overflow | First pass needs dot, type, shadow and spacing adjustments. CTA points to /#projects which belongs to a later milestone | Resume C with the captures under artifacts/review/1b and compare the hero above the deferred ruler. |
+| 21 Dec 2026 | 1B C1 | Both logs and 1B C1 paths | Checked working tree, unstaged and staged diffs, recent commits, untracked sources and nine captures | AGENTS.md contains Next-generated additions outside the homepage implementation | Continue at C2 with the existing calibrated build and compare against all three originals. |
+| 21 Dec 2026 | 1B C2 | Both logs and 1B C2 paths | Static rebuild and nine viewport captures passed, compared with all three originals | Some reflections, shadows, fin detail and text antialiasing differ. Ruler deferred to 1C | Resume C3 by adding a delayed-font check and final capture filenames, then run all mandatory commands. |
+| 21 Dec 2026 | 1B C3 | Both logs and 1B C3 paths | 29/29 indexed references, 7/7 content tests, 30/30 Chromium tests, lint, typecheck, build and whitespace checks passed | CTA verifies the configured fragment only. No Projects section or navigation system implemented | Resume C4 by checking the three named files in artifacts/review/1b, Git exclusions and the final comparison. |
+| 21 Dec 2026 | 1B C4 | Both logs and 1B C4 paths | 29/29 references, 7/7 content tests, lint, typecheck, static export, 30/30 Chromium tests, three primary visual comparisons and git diff --check passed | Vector material and type rasterization differences remain. Projects destination and navigation ruler deferred | Stop for owner review. Begin 1C only with explicit authorization. |

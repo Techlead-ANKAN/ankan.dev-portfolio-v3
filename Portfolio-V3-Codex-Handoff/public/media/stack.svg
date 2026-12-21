@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 820" width="800" height="820">
+  <defs>
+    <!-- All four plates share a projection, with small differences in depth. -->
+    <linearGradient id="graphite">
+      <stop stop-color="#636162"/><stop offset=".47" stop-color="#383638"/>
+      <stop offset=".55" stop-color="#434143"/><stop offset="1" stop-color="#595759"/>
+    </linearGradient>
+    <radialGradient id="baseShadow" cx=".5" cy=".41" r=".45">
+      <stop stop-color="#111110" stop-opacity=".96"/>
+      <stop offset=".47" stop-color="#141413" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#242222" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="case">
+      <stop stop-color="#484648"/><stop offset=".46" stop-color="#232223"/>
+      <stop offset=".49" stop-color="#414041"/><stop offset=".505" stop-color="#151416"/>
+      <stop offset=".56" stop-color="#272628"/><stop offset="1" stop-color="#101010"/>
+    </linearGradient>
+    <linearGradient id="fin">
+      <stop stop-color="#656364"/><stop offset=".15" stop-color="#494748"/>
+      <stop offset=".35" stop-color="#2c2a2a"/><stop offset=".46" stop-color="#090909"/>
+      <stop offset=".95" stop-color="#030303"/><stop offset="1" stop-color="#373536"/>
+    </linearGradient>
+    <pattern id="fins" width="9" height="80" patternUnits="userSpaceOnUse">
+      <rect width="9" height="80" fill="url(#fin)"/>
+    </pattern>
+    <linearGradient id="aluminium">
+      <stop stop-color="#e4dfdc"/><stop offset=".08" stop-color="#f8f6f4"/>
+      <stop offset=".5" stop-color="#f4f1ed"/><stop offset=".9" stop-color="#f5f3f1"/>
+      <stop offset="1" stop-color="#ddd9d6"/>
+    </linearGradient>
+    <linearGradient id="silverEdge">
+      <stop stop-color="#b9b5b0"/><stop offset=".47" stop-color="#d2ceca"/>
+      <stop offset=".498" stop-color="#dedad5"/><stop offset=".505" stop-color="#b5b0ab"/>
+      <stop offset=".53" stop-color="#c1bdb8"/><stop offset="1" stop-color="#aaa6a2"/>
+    </linearGradient>
+    <linearGradient id="amber" x2="0" y2="1">
+      <stop stop-color="#ff6640"/><stop offset=".48" stop-color="#fa7032"/>
+      <stop offset="1" stop-color="#ff5904"/>
+    </linearGradient>
+    <linearGradient id="orangeEdge">
+      <stop stop-color="#f7510b"/><stop offset=".47" stop-color="#ea4d00"/>
+      <stop offset=".497" stop-color="#ed5500"/><stop offset=".505" stop-color="#cc4000"/>
+      <stop offset=".53" stop-color="#d74500"/><stop offset="1" stop-color="#be3b05"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".91" y2=".4">
+      <stop stop-color="#aaa8a8"/><stop offset=".35" stop-color="#9c9a99"/>
+      <stop offset=".74" stop-color="#959493"/><stop offset="1" stop-color="#999695"/>
+    </linearGradient>
+    <linearGradient id="polished">
+      <stop stop-color="#776357"/><stop offset=".012" stop-color="#373333"/>
+      <stop offset=".18" stop-color="#312c29"/><stop offset=".37" stop-color="#624e46"/>
+      <stop offset=".49" stop-color="#422e27"/><stop offset=".5" stop-color="#160f0f"/>
+      <stop offset=".518" stop-color="#4e3a31"/><stop offset=".7" stop-color="#6d564c"/>
+      <stop offset=".82" stop-color="#26211e"/><stop offset="1" stop-color="#302c2c"/>
+    </linearGradient>
+    <linearGradient id="slot" x2="0" y2="1">
+      <stop stop-color="#661400"/><stop offset=".37" stop-color="#a82b00"/>
+      <stop offset=".9" stop-color="#ee4b00"/><stop offset="1" stop-color="#ffae4a"/>
+    </linearGradient>
+    <linearGradient id="vent" x2="1" y2=".6">
+      <stop stop-color="#211d1b"/><stop offset="1" stop-color="#928981"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".2" y2="1">
+      <stop stop-color="#2a2626"/><stop offset=".55" stop-color="#777272"/><stop offset="1" stop-color="#e5dfd8"/>
+    </linearGradient>
+    <g id="bolt">
+      <ellipse rx="12.5" ry="5" fill="url(#rim)"/>
+      <ellipse rx="11" ry="4" fill="#171515"/>
+      <ellipse rx="9.5" ry="3.4" fill="#494546"/>
+      <ellipse rx="5" ry="2.4" fill="#050505"/>
+      <path d="M-9 1Q-6 4 5 3" fill="none" stroke="#aaa6a6" stroke-width=".7"/>
+    </g>
+    <g id="vents" fill="url(#vent)">
+      <rect width="4.5" height="22" rx="2.2"/><rect x="8.5" width="4.5" height="22" rx="2.2"/>
+      <rect x="17" width="4.5" height="22" rx="2.2"/><rect x="25.5" width="4.5" height="22" rx="2.2"/>
+    </g>
+    <g id="port">
+      <rect width="69" height="15" rx="6" fill="url(#slot)" stroke="#ff9e55" stroke-width=".8"/>
+      <rect x="3" y="2" width="64" height="11" rx="5" fill="url(#slot)"/>
+      <path d="M5 13H65" stroke="#ffc976" stroke-width=".7"/>
+    </g>
+    <filter id="soft" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="near" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="smoke">
+      <feTurbulence type="fractalNoise" baseFrequency=".023" numOctaves="3" seed="3"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <path id="base" d="M25 548 395 414Q400 412 406 414L777 547Q785 550 775 554L412 710Q401 714 390 710L26 555Q17 551 25 548Z"/>
+    <path id="silver" d="M27 414 394 280Q400 278 406 280L772 413Q780 416 771 420L406 574Q401 576 396 574L28 421Q20 417 27 414Z"/>
+    <path id="orange" d="M25 274 396 134Q401 132 405 134L774 273Q781 276 774 279L405 429Q400 431 395 429L26 280Q19 277 25 274Z"/>
+    <path id="lid" d="M26 133 393 2Q399 0 405 2L776 131Q786 135 775 139L409 284Q401 287 393 284L27 140Q17 136 26 133Z"/>
+    <clipPath id="baseTop"><use href="#base"/></clipPath>
+    <clipPath id="silverTop"><use href="#silver"/></clipPath>
+    <clipPath id="orangeTop"><use href="#orange"/></clipPath>
+    <clipPath id="glassTop"><use href="#lid"/></clipPath>
+  </defs>
+
+  <!-- Diffuse floor shadow and contact shadow under the cooling fins. -->
+  <path d="M34 656 400 506 766 656 401 814Z" fill="#262429" opacity=".43" filter="url(#soft)"/>
+  <path d="M36 644 399 517 768 644 401 795Z" fill="#161414" opacity=".85" filter="url(#near)"/>
+  <path d="M21 551 401 696 781 551 779 620Q779 622 774 624L413 781Q400 786 388 781L25 623Q22 622 22 619Z" fill="url(#case)"/>
+  <path d="M24 558 386 713 386 780 24 622Z" fill="url(#fins)"/>
+  <path d="M24 558 386 713 386 780 24 622Z" transform="translate(800) scale(-1 1)" fill="url(#fins)" opacity=".81"/>
+  <use href="#base" fill="url(#graphite)"/>
+  <g clip-path="url(#baseTop)">
+    <use href="#base" fill="url(#baseShadow)"/>
+    <rect y="410" width="800" height="305" opacity=".1" filter="url(#grain)"/>
+  </g>
+  <path d="M22 551 390 710Q401 714 412 710L779 551" fill="none" stroke="#979393" stroke-width="1.5"/>
+  <use href="#bolt" x="57" y="549"/><use href="#bolt" x="745" y="549"/><use href="#bolt" x="402" y="690"/>
+
+  <!-- Brushed aluminium. -->
+  <path d="M24 417 401 560 776 416 775 443Q775 445 771 447L406 602Q401 605 395 602L28 451Q25 450 25 447Z" fill="url(#silverEdge)"/>
+  <use href="#silver" fill="url(#aluminium)"/>
+  <g clip-path="url(#silverTop)">
+    <path d="M99 364 400 210 701 364 400 551Z" fill="#53423d" opacity=".62" filter="url(#soft)"/>
+    <path d="M135 346 400 222 665 346 400 491Z" fill="#493833" opacity=".32" filter="url(#soft)"/>
+    <rect y="280" width="800" height="300" filter="url(#grain)" opacity=".13"/>
+  </g>
+  <path d="M25 419 396 574Q401 576 406 574L775 417" stroke="#fff" stroke-width="1.8" fill="none"/>
+  <use href="#vents" transform="translate(104 456) skewY(22.5)"/>
+  <use href="#vents" transform="translate(697 453) scale(-1 1) skewY(23)"/>
+  <use href="#bolt" x="53" y="417"/><use href="#bolt" x="748" y="415"/><use href="#bolt" x="402" y="560"/>
+
+  <!-- Orange anodised layer. -->
+  <path d="M22 276 400 407 777 275 777 301Q777 304 773 306L406 456Q400 459 394 456L25 308Q22 307 22 304Z" fill="url(#orangeEdge)"/>
+  <use href="#orange" fill="url(#amber)"/>
+  <g clip-path="url(#orangeTop)">
+    <path d="M85 216 400 108 718 216 400 382Z" fill="#9d290b" opacity=".59" filter="url(#soft)"/>
+    <rect y="130" width="800" height="310" filter="url(#grain)" opacity=".065"/>
+  </g>
+  <path d="M23 278 395 429Q400 431 405 429L776 277" fill="none" stroke="#ffbc64" stroke-width="1.8"/>
+  <use href="#port" transform="translate(115 323) skewY(22)"/>
+  <use href="#port" transform="translate(693 316) scale(-.91 1) skewY(20.5)"/>
+  <use href="#bolt" x="51" y="275"/><use href="#bolt" x="749" y="275"/><use href="#bolt" x="401" y="415"/>
+
+  <!-- Smoked transparent cover with a bevel and reflected edge facets. -->
+  <path d="M22 136 400 264 781 135 780 154Q780 157 776 159L409 304Q401 308 392 304L26 161Q22 159 22 156Z" fill="url(#polished)"/>
+  <path d="M24 138 31 142 31 160 25 157ZM117 172 144 182 144 207 117 196ZM148 184 201 204 201 228 148 208ZM493 246 591 211 591 232 493 270ZM617 203 657 190 657 207 617 222ZM662 184 670 180 670 202 662 205Z" fill="#ece7e4" opacity=".45"/>
+  <path d="M39 165 86 161 129 179 83 182ZM616 206 672 181 706 169 664 190Z" fill="#100e0e" opacity=".65"/>
+  <path d="M88 185 152 186 197 203 142 206ZM501 264 590 222 619 214 566 239Z" fill="#dedad6" opacity=".28"/>
+  <path d="M24 139 390 283Q401 287 411 283L780 135" stroke="#a6a5aa" stroke-width="3" fill="none"/>
+  <path d="M395 283V304M413 282V301M114 172V195M665 184V201" stroke="#aaa1a0" opacity=".55" stroke-width="2"/>
+  <use href="#lid" fill="url(#glass)"/>
+  <g clip-path="url(#glassTop)">
+    <use href="#orange" fill="#733e31" opacity=".46"/>
+    <rect width="800" height="290" filter="url(#smoke)" opacity=".11"/>
+    <use href="#bolt" x="401" y="143" opacity=".24"/>
+    <rect width="800" height="290" filter="url(#grain)" opacity=".04"/>
+    <use href="#lid" fill="none" stroke="#403e3c" opacity=".2" stroke-width="10"/>
+  </g>
+  <path d="M27 140 393 284Q401 287 409 284L776 138" fill="none" stroke="#625a59" stroke-width="1.5"/>
+  <path d="M24 136 34 140M27 140 47 148" stroke="white" stroke-width="2"/>
+  <use href="#bolt" x="400" y="12"/><use href="#bolt" x="62" y="131"/>
+  <use href="#bolt" x="740" y="131"/><use href="#bolt" x="401" y="268"/>
+</svg>

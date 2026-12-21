@@ -1,11 +1,10 @@
 import { Container } from "../components/Container";
-import { site } from "../content/site";
-import styles from "./page.module.css";
+import { Home } from "../components/sections/Home";
 
-export default function Foundation() {
+export default function Page() {
   return (
     <Container>
-      <h1 className={styles.sample}>{site.title}</h1>
+      <Home />
     </Container>
   );
 }
