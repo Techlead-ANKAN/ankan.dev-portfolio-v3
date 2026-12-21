@@ -14,7 +14,7 @@
 }
 
 .composition {
-  min-block-size: calc(100svh - var(--ruler-height));
+  min-block-size: var(--usable-height);
   padding: clamp(1.25rem, 3.08svh, 2.5rem) 0.125rem var(--space-md);
   display: grid;
   align-content: start;
@@ -151,7 +151,7 @@
 @container (width >= 30rem) and (width < 56rem) {
   .composition {
     padding-block-end: 0;
-    max-inline-size: 38rem;
+    max-inline-size: 35.5rem;
     margin-inline: auto;
   }
 
@@ -163,58 +163,51 @@
 
 @container (width >= 56rem) {
   .composition {
-    --photo-height: min(48.26cqw, 39.45cqw + 111.4px);
-    --side: max(0px, 3.38cqw - 42.72px);
-    grid-template-columns: min(44.3cqw, 37.91cqw + 80.8px) minmax(0, 1fr);
-    gap: min(6.49cqw + var(--side), 9.73cqw - 41px);
-    align-items: start;
-    padding-inline: var(--side);
-    padding-block-start: max(var(--space-sm), (100svh - var(--ruler-height) - var(--photo-height)) / 2 + 0.51cqw);
-    padding-block-end: 0;
+    grid-template-columns: minmax(0, 44%) minmax(0, 48%);
+    justify-content: space-between;
+    align-content: center;
+    align-items: center;
+    gap: 0;
+    padding: var(--edge-space) clamp(0px, 5cqw - 2.8rem, 4.5rem);
   }
 
   .frame {
-    aspect-ratio: auto;
-    block-size: var(--photo-height);
+    justify-self: center;
+    aspect-ratio: 12 / 13;
+    inline-size: min(100%, 39cqw, max(21rem, var(--usable-height) * 0.69));
     border-radius: max(var(--radius), 0.45cqw);
   }
 
   .location {
-    inset-inline-start: 1.55em;
-    letter-spacing: 0.11em;
-    inset-block-end: 1.6em;
-    font-size: clamp(0.8125rem, 0.82cqw + 0.29rem, 1.4375rem);
-  }
-
-  .copy {
-    padding-block-start: calc(1.76cqw + 0.875rem);
+    inset-inline-start: 1.5em;
+    inset-block-end: 1.5em;
+    font-size: clamp(0.8125rem, 1.14cqw, 1.25rem);
   }
 
   .eyebrow {
-    font-size: clamp(0.75rem, 0.717cqw + 0.31rem, 1.3125rem);
+    font-size: clamp(0.75rem, 1.08cqw, 1.25rem);
   }
 
   .heading {
-    margin-block-start: calc(2.72cqw + 0.19rem);
-    font-size: min(6.01cqw, 3.894cqw + 1.675rem);
+    margin-block-start: 0.45em;
+    font-size: clamp(3rem, min(5.3cqw, var(--usable-height) * 0.098), 6.25rem);
     letter-spacing: -0.071em;
-    line-height: 1.03;
   }
 
   .story {
-    margin-block-start: clamp(1.4em, 2.55cqw + 0.25rem, 2.2em);
-    font-size: min(1.7cqw, 1.076cqw + 0.494rem);
+    margin-block-start: 1.45em;
+    font-size: clamp(1rem, min(1.62cqw, var(--usable-height) * 0.032), 1.75rem);
     max-inline-size: 21.4em;
-    line-height: calc(1.74cqw + 0.51rem);
+    line-height: 1.42;
   }
 
   .story p + p {
-    margin-block-start: 1.16em;
+    margin-block-start: 1em;
   }
 
   .education {
-    margin-block-start: calc(3.08cqw + 0.56rem);
-    font-size: min(1.43cqw, 1.025cqw + 0.316rem);
+    margin-block-start: 2em;
+    font-size: clamp(0.9375rem, min(1.4cqw, var(--usable-height) * 0.028), 1.5rem);
   }
 
   .education dd {
@@ -228,7 +221,7 @@
     flex-wrap: wrap;
     justify-content: space-between;
     column-gap: 1em;
-    padding-block: calc(1.07cqw + 0.156rem);
+    padding-block: 0.8em;
     line-height: 1.4;
   }
 }

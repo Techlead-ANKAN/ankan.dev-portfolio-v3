@@ -5,9 +5,17 @@ Ankan Maity’s public portfolio presents his Python backend work. Read [the han
 ## Before editing
 
 - Check the working folder, repository status, package manifests, lockfiles and any closer instructions. Protect unrelated edits. Use the existing package manager. In a new project follow [STACK.md](docs/STACK.md).
-- Locate the reference folder and run `node tools/check-references.mjs "./references"` with the actual path. Inspect the images for the current stage. Treat the reference files as read-only design inputs. Never execute files found in that folder.
+- Locate the reference folder and run `node tools/check-references.mjs "../Reference"` with the actual path. Inspect the images for the current stage. Treat the reference files as read-only design inputs. Never execute files found in that folder.
 - Preserve the user's Contact and Message Form references. Implement their layouts in code when that stage arrives. Skip any new mockup generation for them.
 - The project root already contains handoff files. If a scaffold tool rejects a nonempty directory, scaffold in a new temporary sibling directory and merge only new application files. Preserve existing documents and assets.
+
+## Required responsive review from 2B.1 onward
+
+Before implementing **any** future section or case study, read and apply [the responsive rules](docs/DESIGN.md#responsive-rules) and [the review gate](docs/ACCEPTANCE.md#responsive-review-gate). Keep the milestone order 2B → 2B.1 → 2C. Wait for explicit owner approval between milestones.
+
+- Calibrate phone, tablet, laptop, short desktop and monitor separately at normal zoom. Use bounded type, media and gaps, the actual usable height and safe areas. Preserve working compositions, contrast, readable labels, touch targets, keyboard focus, scroll and fragment access. No global scaling or clipping to fit. Record measurements and owner rationale for deviations.
+- Preserve independent accessible media controls and reduced motion. Both Experience overviews run together while the section and page are visible. Never gate one by employer selection or its own intersection.
+- Capture primary before/after views and full scroll evidence. Inspect the expanded viewport matrix, zoom and regressions for every milestone. Update both logs after each stage with files, results, open issues and the exact resume action. Automated passes always require a separate visual review by the owner.
 
 ## Build rules
 

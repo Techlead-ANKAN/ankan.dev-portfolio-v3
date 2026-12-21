@@ -1,10 +1,12 @@
 import { site } from "../../content/site";
 import { About } from "./About";
+import { Experience } from "./Experience";
 import { Home } from "./Home";
 
 const components = new Map([
   ["home", Home],
   ["about", About],
+  ["experience", Experience],
 ]);
 
 export const sections = site.navigation.flatMap(({ id }) => {

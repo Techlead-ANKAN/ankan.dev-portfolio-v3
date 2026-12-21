@@ -16,7 +16,7 @@
 
 /* Keep focused content above the sticky ruler without shifting the ruler's own anchors. */
 main :focus-visible {
-  scroll-margin-block-end: var(--ruler-height);
+  scroll-margin-block-end: calc(var(--ruler-height) + var(--space-xs));
 }
 
 body {

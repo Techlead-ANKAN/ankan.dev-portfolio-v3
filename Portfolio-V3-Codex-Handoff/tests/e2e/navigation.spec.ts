@@ -7,7 +7,11 @@ const active = (page: Page) => ruler(page).locator('[aria-current="location"]');
 
 // Add only the missing future destinations to the test document.
 async function mountSections(page: Page) {
-  await page.goto("/");
+  // Wait for the hydrated ruler to recognize real fragments before adding fixture nodes.
+  await page.goto("/#about");
+  await expect(active(page)).toHaveText("/About");
+  await page.goto("/#home");
+  await expect(active(page)).toHaveText("/Home");
   await page.evaluate(items => {
     const main = document.querySelector("main")!;
     for (const { id } of items) {
@@ -21,24 +25,31 @@ async function mountSections(page: Page) {
   await expect(ruler(page).getByRole("link")).toHaveCount(site.navigation.length);
 }
 
-test("export has two live anchors, four unavailable labels and keyboard focus", async ({ page }) => {
+test("export has three live anchors, three unavailable labels and keyboard focus", async ({ page }) => {
   await page.goto("/");
   const nav = ruler(page);
   await expect(nav.getByRole("listitem")).toHaveText(site.navigation.map(item => item.label));
-  await expect(nav.getByRole("link")).toHaveCount(2);
+  await expect(nav.getByRole("link")).toHaveCount(3);
   await expect(active(page)).toHaveAttribute("href", "/#home");
-  await expect(nav.locator('[aria-disabled="true"]')).toHaveCount(4);
-  await expect(page.locator("main section[id]")).toHaveCount(2);
-  await expect(nav.getByRole("link")).toHaveText(["/Home", "/About"]);
-  await expect(nav.locator('[aria-disabled="true"]')).toHaveText(["/Experience", "/Projects", "/Skills", "/Contact"]);
+  await expect(nav.locator('[aria-disabled="true"]')).toHaveCount(3);
+  await expect(page.locator("main section[id]")).toHaveCount(3);
+  await expect(nav.getByRole("link")).toHaveText(["/Home", "/About", "/Experience"]);
+  await expect(nav.locator('[aria-disabled="true"]')).toHaveText(["/Projects", "/Skills", "/Contact"]);
   await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: home.action.label })).toBeFocused();
+  for (const control of await page.locator("#experience button").all()) {
+    await page.keyboard.press("Tab");
+    await expect(control).toBeFocused();
+  }
   await page.keyboard.press("Tab");
-  await expect(active(page)).toBeFocused();
-  await expect(active(page)).toHaveCSS("outline-style", "solid");
+  // Tabbing through the players scrolls Experience into view before the first anchor.
+  const first = nav.getByText("/Home");
+  await expect(first).toBeFocused();
+  await expect(first).toHaveCSS("outline-style", "solid");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL("/#home");
+  await expect(active(page)).toHaveText("/Home");
   await nav.getByText("/Projects").click();
   await expect(page).toHaveURL("/#home");
 });
@@ -100,10 +111,13 @@ test.describe("static navigation", () => {
   test.use({ javaScriptEnabled: false, hasTouch: true, viewport: { width: 320, height: 640 } });
   test("Home works without hydration at narrow width", async ({ page }) => {
     await page.goto("/");
-    await expect(ruler(page).getByRole("link")).toHaveCount(2);
+    await expect(ruler(page).getByRole("link")).toHaveCount(3);
     await ruler(page).getByText("/About").tap();
     await expect(page).toHaveURL("/#about");
     await expect(page.locator("#about h2")).toBeInViewport();
+    await ruler(page).getByText("/Experience").tap();
+    await expect(page).toHaveURL("/#experience");
+    await expect(page.locator("#experience h2")).toBeInViewport();
     await ruler(page).getByText("/Home").tap();
     await expect(page).toHaveURL("/#home");
     await expect(page.locator("h1")).toBeInViewport();
@@ -112,7 +126,7 @@ test.describe("static navigation", () => {
 
 for (const [width, height] of [
   [320, 640], [390, 844], [768, 1024], [1024, 768], [1280, 720],
-  [1366, 768], [1440, 900], [1920, 1080], [2560, 1440],
+  [412, 924], [1366, 768], [1440, 700], [1536, 730], [1440, 900], [1920, 1080], [2560, 1440],
 ]) {
   test(`ruler fits and clears Home at ${width}×${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
@@ -121,6 +135,8 @@ for (const [width, height] of [
     const nav = ruler(page);
     // On short screens reveal the end of Home before checking its reserved ruler space.
     await page.locator("#home").evaluate(el => window.scrollTo(0, Math.max(0, el.getBoundingClientRect().height - innerHeight)));
+    // The ruler applies its short-screen offset in the next animation frame.
+    await expect.poll(() => nav.evaluate(el => el.getBoundingClientRect().bottom)).toBeCloseTo(height, 0);
     const bounds = await nav.evaluate(el => {
       const bottom = (selector: string) => document.querySelector(selector)!.getBoundingClientRect().bottom;
       return {
@@ -147,7 +163,7 @@ for (const [width, height] of [
       expect(target.bottom).toBeLessThanOrEqual(bounds.bottom);
     }
     const railY = new Map([[390, 761], [1440, 789], [2560, 1262]]).get(width);
-    if (railY) expect(Math.abs(bounds.rail.y - railY)).toBeLessThan(1);
+    if (railY && height !== 700) expect(Math.abs(bounds.rail.y - railY)).toBeLessThan(1);
   });
 }
 
@@ -218,9 +234,13 @@ test("scrolling between real sections changes location once each way", async ({ 
   const before = await page.evaluate(() => history.length);
   await page.mouse.wheel(0, 1000);
   await expect(active(page)).toHaveText("/About");
+  await page.mouse.wheel(0, 600);
+  await expect(active(page)).toHaveText("/Experience");
+  await page.mouse.wheel(0, -600);
+  await expect(active(page)).toHaveText("/About");
   await page.mouse.wheel(0, -1000);
   await expect(active(page)).toHaveText("/Home");
-  await expect(ruler(page)).toHaveAttribute("data-changes", "/About/Home");
+  await expect(ruler(page)).toHaveAttribute("data-changes", "/About/Experience/About/Home");
   await expect(page).toHaveURL("/");
   expect(await page.evaluate(() => history.length)).toBe(before);
 });
@@ -235,4 +255,47 @@ test("Tab from Home to About and activate with Enter", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(active(page)).toHaveText("/About");
   await expect(page.locator("#about h2")).toBeInViewport();
+});
+
+test("real Experience anchors, direct entry, reload and history", async ({ page }) => {
+  const check = async (id: string) => {
+    await expect(page).toHaveURL("/#" + id);
+    await expect(active(page)).toHaveAttribute("href", "/#" + id);
+    await expect.poll(async () => Math.abs((await page.locator("#" + id).boundingBox())!.y)).toBeLessThan(1);
+  };
+  await page.goto("/#experience");
+  await check("experience");
+  await page.reload();
+  await check("experience");
+  for (const id of ["home", "experience", "about", "experience"]) {
+    await ruler(page).locator(`a[href="/#${id}"]`).click();
+    await check(id);
+  }
+  await page.goBack();
+  await check("about");
+  await page.goForward();
+  await check("experience");
+});
+
+test("Experience is keyboard reachable from About", async ({ page }) => {
+  await page.goto("/#about");
+  await ruler(page).getByText("/About").focus();
+  await page.keyboard.press("Tab");
+  await expect(ruler(page).getByText("/Experience")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(active(page)).toHaveText("/Experience");
+  await expect(page.locator("#experience h2")).toBeInViewport();
+});
+
+test.describe("touch navigation to Experience", () => {
+  test.use({ isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  test("mobile can open Experience and return Home", async ({ page }) => {
+    await page.goto("/");
+    await ruler(page).getByText("/Experience").tap();
+    await expect(active(page)).toHaveText("/Experience");
+    await expect(page.locator("#experience h2")).toBeInViewport();
+    await ruler(page).getByText("/Home").tap();
+    await expect(active(page)).toHaveText("/Home");
+    await expect(page.locator("h1")).toBeInViewport();
+  });
 });

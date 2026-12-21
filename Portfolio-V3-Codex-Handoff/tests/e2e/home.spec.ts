@@ -3,7 +3,7 @@ import { home } from "../../src/content/home";
 
 const viewports = [
   [320, 640], [390, 844], [768, 1024], [1024, 768], [1280, 720],
-  [1366, 768], [1440, 900], [1920, 1080], [2560, 1440],
+  [412, 924], [1366, 768], [1440, 700], [1536, 730], [1440, 900], [1920, 1080], [2560, 1440],
 ];
 
 const captureNames = new Map([
@@ -77,14 +77,14 @@ for (const [width, height] of viewports) {
       expect(layout.anchors[index]).toBeLessThan(label.bottom + layout.plates.height * 0.06);
     }
 
-    const device = captureNames.get(width);
+    const device = height === 700 ? undefined : captureNames.get(width);
     if (device) {
       expect(await page.evaluate(() => [devicePixelRatio, visualViewport?.scale])).toEqual([1, 1]);
-      await page.screenshot({ path: `artifacts/review/2a/home-${device}-${width}x${height}.png`, fullPage: false });
+      await page.screenshot({ path: `artifacts/review/2b.1/after/home-${device}-${width}x${height}.png`, fullPage: false });
     }
   });
 
-  test(`stable Home during delayed Inter loading at ${width}px`, async ({ page }) => {
+  test(`stable Home during delayed Inter loading at ${width}×${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.route("**/*.woff2", async route => {
       // Force one fallback-font paint on a cold cache.

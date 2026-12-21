@@ -2,6 +2,16 @@
 
 Run the relevant checks for each stage. Keep evidence in a local, ignored folder such as `artifacts/review/01-home/`. Capture the implementation in a browser at 100% zoom with device scale factor 1 for exact pixel comparisons. Wait for fonts and images. Pause moving media at a consistent frame.
 
+## Responsive review gate
+
+Apply [the design rules](DESIGN.md#responsive-rules) to every milestone, section and case study. Before implementation read both documents. Keep local evidence under `artifacts/review/<milestone>/`. At every checkpoint record changed files, checks, limitations and the next action in both tracking documents.
+
+- [ ] Compare before and after screenshots at 390×844, 1440×900 and 2560×1440, including complete scrollable sections. Capture the latest static export with fonts and images ready, consistent decoded frames and the correct active label. Record CSS inner width and height, DPR, zoom and ruler height. Use 100% and DPR 1 for comparisons. Include any owner-reported dimensions.
+- [ ] Audit every available section and case study at those sizes plus 320×640, 412×924, 768×1024, 1024×768, 1280×720, 1366×768, 1440×700, 1536×730 and 1920×1080. Inspect the screenshots for type hierarchy, line wraps, spacing, grouping, density, alignment, image ratios, labels and ruler clearance. Check the final item after scrolling. Explain deviations with measurements and owner feedback.
+- [ ] Test native 200% zoom, 320px reflow, safe areas, keyboard outlines and touch. Verify direct fragments, reload, marker, history and no-script content. Check overflow, layout shifts, font and media errors, unchanged CTA behavior and unavailable routes. Report the browsers and devices actually tested.
+- [ ] Log concurrent currentTime samples and loop boundaries for both Experience overviews. Check offscreen and hidden suspension, individual pause persistence and explicit resume, reduced motion, blocked playback and fallback. Employer selection must never gate playback. Keep overview and detail sources separate.
+- [ ] Run regressions against the fresh build. Review the evidence visually and obtain explicit owner acceptance before proceeding. Automated success alone does not grant visual approval.
+
 ## Capture matrix
 
 | View | Required checks |
@@ -17,7 +27,7 @@ Run the relevant checks for each stage. Keep evidence in a local, ignored folder
 - [ ] Home displays two name lines, the orange dot, four ordered stack labels and working “See my work”. Test all six destinations and browser back/forward. In stage 1 allow only clearly marked local placeholders.
 - [ ] Tab through each page. Focus is visible, follows reading order and stays clear of the ruler. At 200% text zoom the layout remains usable.
 - [ ] Select each project with a keyboard and touch. No stale caption or URL remains. Open the case study directly, then return to the same item.
-- [ ] Verify the same Inventory media URL in both places. Test pause, expansion, Escape, focus return, reduced motion and network failure. Ensure inactive players stop.
+- [ ] Verify the same Inventory media URL in both places. Test pause, expansion, Escape, focus return, reduced motion and network failure. Stop inactive project previews.
 - [ ] Confirm that the two Cognizant videos appear in the right views. Test the described threshold at 100,000 and immediately above it against the supplied narrative.
 - [ ] Test the local form with no email address, a valid address, invalid input, long text and a missing email app. Verify the email draft fields and copy fallback. Do not send a real email.
 - [ ] In a temporary copy, add a social handle, one skill, a company, a case study and a project. Change heading text, an accent color and navigation order. Confirm updates without component edits. Check long names, empty lists, hidden records and missing icons.
@@ -29,11 +39,14 @@ Run the relevant checks for each stage. Keep evidence in a local, ignored folder
 For the proposed npm setup run each configured command from the project root. Record pass, failure or skipped with reason. A missing test suite is an outstanding task.
 
 ```sh
+node tools/check-references.mjs "../Reference"
+node --test tools/content.test.mjs
 npm run lint
 npm run typecheck
-node --test tools/content.test.mjs
-npm run test:e2e
 npm run build
+npm run test:e2e
+git diff --check
+git status --short --untracked-files=all
 ```
 
 For release, review indexability, private data exclusion, media rights, link accuracy and rollback steps. Publish only on the owner's request. Smoke-test the actual deployment and record the working revision.

@@ -1,6 +1,6 @@
 # Development progress · Portfolio V3
 
-**21 December 2026 · Milestone 2A · Engineering verified, photo and visual approval pending.** 1C approved at `6ca451d`. Stop for owner review. Final visual acceptance awaits the approved photo and crop verification. No 2B authorization.
+**Milestone 2B.1 · Engineering verified, visual approval pending.** Wait for explicit owner visual approval of 2B.1. Review the gallery and concurrent playback first. No authorization for 2C.
 
 ## Milestone register
 
@@ -12,8 +12,9 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | 1A · Foundation and design system | Verified and approved | A static foundation, B design system, C layout and browser verification | None | See 1A checkpoint paths below and both tracking files | 29/29 references, 7/7 content tests, lint, typecheck, static build and 10/10 Chromium tests passed | No 1A blocker | Approved at `9fa629e`. Preserve existing foundation checks. |
 | 1B · Homepage and layered illustration | Approved at `8c8731d` | A, B and C1–C4 complete | None | Both logs and checkpoint files below | 29/29 references, 7/7 content tests, lint, typecheck, static export, 30/30 Chromium tests, three primary visual comparisons and git diff --check passed | Vector material and type rasterization differences remain. Projects destination and navigation ruler deferred | Preserve approved composition in 1C. |
 | 1C · Navigation and homepage verification | Approved at `6ca451d` | A–D complete, ruler, interaction, calibration and production review | None | Both logs and 1C files below | 29/29 references, 7/7 content tests, lint, typecheck, static build, 47/47 Chromium tests and git diff --check passed | Home only. Other sections tested in fixtures. Visual differences in C. Projects CTA has no live target | Retain regression evidence in artifacts/review/1c. |
-| 2A · About | Engineering verified, photo and visual approval pending | A–E recorded below | Approved photo, crop verification and owner review | Both logs and 2A files below | 29/29 references unchanged, 7/7 content and 64/64 Chromium tests passed, lint, typecheck, export and whitespace checks passed | Missing standalone Howrah Bridge photo. Placeholder only | Stop for owner review. Final visual acceptance awaits the approved photo and crop verification. |
-| 2B · Experience | Pending | None | Both roles, selection, previews, study access and captures | None | Not run | Tiger preview, mobile layout and role differences | Compare experience.ts with both visible rows and check approved media and role wording. |
+| 2A · About | Approved for progression at `c3a0160`, photo pending | A–E recorded below | Approved photo, crop verification and owner review | Both logs and 2A files below | 29/29 references unchanged, 7/7 content and 64/64 Chromium tests passed, lint, typecheck, export and whitespace checks passed | Missing standalone Howrah Bridge photo. Placeholder only | Keep the placeholder until the approved original is available. |
+| 2B · Experience | Engineering verified, corrections requested | A–F recorded below | Owner visual and Git review | Both logs and 2B files below | 31/31 references unchanged, 7/7 content and 84/84 Chromium tests passed. Static build, lint, typecheck, whitespace and six regression image comparisons passed | Owner copy differs from references. Study links pending. About photo still missing | Follow corrective milestone 2B.1. |
+| 2B.1 · Responsive refinement and playback | Engineering verified, visual approval pending | A–G documented below | Owner visual review | Both logs and checkpoint list | 31/31 references, 7/7 content, lint, typecheck, static build and 101/101 Chromium tests passed. After restoring the marker assertion and saving the focus checks, one repeat hit a worker memory failure and tap timeout (99/101). Full rerun passed with one worker and process-local memory limits. No skips. No staging or deployment | Missing About photo. Browser evidence only | Wait for explicit owner visual approval of 2B.1. Review the gallery and concurrent playback first. |
 | 2C · Cognizant case study | Pending | None | Static detail, routing, correction, return link and long mobile check | None | Not run | Mobile diagram and copy differences | Verify detail media and reconcile narrative, then test 100,000 and immediately above. |
 | 3A · Selected Work | Pending | None | Selector, shared player, captions, expansion, links and state | None | Not run | Blank links and missing secondary previews | Check visible projects and default slug, then bind Inventory to its one video. |
 | 3B · Inventory API case study | Pending | None | Static route, study sections, shared playback, return selection and mobile scroll | None | Not run | Endpoint and links unverified | Check studyParams and studyMedia for inventory-api against the 422 reference. |
@@ -24,6 +25,110 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | 5B · Responsive refinement | Pending | None | Target captures, intermediate widths, zoom, keyboard, safe areas and long pages | None | Not run | Contact interpolation, long-page overflow | Capture at 390×844, 1440×900 and 2560×1440 at 100% and scale 1, then check 320, 768 and 1024 widths. |
 | 6 · Complete QA and optimization | Pending | None | Lint, types, content, browser, static build, routes, motion, accessibility and performance | None | Not run | Requires implemented app and verified content | Run the acceptance suite and serve the export locally for direct-link and failure checks. |
 | 7 · Production preparation | Pending | None | Review metadata, privacy, rights, export, hosting, smoke-test and rollback plan | None | Not run | Host and release authorization unspecified | Review verified output and target with owner. Stop before push or deployment unless explicitly authorized. |
+
+## Milestone 2B.1 responsive corrections
+
+Master at `c3a0160` with pre-existing uncommitted 2B and owner edits. Preserve prior work, all 31 references, earlier captures and the About placeholder.
+
+**Cumulative changed files** `DEVELOPMENT_PROGRESS.md`, `AI_HANDOVER.md`, `tests/e2e/home.spec.ts`, `tests/e2e/about.spec.ts`, `tests/e2e/experience.spec.ts`, `src/content/theme.css`, `src/components/sections/Home.module.css`, `src/components/sections/About.module.css`, `src/components/sections/Experience.module.css`, `src/components/sections/Experience.tsx`, `src/components/PreviewPlayer.tsx`, `src/content/experience.ts`, `docs/REFERENCES.md`, `public/media/Experience-Wild-By-Nature-Motion.mp4`, `public/media/Experience-Wild-By-Nature-Motion.webp`, `src/app/globals.css`, `tests/e2e/navigation.spec.ts`, `AGENTS.md`, `docs/DESIGN.md`, `docs/ACCEPTANCE.md`, `docs/ARCHITECTURE.md`, `docs/RESPONSIVE_AUDIT.md`. Review output in `artifacts/review/2b.1/` is ignored.
+
+### 2B.1 A
+
+Read owner specification and required docs, source, registry, Next guide, test suites and dependency inventory. Owner WebPs were unavailable, so used supplied descriptions and local export. Redirected baseline captures before running unchanged assertions. Baseline records in before/measurements.json and 36 viewport PNGs cover all 12 CSS sizes, default 100% Chromium zoom, DPR 1.
+
+31/31 references, 7/7 content, lint, typecheck and export passed. 83/84 baseline browser tests passed, 0 skipped. The temporary navigation fixture sometimes found three links instead of six (2/3 passed on isolated repeat). Audit causes in B and retain the fixture assertion.
+
+### 2B.1 B
+
+Inspected every baseline at the three primary sizes and nine supplementary sizes. Width-only plate and heading calculations, independent About frame height, unbounded desktop video widths and 8px second-row top padding cause the main issues. At 1440×700, initial ruler clearance for Home, About and Experience was +3, −63 and −75px. At 1536×730 it was +1, −70 and −90px. Phone About and the 1024px desktop layout have usable proportions. Preserve the approved palette, illustration, dates and body copy.
+
+No baseline horizontal overflow. Measurements confirmed a shortage of vertical space and weak mobile separation. Implement C using section-specific width and height limits and independent mobile spacing.
+
+### 2B.1 C
+
+Introduced dynamic viewport and usable-height tokens. Home balances the name and plate artwork separately. About centers the columns and caps the frame by height. Experience uses taller mobile divider gaps and independently bounded desktop frames. Keep natural scrolling for short screens.
+
+Production build and 36 preliminary geometry checks passed for width. At 1440×700 About now clears the ruler by 56px. Final tuning and target assertions pending. Continue D with section-level visibility, explicit independent user intent and exact supplied filenames.
+
+### 2B.1 D
+
+Replaced selection and per-entry observers with shared section and document visibility and independent play, pause and automatic states. Removed the employer label toggle. Renamed only the two untracked 2B production Wild copies to the supplied hyphenated stem. Only two URL literals changed in the owner's module. The Mentor Flow URL is reserved for future detail despite the different existing architecture description. No detail media shipped.
+
+Fixed a local visible selector name collision caught by the build. Rebuilt and verified concurrent playback in Chromium at 390×844 (both 0.539→1.097s). On return the paused clip stayed at 1.171s and the other resumed. Continue E with production regression tests, real zoom and full before/after evidence.
+
+### 2B.1 E
+
+Reviewed all 36 before and 36 after views at DPR 1. Updated measured frame targets, tested scroll end and added 8px of room for focus outlines. Wait for hydrated fragments before injecting navigation fixtures and the animation frame before reading sticky geometry. Verified concurrent loops, independent controls, real background tab, simulated playback denial and reduced motion. Native 200% reflow down to 320 CSS px passed.
+
+31/31 references, 7/7 content, lint, typecheck, static export and git diff --check passed. After correcting a duplicate test title, a parallel run exhausted memory (91/98). Serial testing exposed a measurement race (97/98). Final npm run test:e2e -- --workers=1 passed 101/101 with zero skips. See before/after measurement files, playback.json, tab.json, focus.json and zoom/log.json. Continue F with permanent standards and changed player ownership documentation.
+
+### 2B.1 F
+
+Made the 12-size review, zoom, safe-area and focus handling, bounded responsive values, independent motion and owner acceptance mandatory for later sections and case studies. Updated only the two architecture rows affected by moving visibility to Experience and playback intent to the individual player.
+
+Cross-checked documented dimensions with theme and section modules. Kept project selection separate from Experience. Finish G with the measured comparison, integrity checks, preview and owner review package.
+
+### 2B.1 G
+
+See [the engineering report](docs/RESPONSIVE_AUDIT.md) and [local comparison gallery](artifacts/review/2b.1/index.html). Checked all 92 links, 72 primary and supplementary viewport captures and 14 continuous scroll views. Direct entry and reload passed on the export and localhost:3000. The two Wild URL changes are the only owner content edits. The private references and historical 2B review folder retain their original hashes.
+
+31/31 references, 7/7 content, lint, typecheck, static build and 101/101 Chromium tests passed. After restoring the marker assertion and saving the focus checks, one repeat hit a worker memory failure and tap timeout (99/101). Full rerun passed with one worker and process-local memory limits. No skips. No staging or deployment. Wait for explicit owner visual approval of 2B.1. Review the gallery and concurrent playback first.
+
+## Milestone 2B Experience
+
+Work from `Portfolio-V3-Codex-Handoff/` on master. Owner-edited src/content/experience.ts present at `c3a0160`. Keep private `../Reference/` read-only. No dependencies added.
+
+**Cumulative files** `DEVELOPMENT_PROGRESS.md`, `AI_HANDOVER.md`, `docs/reference-index.json`, `docs/REFERENCES.md`, `src/components/sections/Experience.tsx`, `src/components/sections/Experience.module.css`, `src/components/sections/index.ts`, `src/components/PreviewPlayer.tsx`, `src/components/PreviewPlayer.module.css`, `public/media/Experience-Cognizant-Motion.mp4`, `public/media/Experience-Cognizant-Motion.webp`, `public/media/Experience-WildByNature-Motion.mp4`, `public/media/Experience-WildByNature-Motion.webp`, `tests/e2e/navigation.spec.ts`, `tests/e2e/home.spec.ts`, `tests/e2e/about.spec.ts`, `tests/e2e/experience.spec.ts`.
+
+### 2B A
+
+Read handoff, docs, index, installed Next guidance, source, tests and native-resolution Experience trio. Preserve the existing owner edit to src/content/experience.ts and the outstanding About photo. Found both additions in Reference/Experience Page. Indexed original filenames and bytes before implementation. Local Chromium decoded and played all three silent 30fps H.264 clips. Inspected ten distributed samples per clip. Experience-Cognizant-Motion.mp4 is a 21s 1800×648 sample workflow. Experience-Wild-By-Nature-Motion.mp4 is the 9s 1200×432 tiger overview. Wild-By-Nature-Mentor-Flow.mp4 is a separate 20s 1600×960 sample profile demonstration. Do not map it to the configured platform architecture study. Keep both detail clips private. No evident sensitive employer data in sampled overview frames.
+
+Original 29 references match the 2A hashes. node tools/check-references.mjs passed 31/31 after indexing. Continue B with the two owner entries in the section registry.
+
+### 2B B
+
+Registered #experience after About. Mapped visible entries into semantic articles with date, name, role, summary, arrow and a 25:9 media slot. Owner's content takes precedence over the older Pega Constellation Intern and Full Stack Developer labels and shorter mockup copy. Preserve System Architect Intern, Full Stack Web Developer, both periods, updated summaries and Pvt. Ltd. Disabled arrows have no href. No detail route implemented.
+
+npm run typecheck, npm run lint and node --test tools/content.test.mjs passed (7/7). Continue C with local poster frames, video playback and accessible controls.
+
+### 2B C
+
+Local videos use the existing preview URLs. Exact MP4 copies, 664828 and 456660 bytes respectively. Generated 56882 and 123052 byte WebP posters from the overview frames at 11.45s and 0.40s. No screenshot extraction. Native muted inline loops use intersection and tab visibility. Cognizant is the default. Choose a company label or video to switch, pause or play. Reduced motion starts on posters. The unavailable arrows use the configured study and slug without creating a route.
+
+npm run build and lint passed. Chromium probe found no video loads at Home, advancing Cognizant time and then Wild playback with Cognizant paused. Continue D with three real navigation targets and regression capture updates.
+
+### 2B D
+
+The registry exposes exactly Home, About and Experience. Preserved the ruler logic, Home CTA and About source. Reserved About's previous ruler space above Experience. Moved regression captures to artifacts/review/2b. Updated count assumptions, replaced End on short About with scrolling to the end of that section and checked tab order through both players. Initial 56/57 run found the focus check was targeting the active link after tabbing scrolled Experience into view. Now checks the focused Home link and confirms activation.
+
+npm run build passed. Home and About suites passed. npm run test:e2e -- navigation.spec.ts passed 23/23 after the focus fix. Continue E, calibrate the longer copy and both videos across nine viewports.
+
+### 2B E
+
+Calibrated heading, dividers and responsive media widths with separate shallow-screen spacing. Stacked at 320, 390 and 768. Two columns from 1024 through 2560. At 320 scroll down to see the second preview. Both primary desktop frames keep 25:9, mobile also keeps the full diagram (the mobile design has a simplified graphic). Preserved both owner dates and the longer second summary, using three lines at 390. Matched fallback font metrics to eliminate initial punctuation shifts. Adjusted desktop rule offsets and shallow end padding for the final run.
+
+Nine browser geometry probes showed no horizontal spill. Three delayed-font probes passed after tuning. Provisional 2A comparisons found only mobile marker edge differences. Continue F with automated media tests, all mandatory checks, nine production captures, hash and Git checks.
+
+### 2B F
+
+Final checks from the application folder using Node 24 and the existing lockfile.
+
+- `node tools/check-references.mjs "../Reference"` matched 31/31. All 31 SHA-256 hashes and the owner's pre-existing `src/content/experience.ts` hash matched the start of 2B. All original 29 match the prior 2A hashes.
+- `node --test tools/content.test.mjs` passed 7/7. `npm run lint`, `npm run typecheck`, `npm run build` passed. Static / and not-found, no study routes. `npm run test:e2e` passed 84/84 Chromium tests in 14.7s, including 10 foundation, 20 Home, 14 About, 23 navigation and 17 Experience. Zero final failures and skips. `git diff --check` passed. Nonblocking terminal colour and Windows line ending warnings.
+- Actual media advancing, switching, pause, offscreen, keyboard, touch, reduced motion, network failure, no-JS posters, direct hash, refresh and history verified. Additional loop boundary probes showed both still playing muted after wrapping. The two MP4s matched the supplied copies and export. Sampled local frames show generic workflow amounts and tiger/mentor UI. No apparent private records or credentials. Public-use rights are not established by visual inspection. Keep the separate Mentor Flow and claim-routing clips private. Physical-device, Safari and Firefox validation still pending.
+- 320×640 (272×98, scroll), 390×844 (342×123), 768×1024 (604×217) stacked. 1024×768 (491×177), 1280×720 (609×219), 1366×768 (648×233), 1440×900 (682×246), 1920×1080 (902×325), 2560×1440 (1194×430) two columns. No page overflow. Verified at 200% text for page width at 320, 390, 768 and 1440.
+- All nine captures in `artifacts/review/2b/` are ignored. Chromium export, DPR 1 at 100%, fonts ready. Cognizant frozen at 11.45s for the correction loop, Wild at 0.40s for unobstructed Field stories. Wild progress bar, pointer timing and crop differ from the reference. The owner titles, dates and responsibilities supersede the older reference text, changing wrapping and arrow placement. The second role has an extra date line. Ruler remains active on Experience.
+
+| Experience | Home | About | Reference comparison |
+| --- | --- | --- | --- |
+| experience-monitor-2560x1440.png | home-monitor-2560x1440.png | about-monitor-2560x1440.png | Media starts at x=1212, y=276 and 757. Matching frame positions. Minor type and line-weight differences. |
+| experience-laptop-1440x900.png | home-laptop-1440x900.png | about-laptop-1440x900.png | x=672, y=179 and 478. Text and arrow widths differ with abbreviated name. |
+| experience-mobile-390x844.png | home-mobile-390x844.png | about-mobile-390x844.png | x=24, y=282 and 604. Full overview diagram has smaller type than the simplified mobile mockup. First frame is 123px tall versus 126px. Middle divider about 7px higher. |
+
+Final RGB comparisons of all six Home and About images against 2A returned zero changed pixels, superseding the provisional D/E observations. Local preview http://localhost:3000/#experience returned 200 with the updated role. Use `npm run dev` if stopped or `npm run preview` after a build on port 4173. Nine modified files include one untouched owner edit. Nine untracked additions. No stage, commit, push, deployment or detail implementation. Preserve the missing Howrah Bridge photo status. Do not treat Mentor Flow as the configured WildByNature-Platform-Architecture.mp4.
+
+31/31 references unchanged, 7/7 content and 84/84 Chromium tests passed. Static build, lint, typecheck, whitespace and six regression image comparisons passed. Stop for manual review. Wait for explicit owner approval before 2C.
 
 ## Milestone 2A About
 
@@ -295,3 +400,16 @@ Earlier rows describe the state at that checkpoint. The 0 recheck supersedes the
 | 21 Dec 2026 | 2A C | Both logs and 2A files above | npm run build and npm run test:e2e -- navigation.spec.ts home.spec.ts --reporter=list passed 40/40 on rerun | Missing standalone Howrah Bridge photo. Placeholder only | Continue with D, compare typography, spacing, active marker and Home captures at all requested sizes. |
 | 21 Dec 2026 | 2A D | Both logs and 2A files above | Home and navigation rerun passed 40/40. Direct #about delayed-font probes showed no shifts at nine widths. Home RGB comparison matched desktop and differed at seven mobile marker-edge pixels | Missing standalone Howrah Bridge photo. Placeholder only | Continue with E, test About and rerun mandatory checks against the latest export, regenerate all six captures and verify Git. |
 | 21 Dec 2026 | 2A E | Both logs and 2A files above | 29/29 references unchanged, 7/7 content and 64/64 Chromium tests passed, lint, typecheck, export and whitespace checks passed | Missing standalone Howrah Bridge photo. Placeholder only | Stop for owner review. Final visual acceptance awaits the approved photo and crop verification. |
+| 21 Dec 2026 | 2B A | Both logs and 2B files above | Original 29 references match the 2A hashes. node tools/check-references.mjs passed 31/31 after indexing | Owner copy differs from references. Study links pending. About photo still missing | Continue B with the two owner entries in the section registry. |
+| 21 Dec 2026 | 2B B | Both logs and 2B files above | npm run typecheck, npm run lint and node --test tools/content.test.mjs passed (7/7) | Owner copy differs from references. Study links pending. About photo still missing | Continue C with local poster frames, video playback and accessible controls. |
+| 21 Dec 2026 | 2B C | Both logs and 2B files above | npm run build and lint passed. Chromium probe found no video loads at Home, advancing Cognizant time and then Wild playback with Cognizant paused | Owner copy differs from references. Study links pending. About photo still missing | Continue D with three real navigation targets and regression capture updates. |
+| 21 Dec 2026 | 2B D | Both logs and 2B files above | npm run build passed. Home and About suites passed. npm run test:e2e -- navigation.spec.ts passed 23/23 after the focus fix | Owner copy differs from references. Study links pending. About photo still missing | Continue E, calibrate the longer copy and both videos across nine viewports. |
+| 21 Dec 2026 | 2B E | Both logs and 2B files above | Nine browser geometry probes showed no horizontal spill. Three delayed-font probes passed after tuning. Provisional 2A comparisons found only mobile marker edge differences | Owner copy differs from references. Study links pending. About photo still missing | Continue F with automated media tests, all mandatory checks, nine production captures, hash and Git checks. |
+| 21 Dec 2026 | 2B F | Both logs and 2B files above | 31/31 references unchanged, 7/7 content and 84/84 Chromium tests passed. Static build, lint, typecheck, whitespace and six regression image comparisons passed | Owner copy differs from references. Study links pending. About photo still missing | Stop for manual review. Wait for explicit owner approval before 2C. |
+| 21 Dec 2026 | 2B.1 A | See 2B.1 files | 31/31 references, 7/7 content, lint, typecheck and export passed. 83/84 baseline browser tests passed, 0 skipped. The temporary navigation fixture sometimes found three links instead of six (2/3 passed on isolated repeat) | About photo pending | Audit causes in B and retain the fixture assertion. |
+| 21 Dec 2026 | 2B.1 B | See 2B.1 files | No baseline horizontal overflow. Measurements confirmed a shortage of vertical space and weak mobile separation | About photo pending | Implement C using section-specific width and height limits and independent mobile spacing. |
+| 21 Dec 2026 | 2B.1 C | See 2B.1 files | Production build and 36 preliminary geometry checks passed for width. At 1440×700 About now clears the ruler by 56px. Final tuning and target assertions pending | About photo pending | Continue D with section-level visibility, explicit independent user intent and exact supplied filenames. |
+| 21 Dec 2026 | 2B.1 D | See 2B.1 files | Fixed a local visible selector name collision caught by the build. Rebuilt and verified concurrent playback in Chromium at 390×844 (both 0.539→1.097s). On return the paused clip stayed at 1.171s and the other resumed | About photo pending | Continue E with production regression tests, real zoom and full before/after evidence. |
+| 21 Dec 2026 | 2B.1 E | See 2B.1 files | 31/31 references, 7/7 content, lint, typecheck, static export and git diff --check passed. After correcting a duplicate test title, a parallel run exhausted memory (91/98). Serial testing exposed a measurement race (97/98). Final npm run test:e2e -- --workers=1 passed 101/101 with zero skips. See before/after measurement files, playback.json, tab.json, focus.json and zoom/log.json | About photo pending | Continue F with permanent standards and changed player ownership documentation. |
+| 21 Dec 2026 | 2B.1 F | See 2B.1 files | Cross-checked documented dimensions with theme and section modules. Kept project selection separate from Experience | About photo pending | Finish G with the measured comparison, integrity checks, preview and owner review package. |
+| 21 Dec 2026 | 2B.1 G | See 2B.1 files | 31/31 references, 7/7 content, lint, typecheck, static build and 101/101 Chromium tests passed. After restoring the marker assertion and saving the focus checks, one repeat hit a worker memory failure and tap timeout (99/101). Full rerun passed with one worker and process-local memory limits. No skips. No staging or deployment | About photo pending | Wait for explicit owner visual approval of 2B.1. Review the gallery and concurrent playback first. |

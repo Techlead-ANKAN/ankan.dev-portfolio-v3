@@ -3,8 +3,8 @@ import { about } from "../../src/content/about";
 
 const primary = new Map([
   [390, { name: "mobile", frame: [24, 26, 342, 217], pin: 87 }],
-  [1440, { name: "laptop", frame: [88, 91, 560, 610], pin: 378 }],
-  [2560, { name: "monitor", frame: [193, 138, 930, 995], pin: 672 }],
+  [1440, { name: "laptop", frame: [130, 122, 493, 534], pin: 378 }],
+  [2560, { name: "monitor", frame: [260, 158, 861, 933], pin: 672 }],
 ]);
 
 test("the exported About section is readable without JavaScript", async ({ browser, baseURL }) => {
@@ -40,7 +40,7 @@ test("the exported About section is readable without JavaScript", async ({ brows
 
 for (const [width, height] of [
   [320, 640], [390, 844], [768, 1024], [1024, 768], [1280, 720],
-  [1366, 768], [1440, 900], [1920, 1080], [2560, 1440],
+  [412, 924], [1366, 768], [1440, 700], [1536, 730], [1440, 900], [1920, 1080], [2560, 1440],
 ]) {
   test(`About composition and navigation at ${width}×${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
@@ -91,16 +91,18 @@ for (const [width, height] of [
     }
     expect(frame.bottom).toBeLessThan(ruler.top);
     await expect(active).toBeInViewport({ ratio: 1 });
-    const target = primary.get(width);
+    const target = height === 700 ? undefined : primary.get(width);
     if (target) {
       expect(layout.scale).toEqual([1, 1]);
       expect([frame.x, frame.y, frame.width, frame.height].map(Math.round)).toEqual(target.frame);
       expect(layout.lines).toEqual(width === 390 ? [4, 3] : [3, 2]);
       expect(Math.abs(marker.x + marker.width / 2 - target.pin)).toBeLessThan(1);
-      await page.screenshot({ path: `artifacts/review/2a/about-${target.name}-${width}x${height}.png` });
+      await page.screenshot({ path: `artifacts/review/2b.1/after/about-${target.name}-${width}x${height}.png` });
     }
     if (width === 320) {
-      await page.keyboard.press("End");
+      // About is no longer the last section. Reveal its education rows above the ruler.
+      await page.evaluate(() => window.scrollBy(0, document.querySelector("#about")!.getBoundingClientRect().bottom -
+        document.querySelector("nav")!.getBoundingClientRect().top));
       await expect.poll(async () => (await page.locator("#about dl").boundingBox())!.y + education.height)
         .toBeLessThan(ruler.top);
       await expect(active).toHaveText("/About");

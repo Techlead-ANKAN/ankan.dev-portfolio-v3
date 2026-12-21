@@ -1,0 +1,66 @@
+.player,
+.still {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: inherit;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.player video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.control {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--paper);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.control svg {
+  width: 18px;
+}
+
+.player:is(:hover, :focus-visible, [data-prompt="true"]) .control {
+  opacity: 1;
+}
+
+.failure {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-sm);
+  background: var(--line);
+  color: var(--ink);
+  font: var(--size-label) / var(--leading-body) var(--font-label);
+  cursor: default;
+}
+
+@media (scripting: none) {
+  .player {
+    display: none;
+  }
+
+  .still {
+    cursor: default;
+    border-radius: var(--radius);
+  }
+}

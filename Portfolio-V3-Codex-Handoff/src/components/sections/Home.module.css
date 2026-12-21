@@ -11,11 +11,11 @@
 
 .home {
   container-type: inline-size;
-  min-block-size: 100svh;
+  min-block-size: var(--view-height);
 }
 
 .composition {
-  --plate-width: min(66.8cqw, 23rem);
+  --plate-width: min(66.8cqw, 21.5rem);
   display: grid;
   justify-items: start;
   grid-template-columns: minmax(0, 1fr);
@@ -49,7 +49,7 @@
   margin-block-start: 0.17em;
   margin-inline-start: -0.055em;
   font-family: "Inter Variable", "Home fallback", var(--font-body);
-  font-size: min(27cqw, 7.5rem);
+  font-size: min(25.5cqw, 6.75rem);
   font-weight: 710;
   line-height: 0.88;
   letter-spacing: -0.064em;
@@ -130,42 +130,38 @@
 
 @container (width >= 56rem) {
   .composition {
-    /* Scale the laptop composition more slowly beyond 1264px of content. */
-    --scale: min(0.0791cqw, 0.05123cqw + 0.022rem);
-    --plate-width: calc(534 * var(--scale));
-    --outer-space: max(0px, 7cqw - 5.53rem);
-    /* Keep the approved optical center while leaving the full ruler clear on short screens. */
-    --reserve: max(5.5rem, 106 * var(--scale) + 0.04 * var(--outer-space));
-    grid-template-columns: minmax(0, 1fr) calc(1.303 * var(--plate-width) + var(--outer-space));
+    --plate-width: min(40cqw, max(22rem, 28cqw + 6rem), max(20rem, var(--usable-height) * 0.69));
+    grid-template-columns: minmax(0, 46%) minmax(0, 54%);
     align-items: center;
-    min-block-size: 100svh;
-    padding: var(--space-md) 0 max(var(--ruler-height), var(--reserve) + var(--space-md));
+    min-block-size: var(--view-height);
+    padding: var(--edge-space) 0 calc(var(--ruler-height) + var(--edge-space));
+  }
+
+  .composition figure {
+    /* Center the artwork and its four leaders together in the second column. */
+    margin-inline-start: max(0px, (100% - 1.31 * var(--plate-width)) / 2);
   }
 
   .copy {
-    padding-inline-start: calc(0.49 * var(--outer-space));
-    padding-block-end: calc(34 * var(--scale) + var(--outer-space) * 0.18);
+    padding-inline-start: clamp(0px, 6cqw - 3.4rem, 4rem);
   }
 
   .eyebrow {
-    font-size: max(0.75rem, 14 * var(--scale));
+    font-size: clamp(0.75rem, 1.05cqw, 1.25rem);
   }
 
   .name {
-    margin-block-start: calc(0.265em - var(--outer-space) * 0.15);
-    font-size: calc(151 * var(--scale) + 0.04 * var(--outer-space));
+    margin-block-start: 0.23em;
+    font-size: clamp(5.5rem, min(10cqw, var(--usable-height) * 0.188), 12.75rem);
   }
 
   .intro {
-    margin-block-start: calc(1.87em + var(--outer-space) * 0.17);
-    font-size: max(1rem, 22 * var(--scale) - 0.015 * var(--outer-space));
-    letter-spacing: -0.035em;
+    margin-block-start: 1.65em;
+    font-size: clamp(1rem, min(1.62cqw, var(--usable-height) * 0.033), 1.875rem);
   }
 
   .action {
-    margin-block-start: 1.9em;
-    font-size: max(0.9375rem, 18 * var(--scale) - 0.015 * var(--outer-space));
-    min-inline-size: max(10em, 192 * var(--scale) - 0.06 * var(--outer-space));
-    min-block-size: max(44px, 3em);
+    margin-block-start: 1.8em;
+    font-size: clamp(0.9375rem, 1.36cqw, 1.5rem);
   }
 }

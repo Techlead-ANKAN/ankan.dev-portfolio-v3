@@ -10,7 +10,7 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | --- | --- |
 | `/#home` | Hero CTA leads to Projects. |
 | `/#about` | Location, story and education |
-| `/#experience` | Select from visible roles. Show detail link only when a study exists. |
+| `/#experience` | Render visible roles together. Experience owns section and document visibility. Each player owns independent playback. Enable a detail link only for an available route. |
 | `/#projects` | Default to the configured project or first visible one. Restore `/?project=inventory-api#projects` on return. Read query state in the browser after hydration. |
 | `/#skills` | Render every group and item from skills data independently of the illustrative flow SVG. |
 | `/#contact` | Social and email links, plus the local message composer |
@@ -27,7 +27,7 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | `src/app/experience/[slug]/page.tsx` | Generate experience paths in the same way with `experiences` |
 | `src/components/sections/` | Home, About, Experience, SelectedWork, Skills, Contact and generic text section |
 | `src/components/SectionRuler.tsx` | Marker, anchor links, accessible focus and browser history |
-| `src/components/PreviewPlayer.tsx` | One reusable player, expansion, poster and reduced motion |
+| `src/components/PreviewPlayer.tsx` | Reusable per-clip state, user pause, poster, blocked autoplay and reduced motion. Expansion is planned for Inventory. |
 | `src/components/LinkList.tsx` | Render verified social and project links with wrapping |
 | `src/components/CaseStudy.tsx` | Map detail sections in order and use studyMedia for the correct preview |
 | `src/components/MessageForm.tsx` | Render configured fields, local validation, draft handoff and copy fallback |

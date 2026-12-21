@@ -1,12 +1,13 @@
 # Local design inventory
 
-These are the 29 saved reference filenames identified for this handoff. The supplied ZIP contains the inventory only. Local copies with different names can be mapped by visual inspection. Ankan’s latest local Contact and Message Form references take priority over any older copies.
+These are the 31 indexed reference files, including the two additional Wild By Nature videos. The supplied ZIP contains the inventory only. Local copies with different names can be mapped by visual inspection. Ankan’s latest local Contact and Message Form references take priority over any older copies.
 
 | Section | Expected files |
 | --- | --- |
 | Home | `Home-Monitor.png`<br>`Home-Laptop.png`<br>`Home-Mobile.png` |
 | About | `About-Monitor-2560x1440.png`<br>`About-Laptop-1440x900.png`<br>`About-Mobile-390x844.png` |
-| Experience | `Experience-Monitor-2560x1440.png`<br>`Experience-Laptop-1440x900.png`<br>`Experience-Mobile-390x844.png`<br>`Experience-Cognizant-Motion.mp4` |
+| Experience | `Experience-Monitor-2560x1440.png`<br>`Experience-Laptop-1440x900.png`<br>`Experience-Mobile-390x844.png`<br>`Experience-Cognizant-Motion.mp4`<br>`Experience-Wild-By-Nature-Motion.mp4` |
+| Wild By Nature flow | `Wild-By-Nature-Mentor-Flow.mp4` |
 | Cognizant detail | `Cognizant-Case-Study-Monitor-2560x1440.png`<br>`Cognizant-Case-Study-Laptop-1440x900.png`<br>`Cognizant-Case-Study-Mobile-390x1360.png`<br>`Cognizant-Claim-Routing.mp4` |
 | Selected work | `Selected-Work-Monitor-2560x1440.png`<br>`Selected-Work-Laptop-1440x900.png`<br>`Selected-Work-Mobile-390x844.png`<br>`Inventory-API-Flow.mp4` |
 | Inventory detail | `Inventory-API-Case-Study-Monitor-2560x1440.png`<br>`Inventory-API-Case-Study-Laptop-1440x900.png`<br>`Inventory-API-Case-Study-Mobile-390x1180.png` |
@@ -28,10 +29,14 @@ node tools/check-references.mjs "./references"
 - **CHANGED** means the local file size differs. Compare visually before choosing the latest version.
 - **MULTIPLE** means several files share a name. Select the intended version without overwriting the others.
 - **MISSING** may mean a renamed file or an unextracted archive. Look for equivalents by section. A missing later screen should not block Home.
-- Exit 0 means all 29 names and sizes match. Exit 1 flags items for review. Exit 2 means the folder or a nested path could not be read.
+- Exit 0 means all 31 names and sizes match. Exit 1 flags items for review. Exit 2 means the folder or a nested path could not be read.
 
-For Home and About, also look for standalone artwork such as `Four-layer exploded software stack.png` and `Fogbound Howrah Bridge and River Boat.png`. These optional original assets sit outside the 29-file count. Compare them against the mockups before use.
+For Home and About, also look for standalone artwork such as `Four-layer exploded software stack.png` and `Fogbound Howrah Bridge and River Boat.png`. These optional original assets sit outside the 31-file count. Compare them against the mockups before use.
 
 ## Inspection coverage
 
 The handoff was informed by Home, About, Selected work, Inventory detail and the desktop message form, along with the Inventory video metadata and Skills SVG description. A partial file transfer limited inspection of the other views. Verify the local files against this list during implementation.
+
+## Experience overview media
+
+The two 25:9 overview videos live in `../Reference/Experience Page/`. Preserve the original names in `public/media/` and use matching WebP poster stems. The 2B.1 specification supersedes the earlier WildByNature aliases. Use `Experience-Cognizant-Motion.mp4` and `Experience-Wild-By-Nature-Motion.mp4` simultaneously. Reserve `Cognizant-Claim-Routing.mp4` and `Wild-By-Nature-Mentor-Flow.mp4` for future detail work only. Before publishing a Wild By Nature detail, review the existing architecture description against the mentor demo. Keep the approved professional text intact.
