@@ -12,6 +12,8 @@ export const site = {
   ],
   customSections: [] as { id: string; title: string; paragraphs: string[] }[],
   labels: {
+    sections: "Sections",
+    unavailable: "Section not available yet",
     skip: "Skip to content", preview: "Project preview", expand: "Expand", close: "Close",
     play: "Play", pause: "Pause", replay: "Replay", caseStudy: "View case study",
     backProjects: "Back to Projects", backExperience: "Back to Experience",

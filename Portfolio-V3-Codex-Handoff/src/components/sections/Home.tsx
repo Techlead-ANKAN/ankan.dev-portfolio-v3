@@ -1,4 +1,5 @@
 import { home } from "../../content/home";
+import { site } from "../../content/site";
 import { SoftwareStack } from "../SoftwareStack";
 import styles from "./Home.module.css";
 
@@ -22,7 +23,12 @@ export function Home() {
             })}
           </h1>
           <p className={styles.intro}>{intro}</p>
-          <a className={styles.action} href={action.href}>
+          <a
+            className={styles.action}
+            href={action.href}
+            title={site.labels.unavailable}
+            aria-description={site.labels.unavailable}
+          >
             {action.label}
             <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
               <path d="M2 18 18 2M5 2h13v13" />

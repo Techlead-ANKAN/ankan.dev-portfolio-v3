@@ -1,0 +1,156 @@
+/* Match local fallback metrics while Inter loads so labels keep their centers. */
+@font-face {
+  font-family: "Ruler fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 108%;
+  ascent-override: 89.7%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+
+.ruler {
+  --rail-top: 8px;
+  --label-offset: 39px;
+  --tick: 14px;
+  --pin: 10.5px;
+  --stem: 34px;
+  --inset: max(clamp(8px, 20vw - 58px, 5.13vw), env(safe-area-inset-left), env(safe-area-inset-right));
+  position: relative;
+  margin-block-start: calc(-1 * var(--ruler-height));
+  padding-inline: var(--inset);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  color: var(--muted);
+  font-family: "Inter Variable", "Ruler fallback", var(--font-body);
+  font-size: 0.771rem;
+  letter-spacing: -0.036em;
+  line-height: 1.2;
+}
+
+.ruler[data-sticky="true"] {
+  position: sticky;
+  bottom: 0;
+  margin-block-start: 0;
+  background: var(--background);
+}
+
+.track {
+  position: relative;
+  inline-size: 100%;
+  min-inline-size: max-content;
+  max-inline-size: 140.75rem;
+  margin-inline: auto;
+  block-size: var(--ruler-height);
+}
+
+.scale {
+  position: absolute;
+  inset-block-start: var(--rail-top);
+  inline-size: 100%;
+  block-size: var(--tick);
+  overflow: visible;
+  stroke: var(--ruler-line);
+  border-block-start: 1px solid var(--ruler-line);
+}
+
+.major {
+  stroke: var(--muted);
+  stroke-opacity: 0.72;
+}
+
+.items {
+  display: flex;
+  justify-content: space-between;
+  column-gap: 0.16em;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  top: calc(var(--rail-top) + var(--label-offset));
+  translate: 0 -50%;
+}
+
+.items li {
+  display: flex;
+  justify-content: center;
+}
+
+.items li > * {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: max(44px, 2em);
+  white-space: nowrap;
+  text-decoration: none;
+  position: relative;
+}
+
+.items [aria-current] {
+  font-weight: var(--weight-bold);
+  outline-offset: 2px;
+  color: var(--ink);
+}
+
+.marker {
+  position: absolute;
+  inset-block-start: calc(50% - var(--label-offset) - var(--rail-top));
+  inline-size: var(--pin);
+  block-size: var(--stem);
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 23%, 60% 35%, 60% 100%, 40% 100%, 40% 35%, 0 23%);
+}
+
+@media (width < 48rem) {
+  .items {
+    margin-inline-start: -3px;
+  }
+
+  /* Keep the first pair close to the left end of the mobile scale. */
+  .items li:nth-child(n + 3) {
+    margin-inline-start: clamp(0px, 10vw - 32px, 6px);
+  }
+
+  .items li:nth-child(even):nth-child(n + 4) {
+    margin-inline-start: clamp(0px, 20vw - 64px, 14px);
+  }
+
+  .scale path:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (width >= 48rem) {
+  .ruler {
+    --rail-top: clamp(9px, 0.4vw + 4.24px, 14.5px);
+    --label-offset: clamp(42px, 2.05vw + 26.5px, 79px);
+    --tick: clamp(14px, 0.714vw + 7.72px, 26px);
+    --pin: clamp(11px, 0.54vw + 5.8px, 20px);
+    --stem: clamp(36px, 1.73vw + 18.6px, 63px);
+    --inset: max(6%, env(safe-area-inset-left), env(safe-area-inset-right));
+    font-size: clamp(0.875rem, 0.714vw + 0.4375rem, 1.5625rem);
+  }
+
+  /* Preserve target separation at increased text sizes. Only the ruler scrolls. */
+  .track {
+    min-inline-size: 35.5em;
+  }
+
+  .scale {
+    stroke-width: clamp(1px, 0.057vw, 1.45px);
+  }
+
+  .items {
+    margin-inline: 5%;
+  }
+
+  .items li {
+    flex: 0 0 0;
+    min-inline-size: 0;
+  }
+
+  .items li > * {
+    padding-inline: 0.5em;
+  }
+}

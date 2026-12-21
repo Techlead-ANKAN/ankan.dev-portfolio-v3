@@ -134,11 +134,12 @@
     --scale: min(0.0791cqw, 0.05123cqw + 0.022rem);
     --plate-width: calc(534 * var(--scale));
     --outer-space: max(0px, 7cqw - 5.53rem);
-    --reserve: max(var(--ruler-height), 106 * var(--scale) + 0.04 * var(--outer-space));
+    /* Keep the approved optical center while leaving the full ruler clear on short screens. */
+    --reserve: max(5.5rem, 106 * var(--scale) + 0.04 * var(--outer-space));
     grid-template-columns: minmax(0, 1fr) calc(1.303 * var(--plate-width) + var(--outer-space));
     align-items: center;
     min-block-size: 100svh;
-    padding: var(--space-md) 0 calc(var(--reserve) + var(--space-md));
+    padding: var(--space-md) 0 max(var(--ruler-height), var(--reserve) + var(--space-md));
   }
 
   .copy {

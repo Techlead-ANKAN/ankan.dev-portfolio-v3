@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-padding-block-end: var(--ruler-height);
+}
+
 body {
   margin: 0;
   background: var(--background);

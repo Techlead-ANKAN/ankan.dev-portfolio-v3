@@ -80,7 +80,7 @@ for (const [width, height] of viewports) {
     const device = captureNames.get(width);
     if (device) {
       expect(await page.evaluate(() => [devicePixelRatio, visualViewport?.scale])).toEqual([1, 1]);
-      await page.screenshot({ path: `artifacts/review/1b/${device}-${width}x${height}.png`, fullPage: true });
+      await page.screenshot({ path: `artifacts/review/1c/${device}-${width}x${height}.png`, fullPage: true });
     }
   });
 
@@ -133,7 +133,7 @@ test("mobile touch, reduced motion and static markup", async ({ browser, baseURL
   try {
     await page.goto("/");
     await expect(page.getByRole("img", { name: home.artwork.alt })).toBeVisible();
-    await expect(page.getByRole("listitem")).toHaveText(home.layers);
+    await expect(page.locator("figure").getByRole("listitem")).toHaveText(home.layers);
     await expect(page.locator("figure")).toHaveCSS("animation-name", "none");
     await page.getByRole("link", { name: home.action.label }).tap();
     await expect(page).toHaveURL(home.action.href);

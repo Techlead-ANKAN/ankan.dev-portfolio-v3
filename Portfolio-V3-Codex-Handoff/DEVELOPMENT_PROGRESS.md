@@ -1,6 +1,6 @@
 # Development progress · Portfolio V3
 
-**21 December 2026 · Milestone 1B · Implemented and verified, owner review pending.** 1A approved at `9fa629e`. A, B and C1–C4 complete. Stop for owner review. Begin 1C only with explicit authorization. No authorization for 1C.
+**21 December 2026 · Milestone 1C · Implemented and verified, pending owner review.** 1B approved at `8c8731d`. Stop for owner review. Require explicit authorization before starting 2A. No authorization for 2A.
 
 ## Milestone register
 
@@ -10,8 +10,8 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 · Workspace audit | Verified and approved | Workspace, Git, tools, media map and content | None | DEVELOPMENT_PROGRESS.md, AI_HANDOVER.md | 29/29 references and 7/7 tests | Later artwork and copy decisions below | Preserve the audit as history |
 | 1A · Foundation and design system | Verified and approved | A static foundation, B design system, C layout and browser verification | None | See 1A checkpoint paths below and both tracking files | 29/29 references, 7/7 content tests, lint, typecheck, static build and 10/10 Chromium tests passed | No 1A blocker | Approved at `9fa629e`. Preserve existing foundation checks. |
-| 1B · Homepage and layered illustration | Implemented and verified, owner review pending | A, B and C1–C4 complete | Owner visual approval and manual Git review | Both logs and checkpoint files below | 29/29 references, 7/7 content tests, lint, typecheck, static export, 30/30 Chromium tests, three primary visual comparisons and git diff --check passed | Vector material and type rasterization differences remain. Projects destination and navigation ruler deferred | Stop for owner review. Begin 1C only with explicit authorization. |
-| 1C · Navigation and homepage verification | Pending | None | Shared ruler, anchors, history, CTA, keyboard, captures and Home review | None | Not run | Mobile Contact variant, later sections pending | Map site.navigation to six IDs and check marker alignment at all targets. Use only temporary local destinations until sections exist. |
+| 1B · Homepage and layered illustration | Approved at `8c8731d` | A, B and C1–C4 complete | None | Both logs and checkpoint files below | 29/29 references, 7/7 content tests, lint, typecheck, static export, 30/30 Chromium tests, three primary visual comparisons and git diff --check passed | Vector material and type rasterization differences remain. Projects destination and navigation ruler deferred | Preserve approved composition in 1C. |
+| 1C · Navigation and homepage verification | Implemented and verified, pending owner review | A–D complete, ruler, interaction, calibration and production review | Owner visual and Git review | Both logs and 1C files below | 29/29 references, 7/7 content tests, lint, typecheck, static build, 47/47 Chromium tests and git diff --check passed | Home only. Other sections tested in fixtures. Visual differences in C. Projects CTA has no live target | Stop for owner review. Require explicit authorization before starting 2A. |
 | 2A · About | Pending | None | Photo, location, bio, education and captures | None | Not run | Original photo absent | Verify bridge photo and crops against About PNGs and about.ts. |
 | 2B · Experience | Pending | None | Both roles, selection, previews, study access and captures | None | Not run | Tiger preview, mobile layout and role differences | Compare experience.ts with both visible rows and check approved media and role wording. |
 | 2C · Cognizant case study | Pending | None | Static detail, routing, correction, return link and long mobile check | None | Not run | Mobile diagram and copy differences | Verify detail media and reconcile narrative, then test 100,000 and immediately above. |
@@ -24,6 +24,51 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | 5B · Responsive refinement | Pending | None | Target captures, intermediate widths, zoom, keyboard, safe areas and long pages | None | Not run | Contact interpolation, long-page overflow | Capture at 390×844, 1440×900 and 2560×1440 at 100% and scale 1, then check 320, 768 and 1024 widths. |
 | 6 · Complete QA and optimization | Pending | None | Lint, types, content, browser, static build, routes, motion, accessibility and performance | None | Not run | Requires implemented app and verified content | Run the acceptance suite and serve the export locally for direct-link and failure checks. |
 | 7 · Production preparation | Pending | None | Review metadata, privacy, rights, export, hosting, smoke-test and rollback plan | None | Not run | Host and release authorization unspecified | Review verified output and target with owner. Stop before push or deployment unless explicitly authorized. |
+
+## Milestone 1C navigation and verification
+
+1B committed on master at `8c8731d`. Clean initial tree. Work is local in `Portfolio-V3-Codex-Handoff/`. No dependency changes or changes to the private sibling `../Reference/`.
+
+**Cumulative files** `src/app/layout.tsx`, `src/components/SectionRuler.tsx`, `src/components/SectionRuler.module.css`, `src/components/sections/Home.module.css`, `src/content/site.ts`, `src/content/theme.css`, `DEVELOPMENT_PROGRESS.md`, `AI_HANDOVER.md`, `src/app/globals.css`, `src/components/sections/Home.tsx`, `tests/e2e/home.spec.ts`, `tests/e2e/navigation.spec.ts`.
+
+### 1C A
+
+Reviewed the roadmap, three Home references, source, tests and Git baseline. Added SectionRuler after main, a responsive SVG scale, accent pen, shared height and safe-area allowance. Kept the approved site.navigation order and short labels. Unavailable labels are disabled text. Reserved space in Home without changing the stack. `node tools/check-references.mjs "../Reference"` matched all assets. A Chromium probe of out/ found one Home anchor and inspected the nine sizes. Prevented desktop labels from shrinking inside their alignment slots after the probe. Recheck in C. No review captures yet.
+
+29/29 references, npm run typecheck, lint and build passed. Only Home exists. Dynamic behavior and final layout checks pending. Continue with B, implement and test native anchors and scroll tracking.
+
+### 1C B
+
+Added native hash links, a single frame-coalesced geometry check with resize and DOM observers, sticky positioning with multiple sections, reduced-motion-aware marker animation and bottom scroll padding. No scroll-driven history writes. The approved CTA retains `/#projects` and describes availability via title and aria-description until 3A. Remove this description when Projects ships. Playwright tested focus, touch, history, scroll, motion and no-JS Home. Scoped the static stack list check to its figure to distinguish it from the new list and directed future captures to `artifacts/review/1c/`. No production fixtures.
+
+npm run typecheck, lint and build passed. npm run test:e2e -- navigation.spec.ts --reporter=list passed 5/5. Only Home is live. Multi-section verification is fixture-only. Continue with C, compare production renders at the three primary sizes and measure all nine.
+
+### 1C C
+
+Compared each Home reference with its Chromium production render at DPR 1 and 100% zoom. Above y=753 mobile, 779 laptop and 1247 monitor, RGB pixels match the approved 1B captures exactly. No illustration edits. Matched rail rhythm, tuned the mobile spacing and added a metric-adjusted fallback after the first Home run passed 13/20 with seven delayed-font shift failures. Retest 20/20. Fixed tablet overlap seen at double text size by allowing the ruler alone to scroll. Probe with Chromium's safe area override at 390×844 reserved 34px, with the ruler starting at y=719 and illustration ending at y=705.5.
+
+| Production capture under `artifacts/review/1c/` | Comparison against Home reference |
+| --- | --- |
+| `mobile-390x844.png` | Rail y=761. Home marker bounds x=34–43 y=753–786 match. Label edges differ by up to 2px. Slightly different dot and plate details. |
+| `laptop-1440x900.png` | Rail y≈789. Marker matches x=143–155 y=779–821. Minor tick and glyph differences. CTA remains 1px lower than the reference. |
+| `monitor-2560x1440.png` | Rail y≈1262. Marker x=257–275 starts at y=1248 and ends 1px lower. Some line weights and type edges differ. Cover reflections and ground shadow remain approximate. |
+
+Checked 320×640, 390×844, 768×1024, 1024×768, 1280×720, 1366×768, 1440×900, 1920×1080 and 2560×1440. All clear of Home content with no horizontal overflow. Narrowest layout scrolls vertically. At 200% text, tested 320 and 768 with isolated destinations.
+
+npm run build passed and npm run test:e2e -- home.spec.ts navigation.spec.ts --reporter=list passed 36/36 after corrections. Small type and artwork differences. Only Home is live. Continue with D, run all mandatory commands and recheck screenshots and Git.
+
+### 1C D
+
+Final run from the application directory on Node 24.7.0.
+
+- `node tools/check-references.mjs "../Reference"` matched all 29 filenames and sizes. Reviewed the Home trio separately.
+- `node --test tools/content.test.mjs` passed 7/7. `npm run lint`, `npm run typecheck` and `npm run build` passed. Static output under `out/` includes Home and Next's not-found page.
+- `npm run test:e2e` passed 47/47 including the original 30 and 17 navigation checks. Zero failures or skips in the final suites. Chromium production preview on 127.0.0.1:4173. Verified safe-area behavior with Emulation.setSafeAreaInsetsOverride after an initial probe used an unsupported method name. No physical phone or Safari checks.
+- Final captures in `artifacts/review/1c/` are the three named in C. Rechecked dimensions, marker bounds and identical above-ruler RGB against 1B after regeneration. At 320×640 the document is 692px tall. Touch areas measure at least 44×44 CSS pixels at all nine sizes.
+- `git diff --check` passed. Nonblocking Windows line-ending and terminal color warnings. Nine tracked modifications, three untracked additions, no staged changes. Captures, export and Reference remain ignored. Existing http://localhost:3000 returned 200 with Sections markup. Use `npm run dev` if stopped or `npm run preview` after building.
+- Real section synchronization still requires later content. Home uses native anchors. The other ruler items are unavailable. `/#projects` on the pre-existing CTA only changes the fragment until 3A. For a future authorized 2A, first resolve the missing standalone `public/media/kolkata.png` source against the three About references. No About implementation started. No automatic commit, push or deployment.
+
+29/29 references, 7/7 content tests, lint, typecheck, static build, 47/47 Chromium tests and git diff --check passed. Home only. Other sections tested in fixtures. Visual differences in C. Projects CTA has no live target. Stop for owner review. Require explicit authorization before starting 2A.
 
 ## Milestone 1B homepage and stack
 
@@ -188,3 +233,7 @@ Earlier rows describe the state at that checkpoint. The 0 recheck supersedes the
 | 21 Dec 2026 | 1B C2 | Both logs and 1B C2 paths | Static rebuild and nine viewport captures passed, compared with all three originals | Some reflections, shadows, fin detail and text antialiasing differ. Ruler deferred to 1C | Resume C3 by adding a delayed-font check and final capture filenames, then run all mandatory commands. |
 | 21 Dec 2026 | 1B C3 | Both logs and 1B C3 paths | 29/29 indexed references, 7/7 content tests, 30/30 Chromium tests, lint, typecheck, build and whitespace checks passed | CTA verifies the configured fragment only. No Projects section or navigation system implemented | Resume C4 by checking the three named files in artifacts/review/1b, Git exclusions and the final comparison. |
 | 21 Dec 2026 | 1B C4 | Both logs and 1B C4 paths | 29/29 references, 7/7 content tests, lint, typecheck, static export, 30/30 Chromium tests, three primary visual comparisons and git diff --check passed | Vector material and type rasterization differences remain. Projects destination and navigation ruler deferred | Stop for owner review. Begin 1C only with explicit authorization. |
+| 21 Dec 2026 | 1C A | Both logs and 1C files above | 29/29 references, npm run typecheck, lint and build passed | Only Home exists. Dynamic behavior and final layout checks pending | Continue with B, implement and test native anchors and scroll tracking. |
+| 21 Dec 2026 | 1C B | Both logs and 1C files above | npm run typecheck, lint and build passed. npm run test:e2e -- navigation.spec.ts --reporter=list passed 5/5 | Only Home is live. Multi-section verification is fixture-only | Continue with C, compare production renders at the three primary sizes and measure all nine. |
+| 21 Dec 2026 | 1C C | Both logs and 1C files above | npm run build passed and npm run test:e2e -- home.spec.ts navigation.spec.ts --reporter=list passed 36/36 after corrections | Small type and artwork differences. Only Home is live | Continue with D, run all mandatory commands and recheck screenshots and Git. |
+| 21 Dec 2026 | 1C D | Both logs and 1C files above | 29/29 references, 7/7 content tests, lint, typecheck, static build, 47/47 Chromium tests and git diff --check passed | Home only. Other sections tested in fixtures. Visual differences in C. Projects CTA has no live target | Stop for owner review. Require explicit authorization before starting 2A. |
