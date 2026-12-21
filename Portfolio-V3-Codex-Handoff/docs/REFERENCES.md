@@ -1,0 +1,37 @@
+# Local design inventory
+
+These are the 29 saved reference filenames identified for this handoff. The supplied ZIP contains the inventory only. Local copies with different names can be mapped by visual inspection. Ankan’s latest local Contact and Message Form references take priority over any older copies.
+
+| Section | Expected files |
+| --- | --- |
+| Home | `Home-Monitor.png`<br>`Home-Laptop.png`<br>`Home-Mobile.png` |
+| About | `About-Monitor-2560x1440.png`<br>`About-Laptop-1440x900.png`<br>`About-Mobile-390x844.png` |
+| Experience | `Experience-Monitor-2560x1440.png`<br>`Experience-Laptop-1440x900.png`<br>`Experience-Mobile-390x844.png`<br>`Experience-Cognizant-Motion.mp4` |
+| Cognizant detail | `Cognizant-Case-Study-Monitor-2560x1440.png`<br>`Cognizant-Case-Study-Laptop-1440x900.png`<br>`Cognizant-Case-Study-Mobile-390x1360.png`<br>`Cognizant-Claim-Routing.mp4` |
+| Selected work | `Selected-Work-Monitor-2560x1440.png`<br>`Selected-Work-Laptop-1440x900.png`<br>`Selected-Work-Mobile-390x844.png`<br>`Inventory-API-Flow.mp4` |
+| Inventory detail | `Inventory-API-Case-Study-Monitor-2560x1440.png`<br>`Inventory-API-Case-Study-Laptop-1440x900.png`<br>`Inventory-API-Case-Study-Mobile-390x1180.png` |
+| Skills | `Skills-Monitor-2560x1440.png`<br>`Skills-Laptop-1440x900.png`<br>`Skills-Mobile-390x844.png`<br>`Skills-Flow.svg` |
+| Contact | `Contact-Desktop-v2.png`<br>`Contact-Mobile.png` |
+| Message form | `Message-Form-Desktop.png`<br>`Message-Form-Mobile.png` |
+
+Inventory detail uses the exact same `Inventory-API-Flow.mp4` as Selected work. Both Contact surfaces have desktop and mobile references. Interpolate the laptop layout from the existing desktop and mobile screens.
+
+## Check the folder
+
+From the root of the extracted project, run the command below with Node.js. You can substitute an absolute path in quotes. The checker reads filenames and file sizes recursively, skips symlinks, and never modifies files.
+
+```sh
+node tools/check-references.mjs "./references"
+```
+
+- **MATCH** means a single case-insensitive filename and byte count match the saved inventory. This alone cannot establish visual identity.
+- **CHANGED** means the local file size differs. Compare visually before choosing the latest version.
+- **MULTIPLE** means several files share a name. Select the intended version without overwriting the others.
+- **MISSING** may mean a renamed file or an unextracted archive. Look for equivalents by section. A missing later screen should not block Home.
+- Exit 0 means all 29 names and sizes match. Exit 1 flags items for review. Exit 2 means the folder or a nested path could not be read.
+
+For Home and About, also look for standalone artwork such as `Four-layer exploded software stack.png` and `Fogbound Howrah Bridge and River Boat.png`. These optional original assets sit outside the 29-file count. Compare them against the mockups before use.
+
+## Inspection coverage
+
+The handoff was informed by Home, About, Selected work, Inventory detail and the desktop message form, along with the Inventory video metadata and Skills SVG description. A partial file transfer limited inspection of the other views. Verify the local files against this list during implementation.

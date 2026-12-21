@@ -1,0 +1,147 @@
+[
+  {
+    "group": "Home",
+    "name": "Home-Monitor.png",
+    "bytes": 776011
+  },
+  {
+    "group": "Home",
+    "name": "Home-Laptop.png",
+    "bytes": 381235
+  },
+  {
+    "group": "Home",
+    "name": "Home-Mobile.png",
+    "bytes": 108667
+  },
+  {
+    "group": "About",
+    "name": "About-Monitor-2560x1440.png",
+    "bytes": 1975803
+  },
+  {
+    "group": "About",
+    "name": "About-Laptop-1440x900.png",
+    "bytes": 785698
+  },
+  {
+    "group": "About",
+    "name": "About-Mobile-390x844.png",
+    "bytes": 195493
+  },
+  {
+    "group": "Experience",
+    "name": "Experience-Monitor-2560x1440.png",
+    "bytes": 1044647
+  },
+  {
+    "group": "Experience",
+    "name": "Experience-Laptop-1440x900.png",
+    "bytes": 446930
+  },
+  {
+    "group": "Experience",
+    "name": "Experience-Mobile-390x844.png",
+    "bytes": 160513
+  },
+  {
+    "group": "Experience",
+    "name": "Experience-Cognizant-Motion.mp4",
+    "bytes": 664828
+  },
+  {
+    "group": "Cognizant detail",
+    "name": "Cognizant-Case-Study-Monitor-2560x1440.png",
+    "bytes": 330869
+  },
+  {
+    "group": "Cognizant detail",
+    "name": "Cognizant-Case-Study-Laptop-1440x900.png",
+    "bytes": 181278
+  },
+  {
+    "group": "Cognizant detail",
+    "name": "Cognizant-Case-Study-Mobile-390x1360.png",
+    "bytes": 118736
+  },
+  {
+    "group": "Cognizant detail",
+    "name": "Cognizant-Claim-Routing.mp4",
+    "bytes": 505358
+  },
+  {
+    "group": "Selected work",
+    "name": "Selected-Work-Monitor-2560x1440.png",
+    "bytes": 313760
+  },
+  {
+    "group": "Selected work",
+    "name": "Selected-Work-Laptop-1440x900.png",
+    "bytes": 162831
+  },
+  {
+    "group": "Selected work",
+    "name": "Selected-Work-Mobile-390x844.png",
+    "bytes": 83064
+  },
+  {
+    "group": "Selected work",
+    "name": "Inventory-API-Flow.mp4",
+    "bytes": 678194
+  },
+  {
+    "group": "Inventory detail",
+    "name": "Inventory-API-Case-Study-Monitor-2560x1440.png",
+    "bytes": 375478
+  },
+  {
+    "group": "Inventory detail",
+    "name": "Inventory-API-Case-Study-Laptop-1440x900.png",
+    "bytes": 207187
+  },
+  {
+    "group": "Inventory detail",
+    "name": "Inventory-API-Case-Study-Mobile-390x1180.png",
+    "bytes": 127512
+  },
+  {
+    "group": "Skills",
+    "name": "Skills-Monitor-2560x1440.png",
+    "bytes": 254088
+  },
+  {
+    "group": "Skills",
+    "name": "Skills-Laptop-1440x900.png",
+    "bytes": 147572
+  },
+  {
+    "group": "Skills",
+    "name": "Skills-Mobile-390x844.png",
+    "bytes": 78150
+  },
+  {
+    "group": "Skills",
+    "name": "Skills-Flow.svg",
+    "bytes": 103342
+  },
+  {
+    "group": "Contact",
+    "name": "Contact-Desktop-v2.png",
+    "bytes": 874162
+  },
+  {
+    "group": "Contact",
+    "name": "Contact-Mobile.png",
+    "bytes": 408753
+  },
+  {
+    "group": "Message form",
+    "name": "Message-Form-Desktop.png",
+    "bytes": 145745
+  },
+  {
+    "group": "Message form",
+    "name": "Message-Form-Mobile.png",
+    "bytes": 114485
+  }
+]

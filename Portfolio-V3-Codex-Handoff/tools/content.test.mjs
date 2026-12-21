@@ -1,0 +1,87 @@
+import { test } from "node:test"
+import assert from "node:assert/strict"
+import { contact } from "../src/content/contact.ts"
+import { skills } from "../src/content/skills.ts"
+import { site } from "../src/content/site.ts"
+import { home } from "../src/content/home.ts"
+import { about } from "../src/content/about.ts"
+import { projects, work } from "../src/content/projects.ts"
+import { experiences } from "../src/content/experience.ts"
+import { visible, publicLinks, draftURL, studyParams, studyMedia } from "../src/content/selectors.ts"
+
+function unique(list) {
+  assert.ok(list.every(value => value.trim().length > 0))
+  assert.equal(new Set(list).size, list.length)
+}
+
+test("navigation and CTA resolve to sections", () => {
+  const ids = site.navigation.map(row => row.id)
+  unique(ids)
+  const known = ["home","about","experience","projects","skills","contact", ...site.customSections.map(s => s.id)]
+  unique(known)
+  assert.ok(ids.every(id => known.includes(id)))
+  if (home.action.href.startsWith("/#")) assert.ok(ids.includes(home.action.href.slice(2)))
+  assert.ok(about.heading.trim())
+})
+
+test("social handles need only a label and HTTPS URL", () => {
+  const extra = { label: "Community", url: "https://example.org/profile" }
+  const links = publicLinks([...contact.socials, extra])
+  assert.equal(links.length, contact.socials.length + 1)
+  assert.deepEqual(links.at(-1), extra)
+  unique(contact.socials.map(s => s.url))
+  assert.deepEqual(publicLinks([{ label: "Empty", url: "" }, { label: "Bad", url: "javascript:void(0)" }]), [])
+})
+
+test("skill names and groups can grow independently of the SVG", () => {
+  unique(skills.groups.map(g => g.title))
+  skills.groups.forEach(group => unique(group.items))
+  const copy = structuredClone(skills)
+  copy.groups.push({title: "Sample group", items: ["Sample skill"]})
+  copy.groups.at(-1).items.push("Another skill")
+  assert.equal(copy.groups.at(-1).items.length, 2)
+  assert.deepEqual(copy.flow, skills.flow)
+})
+
+test("an experience can be added with or without a study", () => {
+  const sample = {slug: "temporary-example", title: "Example", role: "Developer", summary: "Test"}
+  const rows = [...experiences, sample]
+  assert.equal(visible(rows).length, visible(experiences).length + 1)
+  assert.deepEqual(studyParams(rows), studyParams(experiences))
+  sample.study = { title: "Details", intro: "Test", sections: [] }
+  assert.equal(studyParams(rows).at(-1).slug, sample.slug)
+  sample.hidden = true
+  assert.deepEqual(studyParams(rows), studyParams(experiences))
+})
+
+test("projects keep stable unique slugs and filter missing links", () => {
+  const active = visible(projects)
+  if (active.length) assert.ok(active.some(p => p.slug === work.defaultSlug))
+  for (const p of [...projects, ...experiences]) {
+    const configured = (p.links || []).filter(link => link.url.trim())
+    assert.equal(publicLinks(configured).length, configured.length)
+  }
+  const entry = { slug: "example" }
+  assert.throws(() => visible([entry,entry]), /repeated slug/)
+  assert.equal(visible([...projects, {slug:"temporary-project",title:"Sample",summary:"Test",stack:[]}]).length,active.length+1)
+})
+
+test("case studies inherit the preview unless explicitly overridden", () => {
+  const inventory = projects.find(p => p.slug === "inventory-api")
+  if (inventory?.study) {
+    assert.ok(inventory.preview?.src)
+    assert.equal(studyMedia(inventory).src, inventory.preview.src)
+  }
+  const detail = {src: "/detail.mp4"}
+  assert.equal(studyMedia({preview:{src:"/overview.mp4"},study:{media:detail}}),detail)
+})
+
+test("an empty contact email never starts a draft and special characters survive", () => {
+  unique(contact.form.fields.map(f => f.id))
+  assert.equal(draftURL("", "Test", "Test"), null)
+  const body = "Ankan & team + #1\nA second line"
+  const url = new URL(draftURL("test@example.org", "Work", body))
+  assert.equal(url.protocol, "mailto:")
+  assert.equal(url.searchParams.get("body"), body)
+  if (contact.email) assert.ok(draftURL(contact.email,contact.form.subject,body))
+})

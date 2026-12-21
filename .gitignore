@@ -1,0 +1,51 @@
+
+# ==========================================
+# Portfolio V3 — Git Exclusion Rules
+# ==========================================
+
+# Private design references
+/Reference/
+
+# Dependencies
+node_modules/
+
+# Next.js and production builds
+.next/
+out/
+build/
+dist/
+.next-cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Testing and visual review artifacts
+coverage/
+playwright-report/
+playwright/.cache/
+test-results/
+review-screenshots/
+
+# Cache and temporary files
+.cache/
+.turbo/
+*.tsbuildinfo
+*.tmp
+*.log
+
+# Deployment configuration
+.vercel/
+.netlify/
+
+# Local IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

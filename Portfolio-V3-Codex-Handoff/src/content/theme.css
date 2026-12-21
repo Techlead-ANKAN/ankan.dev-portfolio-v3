@@ -1,0 +1,11 @@
+:root {
+  --paper: #f4f5f3;
+  --ink: #181a1b;
+  --muted: #53595a;
+  --line: #cbcdcc;
+  --accent: #ff5719;
+  --font-body: Inter, Arial, sans-serif;
+  --font-label: "SFMono-Regular", Consolas, monospace;
+  --gutter: clamp(1.375rem, 6.1vw, 10rem);
+  --ruler-height: 5.5rem;
+}

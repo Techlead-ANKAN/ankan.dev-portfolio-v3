@@ -1,0 +1,39 @@
+# Acceptance checks
+
+Run the relevant checks for each stage. Keep evidence in a local, ignored folder such as `artifacts/review/01-home/`. Capture the implementation in a browser at 100% zoom with device scale factor 1 for exact pixel comparisons. Wait for fonts and images. Pause moving media at a consistent frame.
+
+## Capture matrix
+
+| View | Required checks |
+| --- | --- |
+| 390×844 | Home, About, Experience, Projects, Skills, Contact and form. Confirm tap targets, safe area and no horizontal overflow. |
+| 390 px wide, full page | Compare Inventory detail to the 1180 px tall reference and Cognizant detail to the 1360 px reference. Verify scrolling at 844 px viewport height. |
+| 1440×900 | Compare full desktop compositions, text wraps, balanced columns and ruler position. |
+| 2560×1440 | Check maximum widths, image sharpness and marker alignment. |
+| 320, 768 and 1024 px wide | Look for wrapping, overlap, keyboard obstruction and clipped media. |
+
+## Interaction checks
+
+- [ ] Home displays two name lines, the orange dot, four ordered stack labels and working “See my work”. Test all six destinations and browser back/forward. In stage 1 allow only clearly marked local placeholders.
+- [ ] Tab through each page. Focus is visible, follows reading order and stays clear of the ruler. At 200% text zoom the layout remains usable.
+- [ ] Select each project with a keyboard and touch. No stale caption or URL remains. Open the case study directly, then return to the same item.
+- [ ] Verify the same Inventory media URL in both places. Test pause, expansion, Escape, focus return, reduced motion and network failure. Ensure inactive players stop.
+- [ ] Confirm that the two Cognizant videos appear in the right views. Test the described threshold at 100,000 and immediately above it against the supplied narrative.
+- [ ] Test the local form with no email address, a valid address, invalid input, long text and a missing email app. Verify the email draft fields and copy fallback. Do not send a real email.
+- [ ] In a temporary copy, add a social handle, one skill, a company, a case study and a project. Change heading text, an accent color and navigation order. Confirm updates without component edits. Check long names, empty lists, hidden records and missing icons.
+- [ ] Build the static site. Confirm all visible case studies open on direct navigation and hidden or absent studies have no exported route. Confirm responsive tabs or lists can grow and no example URLs remain.
+- [ ] Check optional links, metadata, social previews and unknown slugs. Remove placeholders and confirm there are no broken links or runtime errors before release.
+
+## Verification commands
+
+For the proposed npm setup run each configured command from the project root. Record pass, failure or skipped with reason. A missing test suite is an outstanding task.
+
+```sh
+npm run lint
+npm run typecheck
+node --test tools/content.test.mjs
+npm run test:e2e
+npm run build
+```
+
+For release, review indexability, private data exclusion, media rights, link accuracy and rollback steps. Publish only on the owner's request. Smoke-test the actual deployment and record the working revision.
