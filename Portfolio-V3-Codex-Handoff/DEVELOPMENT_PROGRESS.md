@@ -1,6 +1,6 @@
 # Development progress · Portfolio V3
 
-**21 December 2026 · Milestone 1C · Implemented and verified, pending owner review.** 1B approved at `8c8731d`. Stop for owner review. Require explicit authorization before starting 2A. No authorization for 2A.
+**21 December 2026 · Milestone 2A · Engineering verified, photo and visual approval pending.** 1C approved at `6ca451d`. Stop for owner review. Final visual acceptance awaits the approved photo and crop verification. No 2B authorization.
 
 ## Milestone register
 
@@ -11,8 +11,8 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | 0 · Workspace audit | Verified and approved | Workspace, Git, tools, media map and content | None | DEVELOPMENT_PROGRESS.md, AI_HANDOVER.md | 29/29 references and 7/7 tests | Later artwork and copy decisions below | Preserve the audit as history |
 | 1A · Foundation and design system | Verified and approved | A static foundation, B design system, C layout and browser verification | None | See 1A checkpoint paths below and both tracking files | 29/29 references, 7/7 content tests, lint, typecheck, static build and 10/10 Chromium tests passed | No 1A blocker | Approved at `9fa629e`. Preserve existing foundation checks. |
 | 1B · Homepage and layered illustration | Approved at `8c8731d` | A, B and C1–C4 complete | None | Both logs and checkpoint files below | 29/29 references, 7/7 content tests, lint, typecheck, static export, 30/30 Chromium tests, three primary visual comparisons and git diff --check passed | Vector material and type rasterization differences remain. Projects destination and navigation ruler deferred | Preserve approved composition in 1C. |
-| 1C · Navigation and homepage verification | Implemented and verified, pending owner review | A–D complete, ruler, interaction, calibration and production review | Owner visual and Git review | Both logs and 1C files below | 29/29 references, 7/7 content tests, lint, typecheck, static build, 47/47 Chromium tests and git diff --check passed | Home only. Other sections tested in fixtures. Visual differences in C. Projects CTA has no live target | Stop for owner review. Require explicit authorization before starting 2A. |
-| 2A · About | Pending | None | Photo, location, bio, education and captures | None | Not run | Original photo absent | Verify bridge photo and crops against About PNGs and about.ts. |
+| 1C · Navigation and homepage verification | Approved at `6ca451d` | A–D complete, ruler, interaction, calibration and production review | None | Both logs and 1C files below | 29/29 references, 7/7 content tests, lint, typecheck, static build, 47/47 Chromium tests and git diff --check passed | Home only. Other sections tested in fixtures. Visual differences in C. Projects CTA has no live target | Retain regression evidence in artifacts/review/1c. |
+| 2A · About | Engineering verified, photo and visual approval pending | A–E recorded below | Approved photo, crop verification and owner review | Both logs and 2A files below | 29/29 references unchanged, 7/7 content and 64/64 Chromium tests passed, lint, typecheck, export and whitespace checks passed | Missing standalone Howrah Bridge photo. Placeholder only | Stop for owner review. Final visual acceptance awaits the approved photo and crop verification. |
 | 2B · Experience | Pending | None | Both roles, selection, previews, study access and captures | None | Not run | Tiger preview, mobile layout and role differences | Compare experience.ts with both visible rows and check approved media and role wording. |
 | 2C · Cognizant case study | Pending | None | Static detail, routing, correction, return link and long mobile check | None | Not run | Mobile diagram and copy differences | Verify detail media and reconcile narrative, then test 100,000 and immediately above. |
 | 3A · Selected Work | Pending | None | Selector, shared player, captions, expansion, links and state | None | Not run | Blank links and missing secondary previews | Check visible projects and default slug, then bind Inventory to its one video. |
@@ -24,6 +24,59 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | 5B · Responsive refinement | Pending | None | Target captures, intermediate widths, zoom, keyboard, safe areas and long pages | None | Not run | Contact interpolation, long-page overflow | Capture at 390×844, 1440×900 and 2560×1440 at 100% and scale 1, then check 320, 768 and 1024 widths. |
 | 6 · Complete QA and optimization | Pending | None | Lint, types, content, browser, static build, routes, motion, accessibility and performance | None | Not run | Requires implemented app and verified content | Run the acceptance suite and serve the export locally for direct-link and failure checks. |
 | 7 · Production preparation | Pending | None | Review metadata, privacy, rights, export, hosting, smoke-test and rollback plan | None | Not run | Host and release authorization unspecified | Review verified output and target with owner. Stop before push or deployment unless explicitly authorized. |
+
+## Milestone 2A About
+
+Work from `Portfolio-V3-Codex-Handoff/` on master. Clean baseline at `6ca451d`. Keep private `../Reference/` read-only. No dependencies added.
+
+**Cumulative files** `DEVELOPMENT_PROGRESS.md`, `AI_HANDOVER.md`, `src/app/page.tsx`, `src/components/sections/index.ts`, `src/components/sections/About.tsx`, `src/components/sections/About.module.css`, `src/content/about.ts`, `src/app/layout.tsx`, `src/app/globals.css`, `src/components/SectionRuler.tsx`, `tests/e2e/navigation.spec.ts`, `tests/e2e/home.spec.ts`, `src/components/SectionRuler.module.css`, `tests/e2e/about.spec.ts`.
+
+### 2A A
+
+Reviewed instructions, docs, tests, installed Next image guidance, Git and the three native About PNGs. The copy matches about.ts. Measured photo frames at x/y with width × height. Monitor 193/138, 930×995. Laptop 88/91, 560×610. Mobile 24/26, 342×217 above text. Desktop education pairs share rows, mobile stacks them. No standalone photo in workspace or named source in Git history. Do not extract or substitute. Keep /media/kolkata.png configured, show an explicit temporary placeholder and defer photo review.
+
+Reference checker matched 29/29. Captured SHA-256 baselines for all 29 files in memory. Continue with B, implement About after Home and reserve the measured frame.
+
+### 2A B
+
+Added an ordered component registry for Home and About, the #about section, labeled figure, location caption, h2, story and education definition list. Existing content drives all facts. about.photo.available is false, preventing requests for the missing file. The future image uses a reserved, monochrome cover frame. No Home or theme changes. Browser probe on out/ measured the three target frame dimensions and origins and found no page-width overflow at nine sizes.
+
+npm run typecheck, npm run lint and npm run build passed. Continue with C, expose both anchors in the static export and test actual navigation.
+
+### 2A C
+
+The registry now supplies both initial anchors to SectionRuler in static HTML. Four future labels stay disabled. Updated one-section assumptions, scoped figure selectors, checked the reserved space at the end of short Home layouts and moved Home viewport captures to artifacts/review/2a/home-*.png. Fixtures cover only absent sections. First build caught a test DOM type error, fixed via getBoundingClientRect. The first 19/20 navigation run exposed Chromium restoring y=367 after fast clicks. Replaced global scroll padding with a scroll margin on focused main content, keeping sticky anchors outside that rule. Verified real clicks, single active change per scroll direction, keyboard, touch, motion, direct entry, refresh and history.
+
+npm run build and npm run test:e2e -- navigation.spec.ts home.spec.ts --reporter=list passed 40/40 on rerun. Continue with D, compare typography, spacing, active marker and Home captures at all requested sizes.
+
+### 2A D
+
+Calibrated grid, label, paragraph widths, line heights, location tag and education dividers from separate comparisons of the three references. Preserved the phrase “web app” with a nonbreaking space in about.ts. Tuned monitor spacing independently. Shared the ruler's fallback font metrics in globals.css for education alignment. On short screens, use the existing geometry check to keep the sticky ruler out of the first illustration until Home's reserved space reaches the viewport edge. No Home source or artwork changes. Verified all nine widths, 320×640 uses natural vertical scroll. Matched primary frame bounds. Provisional captures in artifacts/review/2a/ show small glyph, tick and marker differences, with the original photo still pending. Adjusted the narrow education gap and tablet end padding before final checks.
+
+Home and navigation rerun passed 40/40. Direct #about delayed-font probes showed no shifts at nine widths. Home RGB comparison matched desktop and differed at seven mobile marker-edge pixels. Continue with E, test About and rerun mandatory checks against the latest export, regenerate all six captures and verify Git.
+
+### 2A E
+
+Final verification on Node 24.7.0 from the application directory. Fixed an intermediate React lint warning and error by using scrollBy on the ruler with an explicit ref dependency. Repeated the full sequence.
+
+- `node tools/check-references.mjs "../Reference"` matched every indexed filename and size. The 29 SHA-256 results matched the pre-edit baseline.
+- `node --test tools/content.test.mjs` passed 7/7. `npm run lint`, `npm run typecheck`, `npm run build` passed. Static Home and About at / plus the Next not-found output. No standalone About route.
+- `npm run test:e2e` passed 64/64 in Chromium. Foundation 10, Home 20, ruler 20, About 14. Zero failures or skips in either final suite. Includes no-JS content and anchor checks, direct #about, reload, active marker, scrolling, history, touch, keyboard, reduced motion, double text and delayed fonts. Without JavaScript, anchors work but the live marker requires hydration. No physical-device or cross-browser signoff.
+- `git diff --check` passed. Nonblocking CRLF and terminal color warnings. Ten tracked edits and four untracked source/test additions. Nothing staged. Confirmed Reference, out/ and all six screenshots ignored. Dev preview http://localhost:3000/#about returned 200 with both anchor and content. If stopped, use `npm run dev`. Use `npm run preview` after building for the export on 4173.
+
+**Production evidence** at `artifacts/review/2a/`, Chromium 100% zoom, scale 1. All About screenshots show the labeled temporary frame and active About marker. Both paragraphs match the reference line counts and wraps, with minor type edges, caption and rule differences.
+
+| About | Home regression | Comparison |
+| --- | --- | --- |
+| about-monitor-2560x1440.png | home-monitor-2560x1440.png | Frame 930×995 at 193/138. Some heading edges differ by 4px and marker ends 1px lower. Home PNG identical to 1C. |
+| about-laptop-1440x900.png | home-laptop-1440x900.png | Frame 560×610 at 88/91. Some heading edges differ by 3px, education by about 1px. Home PNG identical to 1C. |
+| about-mobile-390x844.png | home-mobile-390x844.png | Frame 342×217 at 24/26. Label and text edges differ about 1px. Home differs on seven marker pixels only. |
+
+All nine sizes passed. Stacked at 320×640, 390×844 and 768×1024. Two columns at 1024×768, 1280×720, 1366×768, 1440×900, 1920×1080 and 2560×1440. At 320×640 scroll to read the education rows above the ruler. The four remaining destinations stay disabled. CTA fragment remains unchanged until 3A.
+
+**Photo follow-up** after an approved standalone source arrives, verify it against all three references, optimize locally, put it at `public/media/kolkata.png` or update the configured path, set `about.photo.available` to true, recalibrate both crops and rerun all checks and captures before visual signoff. No extraction from screenshots.
+
+29/29 references unchanged, 7/7 content and 64/64 Chromium tests passed, lint, typecheck, export and whitespace checks passed. Stop for owner review. Final visual acceptance awaits the approved photo and crop verification.
 
 ## Milestone 1C navigation and verification
 
@@ -237,3 +290,8 @@ Earlier rows describe the state at that checkpoint. The 0 recheck supersedes the
 | 21 Dec 2026 | 1C B | Both logs and 1C files above | npm run typecheck, lint and build passed. npm run test:e2e -- navigation.spec.ts --reporter=list passed 5/5 | Only Home is live. Multi-section verification is fixture-only | Continue with C, compare production renders at the three primary sizes and measure all nine. |
 | 21 Dec 2026 | 1C C | Both logs and 1C files above | npm run build passed and npm run test:e2e -- home.spec.ts navigation.spec.ts --reporter=list passed 36/36 after corrections | Small type and artwork differences. Only Home is live | Continue with D, run all mandatory commands and recheck screenshots and Git. |
 | 21 Dec 2026 | 1C D | Both logs and 1C files above | 29/29 references, 7/7 content tests, lint, typecheck, static build, 47/47 Chromium tests and git diff --check passed | Home only. Other sections tested in fixtures. Visual differences in C. Projects CTA has no live target | Stop for owner review. Require explicit authorization before starting 2A. |
+| 21 Dec 2026 | 2A A | Both logs and 2A files above | Reference checker matched 29/29. Captured SHA-256 baselines for all 29 files in memory | Missing standalone Howrah Bridge photo. Placeholder only | Continue with B, implement About after Home and reserve the measured frame. |
+| 21 Dec 2026 | 2A B | Both logs and 2A files above | npm run typecheck, npm run lint and npm run build passed | Missing standalone Howrah Bridge photo. Placeholder only | Continue with C, expose both anchors in the static export and test actual navigation. |
+| 21 Dec 2026 | 2A C | Both logs and 2A files above | npm run build and npm run test:e2e -- navigation.spec.ts home.spec.ts --reporter=list passed 40/40 on rerun | Missing standalone Howrah Bridge photo. Placeholder only | Continue with D, compare typography, spacing, active marker and Home captures at all requested sizes. |
+| 21 Dec 2026 | 2A D | Both logs and 2A files above | Home and navigation rerun passed 40/40. Direct #about delayed-font probes showed no shifts at nine widths. Home RGB comparison matched desktop and differed at seven mobile marker-edge pixels | Missing standalone Howrah Bridge photo. Placeholder only | Continue with E, test About and rerun mandatory checks against the latest export, regenerate all six captures and verify Git. |
+| 21 Dec 2026 | 2A E | Both logs and 2A files above | 29/29 references unchanged, 7/7 content and 64/64 Chromium tests passed, lint, typecheck, export and whitespace checks passed | Missing standalone Howrah Bridge photo. Placeholder only | Stop for owner review. Final visual acceptance awaits the approved photo and crop verification. |

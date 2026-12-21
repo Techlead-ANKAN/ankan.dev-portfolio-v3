@@ -1,0 +1,234 @@
+/* Keep the fallback close to Inter's metrics during a direct #about visit. */
+@font-face {
+  font-family: "About fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 105.65%;
+  ascent-override: 91.6%;
+  descent-override: 22.9%;
+  line-gap-override: 0%;
+}
+
+.about {
+  container-type: inline-size;
+  font-family: "Inter Variable", "About fallback", var(--font-body);
+}
+
+.composition {
+  min-block-size: calc(100svh - var(--ruler-height));
+  padding: clamp(1.25rem, 3.08svh, 2.5rem) 0.125rem var(--space-md);
+  display: grid;
+  align-content: start;
+  gap: clamp(1.5rem, 3.2svh, 2.5rem);
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 342 / 217;
+  inline-size: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--line);
+}
+
+.photo {
+  object-fit: cover;
+  object-position: center bottom;
+  filter: grayscale(1);
+}
+
+.placeholder {
+  text-transform: uppercase;
+  font: var(--size-label) / 1.3 var(--font-label);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.location,
+.eyebrow {
+  display: flex;
+  align-items: center;
+  font: 0.75rem / 1.25 var(--font-label);
+  letter-spacing: 0.12em;
+}
+
+.location {
+  position: absolute;
+  inset-inline-start: 1.15em;
+  inset-block-end: 0.75em;
+  border-radius: 0.2em;
+  padding: 0.83em 1.075em;
+  gap: 0.72em;
+  max-inline-size: calc(100% - 2.3em);
+  font-size: 0.7125rem;
+  background: var(--background);
+}
+
+.location::before,
+.eyebrow::before {
+  content: "";
+  flex: none;
+  background: var(--accent);
+  inline-size: 0.75em;
+  aspect-ratio: 1;
+}
+
+.location::before {
+  border-radius: 50%;
+  inline-size: 0.7em;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  gap: 0.75em;
+}
+
+.heading {
+  margin: 0.35em 0 0 -0.075em;
+  max-inline-size: 6.7em;
+  font-size: clamp(2.375rem, 13.87cqw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.067em;
+}
+
+.heading span {
+  color: var(--accent);
+}
+
+.story {
+  margin-block-start: 0.94em;
+  color: var(--muted);
+  max-inline-size: 18.25em;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.story p + p {
+  margin-block-start: 0.8em;
+}
+
+.education {
+  margin: 1.57em 0 0;
+  font-size: 0.875rem;
+  line-height: 1.42;
+  letter-spacing: -0.025em;
+}
+
+.education > div {
+  border-block-start: 2px solid var(--line);
+  padding-block: 0.5em 0.78em;
+}
+
+.education dt {
+  font-weight: var(--weight-bold);
+}
+
+.education dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+@container (width < 19rem) {
+  .education {
+    margin-block-start: 2.75em;
+  }
+}
+
+/* Leave room for a wrapped location tag at increased text sizes. */
+@container (width < 15rem) {
+  .frame {
+    min-block-size: 11rem;
+  }
+
+  .placeholder {
+    text-align: center;
+    margin-block-end: 3rem;
+  }
+}
+
+@container (width >= 30rem) and (width < 56rem) {
+  .composition {
+    padding-block-end: 0;
+    max-inline-size: 38rem;
+    margin-inline: auto;
+  }
+
+  .story {
+    font-size: 1.1875rem;
+    max-inline-size: 28em;
+  }
+}
+
+@container (width >= 56rem) {
+  .composition {
+    --photo-height: min(48.26cqw, 39.45cqw + 111.4px);
+    --side: max(0px, 3.38cqw - 42.72px);
+    grid-template-columns: min(44.3cqw, 37.91cqw + 80.8px) minmax(0, 1fr);
+    gap: min(6.49cqw + var(--side), 9.73cqw - 41px);
+    align-items: start;
+    padding-inline: var(--side);
+    padding-block-start: max(var(--space-sm), (100svh - var(--ruler-height) - var(--photo-height)) / 2 + 0.51cqw);
+    padding-block-end: 0;
+  }
+
+  .frame {
+    aspect-ratio: auto;
+    block-size: var(--photo-height);
+    border-radius: max(var(--radius), 0.45cqw);
+  }
+
+  .location {
+    inset-inline-start: 1.55em;
+    letter-spacing: 0.11em;
+    inset-block-end: 1.6em;
+    font-size: clamp(0.8125rem, 0.82cqw + 0.29rem, 1.4375rem);
+  }
+
+  .copy {
+    padding-block-start: calc(1.76cqw + 0.875rem);
+  }
+
+  .eyebrow {
+    font-size: clamp(0.75rem, 0.717cqw + 0.31rem, 1.3125rem);
+  }
+
+  .heading {
+    margin-block-start: calc(2.72cqw + 0.19rem);
+    font-size: min(6.01cqw, 3.894cqw + 1.675rem);
+    letter-spacing: -0.071em;
+    line-height: 1.03;
+  }
+
+  .story {
+    margin-block-start: clamp(1.4em, 2.55cqw + 0.25rem, 2.2em);
+    font-size: min(1.7cqw, 1.076cqw + 0.494rem);
+    max-inline-size: 21.4em;
+    line-height: calc(1.74cqw + 0.51rem);
+  }
+
+  .story p + p {
+    margin-block-start: 1.16em;
+  }
+
+  .education {
+    margin-block-start: calc(3.08cqw + 0.56rem);
+    font-size: min(1.43cqw, 1.025cqw + 0.316rem);
+  }
+
+  .education dd {
+    font-family: "Inter Variable", "Inter fallback", var(--font-body);
+    flex: 1 1 auto;
+    text-align: end;
+  }
+
+  .education > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 1em;
+    padding-block: calc(1.07cqw + 0.156rem);
+    line-height: 1.4;
+  }
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { site } from "../content/site";
+import { sections } from "../components/sections";
 import { SectionRuler } from "../components/SectionRuler";
 import "@fontsource-variable/inter";
 import "../content/theme.css";
@@ -20,7 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main" tabIndex={-1} className={styles.main}>
           {children}
         </main>
-        <SectionRuler />
+        <SectionRuler initialIds={sections.map(section => section.id)} />
       </body>
     </html>
   );

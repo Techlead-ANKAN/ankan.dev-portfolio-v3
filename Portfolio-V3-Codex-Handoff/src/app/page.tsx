@@ -1,10 +1,10 @@
 import { Container } from "../components/Container";
-import { Home } from "../components/sections/Home";
+import { sections } from "../components/sections";
 
 export default function Page() {
   return (
     <Container>
-      <Home />
+      {sections.map(({ id, Component }) => <Component key={id} />)}
     </Container>
   );
 }

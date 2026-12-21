@@ -1,6 +1,6 @@
 # AI handover · Portfolio V3
 
-**21 December 2026 · Milestone 1C · Implemented and verified, pending owner review.** 1B approved at `8c8731d`. Stop for owner review. Require explicit authorization before starting 2A. No authorization for 2A.
+**21 December 2026 · Milestone 2A · Engineering verified, photo and visual approval pending.** 1C approved at `6ca451d`. Stop for owner review. Final visual acceptance awaits the approved photo and crop verification. No 2B authorization.
 
 ## Owner decisions
 
@@ -8,54 +8,60 @@ Ankan wants local Codex edits visible in the same project folder in VS Code. Ret
 
 ## Current checkpoint
 
-1B committed on master at `8c8731d`. Clean initial tree. Work is local in `Portfolio-V3-Codex-Handoff/`. No dependency changes or changes to the private sibling `../Reference/`.
+Work from `Portfolio-V3-Codex-Handoff/` on master. Clean baseline at `6ca451d`. Keep private `../Reference/` read-only. No dependencies added.
 
-**Cumulative files** `src/app/layout.tsx`, `src/components/SectionRuler.tsx`, `src/components/SectionRuler.module.css`, `src/components/sections/Home.module.css`, `src/content/site.ts`, `src/content/theme.css`, `DEVELOPMENT_PROGRESS.md`, `AI_HANDOVER.md`, `src/app/globals.css`, `src/components/sections/Home.tsx`, `tests/e2e/home.spec.ts`, `tests/e2e/navigation.spec.ts`.
+**Cumulative files** `DEVELOPMENT_PROGRESS.md`, `AI_HANDOVER.md`, `src/app/page.tsx`, `src/components/sections/index.ts`, `src/components/sections/About.tsx`, `src/components/sections/About.module.css`, `src/content/about.ts`, `src/app/layout.tsx`, `src/app/globals.css`, `src/components/SectionRuler.tsx`, `tests/e2e/navigation.spec.ts`, `tests/e2e/home.spec.ts`, `src/components/SectionRuler.module.css`, `tests/e2e/about.spec.ts`.
 
-### 1C A
+### 2A A
 
-Reviewed the roadmap, three Home references, source, tests and Git baseline. Added SectionRuler after main, a responsive SVG scale, accent pen, shared height and safe-area allowance. Kept the approved site.navigation order and short labels. Unavailable labels are disabled text. Reserved space in Home without changing the stack. `node tools/check-references.mjs "../Reference"` matched all assets. A Chromium probe of out/ found one Home anchor and inspected the nine sizes. Prevented desktop labels from shrinking inside their alignment slots after the probe. Recheck in C. No review captures yet.
+Reviewed instructions, docs, tests, installed Next image guidance, Git and the three native About PNGs. The copy matches about.ts. Measured photo frames at x/y with width × height. Monitor 193/138, 930×995. Laptop 88/91, 560×610. Mobile 24/26, 342×217 above text. Desktop education pairs share rows, mobile stacks them. No standalone photo in workspace or named source in Git history. Do not extract or substitute. Keep /media/kolkata.png configured, show an explicit temporary placeholder and defer photo review.
 
-29/29 references, npm run typecheck, lint and build passed. Only Home exists. Dynamic behavior and final layout checks pending. Continue with B, implement and test native anchors and scroll tracking.
+Reference checker matched 29/29. Captured SHA-256 baselines for all 29 files in memory. Continue with B, implement About after Home and reserve the measured frame.
 
-### 1C B
+### 2A B
 
-Added native hash links, a single frame-coalesced geometry check with resize and DOM observers, sticky positioning with multiple sections, reduced-motion-aware marker animation and bottom scroll padding. No scroll-driven history writes. The approved CTA retains `/#projects` and describes availability via title and aria-description until 3A. Remove this description when Projects ships. Playwright tested focus, touch, history, scroll, motion and no-JS Home. Scoped the static stack list check to its figure to distinguish it from the new list and directed future captures to `artifacts/review/1c/`. No production fixtures.
+Added an ordered component registry for Home and About, the #about section, labeled figure, location caption, h2, story and education definition list. Existing content drives all facts. about.photo.available is false, preventing requests for the missing file. The future image uses a reserved, monochrome cover frame. No Home or theme changes. Browser probe on out/ measured the three target frame dimensions and origins and found no page-width overflow at nine sizes.
 
-npm run typecheck, lint and build passed. npm run test:e2e -- navigation.spec.ts --reporter=list passed 5/5. Only Home is live. Multi-section verification is fixture-only. Continue with C, compare production renders at the three primary sizes and measure all nine.
+npm run typecheck, npm run lint and npm run build passed. Continue with C, expose both anchors in the static export and test actual navigation.
 
-### 1C C
+### 2A C
 
-Compared each Home reference with its Chromium production render at DPR 1 and 100% zoom. Above y=753 mobile, 779 laptop and 1247 monitor, RGB pixels match the approved 1B captures exactly. No illustration edits. Matched rail rhythm, tuned the mobile spacing and added a metric-adjusted fallback after the first Home run passed 13/20 with seven delayed-font shift failures. Retest 20/20. Fixed tablet overlap seen at double text size by allowing the ruler alone to scroll. Probe with Chromium's safe area override at 390×844 reserved 34px, with the ruler starting at y=719 and illustration ending at y=705.5.
+The registry now supplies both initial anchors to SectionRuler in static HTML. Four future labels stay disabled. Updated one-section assumptions, scoped figure selectors, checked the reserved space at the end of short Home layouts and moved Home viewport captures to artifacts/review/2a/home-*.png. Fixtures cover only absent sections. First build caught a test DOM type error, fixed via getBoundingClientRect. The first 19/20 navigation run exposed Chromium restoring y=367 after fast clicks. Replaced global scroll padding with a scroll margin on focused main content, keeping sticky anchors outside that rule. Verified real clicks, single active change per scroll direction, keyboard, touch, motion, direct entry, refresh and history.
 
-| Production capture under `artifacts/review/1c/` | Comparison against Home reference |
-| --- | --- |
-| `mobile-390x844.png` | Rail y=761. Home marker bounds x=34–43 y=753–786 match. Label edges differ by up to 2px. Slightly different dot and plate details. |
-| `laptop-1440x900.png` | Rail y≈789. Marker matches x=143–155 y=779–821. Minor tick and glyph differences. CTA remains 1px lower than the reference. |
-| `monitor-2560x1440.png` | Rail y≈1262. Marker x=257–275 starts at y=1248 and ends 1px lower. Some line weights and type edges differ. Cover reflections and ground shadow remain approximate. |
+npm run build and npm run test:e2e -- navigation.spec.ts home.spec.ts --reporter=list passed 40/40 on rerun. Continue with D, compare typography, spacing, active marker and Home captures at all requested sizes.
 
-Checked 320×640, 390×844, 768×1024, 1024×768, 1280×720, 1366×768, 1440×900, 1920×1080 and 2560×1440. All clear of Home content with no horizontal overflow. Narrowest layout scrolls vertically. At 200% text, tested 320 and 768 with isolated destinations.
+### 2A D
 
-npm run build passed and npm run test:e2e -- home.spec.ts navigation.spec.ts --reporter=list passed 36/36 after corrections. Small type and artwork differences. Only Home is live. Continue with D, run all mandatory commands and recheck screenshots and Git.
+Calibrated grid, label, paragraph widths, line heights, location tag and education dividers from separate comparisons of the three references. Preserved the phrase “web app” with a nonbreaking space in about.ts. Tuned monitor spacing independently. Shared the ruler's fallback font metrics in globals.css for education alignment. On short screens, use the existing geometry check to keep the sticky ruler out of the first illustration until Home's reserved space reaches the viewport edge. No Home source or artwork changes. Verified all nine widths, 320×640 uses natural vertical scroll. Matched primary frame bounds. Provisional captures in artifacts/review/2a/ show small glyph, tick and marker differences, with the original photo still pending. Adjusted the narrow education gap and tablet end padding before final checks.
 
-### 1C D
+Home and navigation rerun passed 40/40. Direct #about delayed-font probes showed no shifts at nine widths. Home RGB comparison matched desktop and differed at seven mobile marker-edge pixels. Continue with E, test About and rerun mandatory checks against the latest export, regenerate all six captures and verify Git.
 
-Final run from the application directory on Node 24.7.0.
+### 2A E
 
-- `node tools/check-references.mjs "../Reference"` matched all 29 filenames and sizes. Reviewed the Home trio separately.
-- `node --test tools/content.test.mjs` passed 7/7. `npm run lint`, `npm run typecheck` and `npm run build` passed. Static output under `out/` includes Home and Next's not-found page.
-- `npm run test:e2e` passed 47/47 including the original 30 and 17 navigation checks. Zero failures or skips in the final suites. Chromium production preview on 127.0.0.1:4173. Verified safe-area behavior with Emulation.setSafeAreaInsetsOverride after an initial probe used an unsupported method name. No physical phone or Safari checks.
-- Final captures in `artifacts/review/1c/` are the three named in C. Rechecked dimensions, marker bounds and identical above-ruler RGB against 1B after regeneration. At 320×640 the document is 692px tall. Touch areas measure at least 44×44 CSS pixels at all nine sizes.
-- `git diff --check` passed. Nonblocking Windows line-ending and terminal color warnings. Nine tracked modifications, three untracked additions, no staged changes. Captures, export and Reference remain ignored. Existing http://localhost:3000 returned 200 with Sections markup. Use `npm run dev` if stopped or `npm run preview` after building.
-- Real section synchronization still requires later content. Home uses native anchors. The other ruler items are unavailable. `/#projects` on the pre-existing CTA only changes the fragment until 3A. For a future authorized 2A, first resolve the missing standalone `public/media/kolkata.png` source against the three About references. No About implementation started. No automatic commit, push or deployment.
+Final verification on Node 24.7.0 from the application directory. Fixed an intermediate React lint warning and error by using scrollBy on the ruler with an explicit ref dependency. Repeated the full sequence.
 
-29/29 references, 7/7 content tests, lint, typecheck, static build, 47/47 Chromium tests and git diff --check passed. Home only. Other sections tested in fixtures. Visual differences in C. Projects CTA has no live target. Stop for owner review. Require explicit authorization before starting 2A.
+- `node tools/check-references.mjs "../Reference"` matched every indexed filename and size. The 29 SHA-256 results matched the pre-edit baseline.
+- `node --test tools/content.test.mjs` passed 7/7. `npm run lint`, `npm run typecheck`, `npm run build` passed. Static Home and About at / plus the Next not-found output. No standalone About route.
+- `npm run test:e2e` passed 64/64 in Chromium. Foundation 10, Home 20, ruler 20, About 14. Zero failures or skips in either final suite. Includes no-JS content and anchor checks, direct #about, reload, active marker, scrolling, history, touch, keyboard, reduced motion, double text and delayed fonts. Without JavaScript, anchors work but the live marker requires hydration. No physical-device or cross-browser signoff.
+- `git diff --check` passed. Nonblocking CRLF and terminal color warnings. Ten tracked edits and four untracked source/test additions. Nothing staged. Confirmed Reference, out/ and all six screenshots ignored. Dev preview http://localhost:3000/#about returned 200 with both anchor and content. If stopped, use `npm run dev`. Use `npm run preview` after building for the export on 4173.
+
+**Production evidence** at `artifacts/review/2a/`, Chromium 100% zoom, scale 1. All About screenshots show the labeled temporary frame and active About marker. Both paragraphs match the reference line counts and wraps, with minor type edges, caption and rule differences.
+
+| About | Home regression | Comparison |
+| --- | --- | --- |
+| about-monitor-2560x1440.png | home-monitor-2560x1440.png | Frame 930×995 at 193/138. Some heading edges differ by 4px and marker ends 1px lower. Home PNG identical to 1C. |
+| about-laptop-1440x900.png | home-laptop-1440x900.png | Frame 560×610 at 88/91. Some heading edges differ by 3px, education by about 1px. Home PNG identical to 1C. |
+| about-mobile-390x844.png | home-mobile-390x844.png | Frame 342×217 at 24/26. Label and text edges differ about 1px. Home differs on seven marker pixels only. |
+
+All nine sizes passed. Stacked at 320×640, 390×844 and 768×1024. Two columns at 1024×768, 1280×720, 1366×768, 1440×900, 1920×1080 and 2560×1440. At 320×640 scroll to read the education rows above the ruler. The four remaining destinations stay disabled. CTA fragment remains unchanged until 3A.
+
+**Photo follow-up** after an approved standalone source arrives, verify it against all three references, optimize locally, put it at `public/media/kolkata.png` or update the configured path, set `about.photo.available` to true, recalibrate both crops and rerun all checks and captures before visual signoff. No extraction from screenshots.
+
+29/29 references unchanged, 7/7 content and 64/64 Chromium tests passed, lint, typecheck, export and whitespace checks passed. Stop for owner review. Final visual acceptance awaits the approved photo and crop verification.
 
 ## Recovery
 
-Stop for owner review. Require explicit authorization before starting 2A. Recheck `git status --short -uall` in `Portfolio-V3-Codex-Handoff/` under `C:/IMPORTANT/Portfolio.Ankan.Latest`. Preserve the private sibling `../Reference/` and all local edits. Read AGENTS.md and both logs. Use Node 24 with the existing lockfile. Run `npm ci` only if needed. Run `node tools/check-references.mjs "../Reference"`, `node --test tools/content.test.mjs`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm run test:e2e` and `git diff --check`. Playwright serves the current export on port 4173. Check that port 4173 is free first and leave unrelated processes alone. Update both logs. No automatic staging, commits, pushes or deployments.
-
-Keep the original 1B captures in `artifacts/review/1b/`. No automatic work on 2A.
+Stop for owner review. Final visual acceptance awaits the approved photo and crop verification. Review AGENTS.md, both logs and `git status --short -uall` first. Preserve all 1B and 1C captures and edits. Read [2A record](DEVELOPMENT_PROGRESS.md#milestone-2a-about). Use Node 24 and the installed lockfile environment. Run `node tools/check-references.mjs "../Reference"`, `node --test tools/content.test.mjs`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm run test:e2e` and `git diff --check`. Playwright serves out/ on 4173. No staging, commits, push, deploy or 2B.
 
 ## Inputs to resolve before affected reviews
 

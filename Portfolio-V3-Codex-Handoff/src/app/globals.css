@@ -1,11 +1,22 @@
+/* Match local fallback metrics while Inter loads so labels keep their centers. */
+@font-face {
+  font-family: "Inter fallback";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 108%;
+  ascent-override: 89.7%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-html {
-  scroll-padding-block-end: var(--ruler-height);
+/* Keep focused content above the sticky ruler without shifting the ruler's own anchors. */
+main :focus-visible {
+  scroll-margin-block-end: var(--ruler-height);
 }
 
 body {

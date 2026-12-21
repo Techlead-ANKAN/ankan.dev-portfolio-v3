@@ -5,7 +5,7 @@ import { home } from "../../src/content/home";
 const ruler = (page: Page) => page.getByRole("navigation", { name: site.labels.sections });
 const active = (page: Page) => ruler(page).locator('[aria-current="location"]');
 
-// Only the test document gets these sections. The static export stays Home-only.
+// Add only the missing future destinations to the test document.
 async function mountSections(page: Page) {
   await page.goto("/");
   await page.evaluate(items => {
@@ -21,14 +21,16 @@ async function mountSections(page: Page) {
   await expect(ruler(page).getByRole("link")).toHaveCount(site.navigation.length);
 }
 
-test("export has one live anchor, five unavailable labels and keyboard focus", async ({ page }) => {
+test("export has two live anchors, four unavailable labels and keyboard focus", async ({ page }) => {
   await page.goto("/");
   const nav = ruler(page);
   await expect(nav.getByRole("listitem")).toHaveText(site.navigation.map(item => item.label));
-  await expect(nav.getByRole("link")).toHaveCount(1);
+  await expect(nav.getByRole("link")).toHaveCount(2);
   await expect(active(page)).toHaveAttribute("href", "/#home");
-  await expect(nav.locator('[aria-disabled="true"]')).toHaveCount(5);
-  await expect(page.locator("main section[id]")).toHaveCount(1);
+  await expect(nav.locator('[aria-disabled="true"]')).toHaveCount(4);
+  await expect(page.locator("main section[id]")).toHaveCount(2);
+  await expect(nav.getByRole("link")).toHaveText(["/Home", "/About"]);
+  await expect(nav.locator('[aria-disabled="true"]')).toHaveText(["/Experience", "/Projects", "/Skills", "/Contact"]);
   await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: home.action.label })).toBeFocused();
@@ -69,7 +71,7 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
     test.use({ reducedMotion, hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
 
     test("marker responds to motion preference", async ({ page }) => {
-      await mountSections(page);
+      await page.goto("/");
       await page.evaluate(() => {
         const animate = Element.prototype.animate;
         Element.prototype.animate = function (...args) {
@@ -77,9 +79,9 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
           return animate.apply(this, args);
         };
       });
-      await ruler(page).getByText("/Experience").tap();
-      await expect(page).toHaveURL("/#experience");
-      await expect(active(page)).toHaveText("/Experience");
+      await ruler(page).getByText("/About").tap();
+      await expect(page).toHaveURL("/#about");
+      await expect(active(page)).toHaveText("/About");
       const pin = active(page).locator("span");
       if (reducedMotion === "reduce") {
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -98,8 +100,11 @@ test.describe("static navigation", () => {
   test.use({ javaScriptEnabled: false, hasTouch: true, viewport: { width: 320, height: 640 } });
   test("Home works without hydration at narrow width", async ({ page }) => {
     await page.goto("/");
-    await expect(ruler(page).getByRole("link")).toHaveCount(1);
-    await active(page).tap();
+    await expect(ruler(page).getByRole("link")).toHaveCount(2);
+    await ruler(page).getByText("/About").tap();
+    await expect(page).toHaveURL("/#about");
+    await expect(page.locator("#about h2")).toBeInViewport();
+    await ruler(page).getByText("/Home").tap();
     await expect(page).toHaveURL("/#home");
     await expect(page.locator("h1")).toBeInViewport();
   });
@@ -114,6 +119,8 @@ for (const [width, height] of [
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     const nav = ruler(page);
+    // On short screens reveal the end of Home before checking its reserved ruler space.
+    await page.locator("#home").evaluate(el => window.scrollTo(0, Math.max(0, el.getBoundingClientRect().height - innerHeight)));
     const bounds = await nav.evaluate(el => {
       const bottom = (selector: string) => document.querySelector(selector)!.getBoundingClientRect().bottom;
       return {
@@ -121,7 +128,7 @@ for (const [width, height] of [
         trackWidth: el.scrollWidth,
         top: el.getBoundingClientRect().top,
         bottom: el.getBoundingClientRect().bottom,
-        pageHeight: document.documentElement.scrollHeight,
+        viewportHeight: innerHeight,
         contentEnd: Math.max(bottom("figure"), bottom("#home a")),
         rail: el.querySelector("svg")!.getBoundingClientRect().toJSON(),
         targets: Array.from(el.querySelectorAll("li > *"), node => node.getBoundingClientRect().toJSON()),
@@ -130,7 +137,7 @@ for (const [width, height] of [
     expect(bounds.width).toBe(width);
     expect(bounds.trackWidth).toBe(width);
     expect(bounds.top + 0.1).toBeGreaterThanOrEqual(bounds.contentEnd);
-    expect(bounds.bottom).toBeCloseTo(bounds.pageHeight, 0);
+    expect(bounds.bottom).toBeCloseTo(bounds.viewportHeight, 0);
     expect(bounds.rail.width).toBeGreaterThan(width * 0.85);
     for (const [index, target] of bounds.targets.entries()) {
       expect(target.width).toBeGreaterThanOrEqual(44);
@@ -172,8 +179,60 @@ test("a mobile safe area reserves extra space below the ruler", async ({ page })
   await page.evaluate(() => document.fonts.ready);
   const inset = (await ruler(page).boundingBox())!;
   expect(inset.height - initial.height).toBe(34);
-  const figure = (await page.locator("figure").boundingBox())!;
+  const figure = (await page.locator("#home figure").boundingBox())!;
   expect(figure.y + figure.height).toBeLessThan(inset.y);
   const target = (await active(page).boundingBox())!;
   expect(target.y + target.height).toBeLessThan(844 - 34);
+});
+
+test("Home and About anchors, history, direct entry and reload", async ({ page }) => {
+  const check = async (id: string) => {
+    await expect(page).toHaveURL("/#" + id);
+    await expect(active(page)).toHaveAttribute("href", "/#" + id);
+    await expect.poll(async () => Math.abs((await page.locator("#" + id).boundingBox())!.y)).toBeLessThan(1);
+  };
+  await page.goto("/#about");
+  await check("about");
+  await page.reload();
+  await check("about");
+  await ruler(page).getByText("/Home").click();
+  await check("home");
+  await ruler(page).getByText("/About").click();
+  await check("about");
+  await page.goBack();
+  await check("home");
+  await page.goForward();
+  await check("about");
+});
+
+test("scrolling between real sections changes location once each way", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    const nav = document.querySelector("nav")!;
+    new MutationObserver(() => {
+      const current = nav.querySelectorAll("[aria-current]");
+      nav.dataset.changes = (nav.dataset.changes ?? "") +
+        (current.length === 1 ? current[0].textContent : "invalid");
+    }).observe(nav, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+  });
+  const before = await page.evaluate(() => history.length);
+  await page.mouse.wheel(0, 1000);
+  await expect(active(page)).toHaveText("/About");
+  await page.mouse.wheel(0, -1000);
+  await expect(active(page)).toHaveText("/Home");
+  await expect(ruler(page)).toHaveAttribute("data-changes", "/About/Home");
+  await expect(page).toHaveURL("/");
+  expect(await page.evaluate(() => history.length)).toBe(before);
+});
+
+test("Tab from Home to About and activate with Enter", async ({ page }) => {
+  await page.goto("/");
+  await ruler(page).getByText("/Home").focus();
+  await page.keyboard.press("Tab");
+  const aboutLink = ruler(page).getByText("/About");
+  await expect(aboutLink).toBeFocused();
+  await expect(aboutLink).toHaveCSS("outline-style", "solid");
+  await page.keyboard.press("Enter");
+  await expect(active(page)).toHaveText("/About");
+  await expect(page.locator("#about h2")).toBeInViewport();
 });

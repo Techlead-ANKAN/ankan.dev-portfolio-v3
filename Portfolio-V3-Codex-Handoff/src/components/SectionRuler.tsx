@@ -19,9 +19,10 @@ function Scale() {
   );
 }
 
-// The export has one real destination today. Discover further sections as they mount.
-function useSections() {
-  const [ids, setIds] = useState(["home"]);
+// Render working anchors in the static HTML, then observe changes to the document.
+function useSections(initialIds: string[]) {
+  const ruler = useRef<HTMLElement>(null);
+  const [ids, setIds] = useState(initialIds);
   const [active, setActive] = useState("home");
 
   useEffect(() => {
@@ -34,6 +35,12 @@ function useSections() {
     function measure() {
       frame = 0;
       if (!sections.length) return;
+      // On short screens keep the ruler in Home's reserved space until it
+      // reaches the bottom edge. The rest of the page uses native sticky positioning.
+      const overflow = sections[0].getBoundingClientRect().bottom - innerHeight;
+      if (ruler.current) {
+        ruler.current.style.translate = overflow > 0 ? `0 ${overflow}px` : "";
+      }
       const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
       const current = atEnd ? sections.at(-1) :
         sections.findLast(section => section.getBoundingClientRect().top <= innerHeight * 0.4);
@@ -73,12 +80,11 @@ function useSections() {
     };
   }, []);
 
-  return { ids, active };
+  return { ids, active, ruler };
 }
 
-export function SectionRuler() {
-  const { ids, active } = useSections();
-  const ruler = useRef<HTMLElement>(null);
+export function SectionRuler({ initialIds }: { initialIds: string[] }) {
+  const { ids, active, ruler } = useSections(initialIds);
   const marker = useRef<HTMLSpanElement>(null);
   const previous = useRef<HTMLAnchorElement | null>(null);
 
@@ -92,8 +98,8 @@ export function SectionRuler() {
     previous.current = link;
     const box = link.getBoundingClientRect();
     // Reveal the active label without scrolling the document or moving focus.
-    if (box.left < 0) nav.scrollLeft += box.left - 8;
-    if (box.right > nav.clientWidth) nav.scrollLeft += box.right - nav.clientWidth + 8;
+    if (box.left < 0) nav.scrollBy(box.left - 8, 0);
+    if (box.right > nav.clientWidth) nav.scrollBy(box.right - nav.clientWidth + 8, 0);
 
     if (!from?.isConnected || from === link || !site.motion.enabled ||
         matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -105,7 +111,7 @@ export function SectionRuler() {
       { duration: site.motion.transitionMs, easing: "ease-out" },
     );
     return () => movement.cancel();
-  }, [active]);
+  }, [active, ruler]);
 
   return (
     <nav ref={ruler} className={styles.ruler} aria-label={site.labels.sections} data-sticky={ids.length > 1}>

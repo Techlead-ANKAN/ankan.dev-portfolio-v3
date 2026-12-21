@@ -1,13 +1,3 @@
-/* Match local fallback metrics while Inter loads so labels keep their centers. */
-@font-face {
-  font-family: "Ruler fallback";
-  src: local("Arial"), local("Liberation Sans");
-  size-adjust: 108%;
-  ascent-override: 89.7%;
-  descent-override: 22.4%;
-  line-gap-override: 0%;
-}
-
 .ruler {
   --rail-top: 8px;
   --label-offset: 39px;
@@ -21,7 +11,7 @@
   overflow-x: auto;
   scrollbar-width: thin;
   color: var(--muted);
-  font-family: "Inter Variable", "Ruler fallback", var(--font-body);
+  font-family: "Inter Variable", "Inter fallback", var(--font-body);
   font-size: 0.771rem;
   letter-spacing: -0.036em;
   line-height: 1.2;
