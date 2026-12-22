@@ -2,6 +2,12 @@
 
 **Milestone 4A · Engineering verified, owner visual review pending.** Await explicit owner visual approval of 4A. Do not start 4B.
 
+## About photo update ? 22 Dec 2026
+
+Owner supplied the 1920?3411 JPEG at `public/media/pexels-igchandankumar-16473600.jpg`. The About section now uses this original file with accurate Vidyasagar Setu and Prinsep Ghat alt text. The existing grayscale treatment and frame layout remain. Crop position is 55% vertically on desktop and 65% on mobile. This resolves the earlier standalone photo placeholder.
+
+Changed `src/content/about.ts` and `src/components/sections/About.module.css`. Reference check 31/31, content tests 14/14, static build 6/6 and all 17 About browser tests passed with one worker. Reviewed primary screenshots in `artifacts/review/about-photo/`. Resume with owner review of the updated About photo and the existing milestone checkpoint.
+
 ## Milestone register
 
 Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. Each row is a separate scope. “None” under files means no files created or modified for that milestone. Verification records actual checks only. Owner approval is separate. For an interrupted row, first check its latest session entry and changed paths against disk, then continue from the first unfinished task. Update both logs at meaningful checkpoints, including before a pause. Record partial work, commands, results, capture paths, unresolved issues and the precise next step. Preserve the history below.

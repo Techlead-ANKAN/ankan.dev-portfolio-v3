@@ -3,9 +3,9 @@ export const about = {
   heading: "From full stack to Python APIs.",
   location: "Kolkata, India",
   photo: {
-    src: "/media/kolkata.png",
-    alt: "Howrah Bridge and a boat on the Hooghly River",
-    available: false,
+    src: "/media/pexels-igchandankumar-16473600.jpg",
+    alt: "Vidyasagar Setu seen above Prinsep Ghat in Kolkata",
+    available: true,
     placeholder: "Photo placeholder",
   },
   paragraphs: [

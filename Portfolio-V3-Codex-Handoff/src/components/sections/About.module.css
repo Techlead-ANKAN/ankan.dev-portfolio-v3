@@ -34,7 +34,7 @@
 
 .photo {
   object-fit: cover;
-  object-position: center bottom;
+  object-position: center 65%;
   filter: grayscale(1);
 }
 
@@ -162,6 +162,10 @@
 }
 
 @container (width >= 56rem) {
+  .photo {
+    object-position: center 55%;
+  }
+
   .composition {
     grid-template-columns: minmax(0, 44%) minmax(0, 48%);
     justify-content: space-between;
