@@ -1,5 +1,6 @@
 "use client";
 
+import { usePageSearch } from "./usePageSearch";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { site } from "../content/site";
@@ -87,6 +88,7 @@ function useSections(initialIds: string[], fixed?: string) {
 
 export function SectionRuler({ initialIds }: { initialIds: string[] }) {
   const path = usePathname();
+  const search = usePageSearch();
   const { ids, active, ruler } = useSections(initialIds, path.startsWith("/experience/") ? "experience" : undefined);
   const marker = useRef<HTMLSpanElement>(null);
   const previous = useRef<HTMLAnchorElement | null>(null);
@@ -124,7 +126,7 @@ export function SectionRuler({ initialIds }: { initialIds: string[] }) {
           {site.navigation.map(({ id, label }) => (
             <li key={id}>
               {ids.includes(id) ? (
-                <a href={`/#${id}`} aria-current={id === active ? "location" : undefined}>
+                <a href={`/${path === "/" ? search : ""}#${id}`} aria-current={id === active ? "location" : undefined}>
                   {id === active && <span ref={marker} className={styles.marker} aria-hidden="true" />}
                   {label}
                 </a>

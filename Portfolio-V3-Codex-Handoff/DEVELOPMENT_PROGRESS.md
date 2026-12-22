@@ -1,6 +1,6 @@
 # Development progress · Portfolio V3
 
-**Milestone 2C · Engineering verified, manual visual approval pending.** Review [Cognizant](http://localhost:3000/experience/cognizant/) and the [local screenshots](artifacts/review/2c/index.html). Stop before 3A.
+**Wild By Nature study · Engineering verified. Owner visual review pending.** 3A visual approval remains pending. No 3B work.
 
 ## Milestone register
 
@@ -15,8 +15,9 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | 2A · About | Approved for progression at `c3a0160`, photo pending | A–E recorded below | Approved photo, crop verification and owner review | Both logs and 2A files below | 29/29 references unchanged, 7/7 content and 64/64 Chromium tests passed, lint, typecheck, export and whitespace checks passed | Missing standalone Howrah Bridge photo. Placeholder only | Keep the placeholder until the approved original is available. |
 | 2B · Experience | Approved | A–F recorded below | None | Both logs and 2B files below | 31/31 references unchanged, 7/7 content and 84/84 Chromium tests passed. Static build, lint, typecheck, whitespace and six regression image comparisons passed | Owner copy differs from references. Study links pending. About photo still missing | Approved with 2B.1. |
 | 2B.1 · Responsive refinement and playback | Approved | A–G documented below | None | Both logs and checkpoint list | 31/31 references, 7/7 content, lint, typecheck, static build and 101/101 Chromium tests passed. After restoring the marker assertion and saving the focus checks, one repeat hit a worker memory failure and tap timeout (99/101). Full rerun passed with one worker and process-local memory limits. No skips. No staging or deployment | Missing About photo. Browser evidence only | Apply permanent standards to 2C and later milestones. |
-| 2C · Cognizant case study | Engineering verified, manual approval pending | A–E recorded below | Owner visual review | See 2C files and engineering report | 31/31 references, 9/9 content, lint, typecheck, production export, 124/124 Chromium tests, 36/36 unchanged screenshot pairs and whitespace checks passed. | Browser evidence only. About photo missing, Wild study reserved | Wait for explicit owner visual approval of 2C. No staging, commit, push, deployment or 3A. |
-| 3A · Selected Work | Pending | None | Selector, shared player, captions, expansion, links and state | None | Not run | Blank links and missing secondary previews | Check visible projects and default slug, then bind Inventory to its one video. |
+| 2C · Cognizant case study | Approved and closed | A–E recorded below | None | See 2C files and engineering report | 31/31 references, 9/9 content, lint, typecheck, production export, 124/124 Chromium tests, 36/36 unchanged screenshot pairs and whitespace checks passed. | Browser evidence only. About photo missing, Wild study reserved | Approved at c7f217c. Preserve this baseline. |
+| 3A · Selected Work | Engineering verified, owner review pending | A–E below | Manual visual approval | See 3A files and report | 31/31 references, 11/11 content, lint, typecheck, export, 148/148 Chromium, 13 viewports, 3 zoom sizes and whitespace passed | URLs and two previews missing. Seven small pixel differences documented | Wait for explicit 3A review. No 3B. |
+| Wild By Nature · Experience study | Engineering verified | A–C below | Manual visual review | See B and C | 31/31 references, 11/11 content, lint, typecheck, export, 166/166 Chromium tests and whitespace passed | Chromium only. No separate Wild layout PNG | Review the study. Leave 3B pending. |
 | 3B · Inventory API case study | Pending | None | Static route, study sections, shared playback, return selection and mobile scroll | None | Not run | Endpoint and links unverified | Check studyParams and studyMedia for inventory-api against the 422 reference. |
 | 4A · Skills in Practice | Pending | None | Editable lists, connected flow, text equivalent, mobile and reduced motion | None | Not run | SVG includes shell, skill data differs | Compare SVG layers with skills.ts and identify live labels before integrating the flow. |
 | 4B · Contact | Pending | None | Cable layout, verified links, message opener and responsive ruler | None | Not run | Cable, recipient and mobile menu state | Check contact.ts and approved cable source against both Contact images. |
@@ -25,6 +26,62 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | 5B · Responsive refinement | Pending | None | Target captures, intermediate widths, zoom, keyboard, safe areas and long pages | None | Not run | Contact interpolation, long-page overflow | Capture at 390×844, 1440×900 and 2560×1440 at 100% and scale 1, then check 320, 768 and 1024 widths. |
 | 6 · Complete QA and optimization | Pending | None | Lint, types, content, browser, static build, routes, motion, accessibility and performance | None | Not run | Requires implemented app and verified content | Run the acceptance suite and serve the export locally for direct-link and failure checks. |
 | 7 · Production preparation | Pending | None | Review metadata, privacy, rights, export, hosting, smoke-test and rollback plan | None | Not run | Host and release authorization unspecified | Review verified output and target with owner. Stop before push or deployment unless explicitly authorized. |
+
+## Wild By Nature Global Private Limited · Experience case study
+
+### Wild By Nature · A · 22 Dec 2026
+
+Owner requested the dedicated Experience page and full Wild card link before 3B. Preserve the existing 3A tree on master c7f217c. Both tracking files updated. Checked 31/31 references, existing routes, Next guidance, Cognizant views, owner draft and 12 frames from the 1600×960 20s mentor film. Use this as a sample profile lookup, separate from the four approved implementation notes. No Wild-specific layout PNG. Reuse the 3A baseline and Cognizant template. Next wire the media, card and route, then review layouts and run regression.
+
+### Wild By Nature · B · 22 Dec 2026
+
+Published the Wild study in src/content/experience.ts with companyName, cardLink and the sample mentor caption. Updated src/content/types.ts, src/app/experience/[slug]/page.tsx, src/components/CaseStudy.tsx and its module CSS, src/components/sections/Experience.tsx and its module CSS. Added public/media/Wild-By-Nature-Mentor-Flow.mp4 and .webp. Adjusted tools/content.test.mjs and tests/e2e/{experience,cognizant}.spec.ts, added tests/e2e/wild-by-nature.spec.ts. The static route built. All 14 saved layouts in artifacts/review/wild/calibration/ had zero horizontal overflow and at least 21px of final clearance. Verify full.log, review prior views and 200% zoom, then record the handover.
+
+### Wild By Nature · C · 22 Dec 2026
+
+Open the [case study](http://localhost:3000/experience/wild-by-nature/), [Experience](http://localhost:3000/#experience) and [20-image gallery](artifacts/review/wild/index.html). Reused the existing four owner sections and abbreviated overview name. The full name appears in the detail and metadata. The dedicated video shows a sample mentor lookup. A native link covers the copy, arrow and card gutters. Its sibling video button remains independent. Updated docs/EDIT_CONTENT.md and both tracking files in addition to B.
+
+Node 24.7.0. Reference check 31/31, content tests 11/11, npm run lint, npm run typecheck, npm run build (5/5 including both static Experience routes), npm run test:e2e -- --workers=1 (166/166, 18 new, 1.7 minutes) and git diff --check passed. Reference, runtime and exported MP4 SHA-256 98DD5F802554CB65CD9CC5F3F01C60E0862109A23C52A2A10684E95E9E296F4D. Localhost returned 200. Touch checks verified card, arrow, return and concurrent previews.
+
+Evidence in artifacts/review/wild/ includes full.log, full-results/.last-run.json, localhost.json, calibration/measurements.json and regression.json. Full 390px view is 1532px tall. At native 200% the first capture had not scrolled to the end. Rechecked after confirming viewport and scroll position in zoom-verified/log.json. All three sizes had zero horizontal overflow and at least 22px ruler clearance. Chromium emulation only. 36/37 comparisons were exact including all 12 Experience and 13 Cognizant pairs. Two pixels in the 1366×768 Projects video corner varied by at most 4/255. All nine primary overview test captures were byte-identical. Preserve the original 3A evidence. Wait for visual review of the study and 3A before any further authorized work.
+
+## Milestone 3A Selected Work
+
+Owner approved and closed 2C. Started on clean master at `c7f217c`. The Wild study was unpublished during 3A and subsequently added by owner request above. Keep the 2B.1 review rules, About placeholder and independent overview motion. No staging, commit, push or deployment.
+
+**Files through E** `AI_HANDOVER.md`, `DEVELOPMENT_PROGRESS.md`, `src/content/projects.ts`, `src/content/selectors.ts`, `src/components/sections/SelectedWork.tsx`, `src/components/sections/SelectedWork.module.css`, `src/components/ProjectSelector.tsx`, `src/components/usePageSearch.ts`, `src/components/SectionAction.tsx`, `src/components/SectionRuler.tsx`, `src/components/sections/Home.tsx`, `src/components/sections/index.ts`, `src/components/PreviewPlayer.tsx`, `src/components/PreviewPlayer.module.css`, `src/components/ProjectPreview.tsx`, `src/components/ProjectPreview.module.css`, `public/media/Inventory-API-Flow.mp4`, `public/media/Inventory-API-Flow.webp`, `tests/e2e/about.spec.ts`, `tests/e2e/cognizant.spec.ts`, `tests/e2e/experience.spec.ts`, `tests/e2e/home.spec.ts`, `tests/e2e/navigation.spec.ts`, `playwright.config.ts`, `tools/content.test.mjs`, `tests/e2e/projects.spec.ts`, `docs/ARCHITECTURE.md`, `docs/EDIT_CONTENT.md`, `docs/SELECTED_WORK_REVIEW.md`. Local evidence in `artifacts/review/3a/` stays ignored.
+
+### 3A A · 22 Dec 2026
+
+Confirmed root, clean Git state, Node 24.7.0, existing lockfile, handover, register, content, Next guidance, source and tests. Inspected all three Selected Work PNGs and 12 local video frames. The 20s 1440×960 clip shows 422 at 4s before a write, correction around 7s, validation at 11s and 201 by 15.5s. POST /products appears in the artwork, no route implementation supplied. No Task or NexChat previews or verified URLs.
+
+31/31 references matched. Reuse the 2C baseline of 9 content tests, 124 browser tests, 36 section and 13 study viewport captures. Implement B with typed selection, links, query state, CTA and registry. Then finish C media and D calibration before full E verification.
+
+### 3A B · 22 Dec 2026
+
+Added server-side filtering of visible projects, public links and no-script content. Added a vertical keyboard tab list, query and history subscription, section anchors preserving search state, Home CTA and Projects registry. Inventory detail explicitly unpublished. No new route.
+
+Source wiring reviewed. Existing URLs are blank and the last two projects have no media. Initial export awaits ProjectPreview. Finish C with the verified Inventory MP4, poster, expandable player and playback checks.
+
+### 3A C · 22 Dec 2026
+
+Reused PreviewPlayer and PlaybackScope, added replay and an in-place expanded dialog with isolated background, trap and focus return. One 20s source-matched MP4 and 17.5s 201 poster. Existing studyMedia inheritance retained without a case-study route. Corrected two first-build typing issues in dialog ancestor traversal and ruler search.
+
+Build and lint passed after initial edits. Local browser confirmed direct NexChat made no preview request. Inventory advanced 0.490→0.896s through expansion. Back/Forward preserved the unrelated query. First comparisons caught a selected arrow angle and secondary stack alignment issue. Refine D, then capture normal and expanded views, measure 200% zoom and compare the approved baseline.
+
+### 3A D · 22 Dec 2026
+
+Refined the active arrow, heading, media position and stack alignment. Moved expanded controls above the whole diagram. Added fixture coverage and trace retention, updated ruler counts, fragment scrolling and screenshot paths to protect 2C evidence. Reviewed 13 final DPR 1 screenshots in artifacts/review/3a/final/ with 17.5s 201 frame. 320×640 scrolls to 750px. 390×844, 1440×900 and 2560×1440 frames measure 342×228, 769×512 and 1362×908.
+
+Static export passed. Zero page overflow and ≥25px clearance after scrolling. Native 200% at 720×450, 768×365 and 320×640 passed. 42/49 prior views identical. Six tiny ruler raster differences and three pixels in one Experience frame, see regression.json. Finish E by exercising navigation, keyboard, mobile, video and dialog states. Run all checks on a fresh export and document results.
+
+### 3A E · 22 Dec 2026
+
+Recovered after D. The incomplete full.log had 8 of 148 passes and no final status. Before interruption, two focused test issues were diagnosed as reload focus and the autoplay rejection fixture. Corrected coverage passed 9/9 repetitions. Preserved the traces and partial run. The resumed verification required no implementation edits.
+
+Node 24.7.0, 31/31 references, 11/11 content, ESLint, TypeScript, production static export and git diff --check passed. All 148 Chromium tests passed with one worker in 1.4 minutes, including all 124 prior cases and 24 Projects cases. No failures or skips. Source, public and exported MP4 hashes match. Verified all four project URLs on localhost:3000, plus earlier routes. Playback advanced through expansion and collapse and held during pause.
+
+Checked 13 normal and three native 200% zoom records. Independently recounted the saved 49 pixel comparisons. All 13 Cognizant and 29 overview views matched exactly. Differences were confined to six rulers and three pixels in one Experience frame. No physical device check. See [report](docs/SELECTED_WORK_REVIEW.md) and [gallery](artifacts/review/3a/index.html) for locations, commands, differences, missing URLs and text-only Task Management API and NexChat. Review files include resume-full.log, resume-full-results/.last-run.json, audit.json and localhost.json. 18 modified and 11 untracked, nothing staged. Wait for manual approval of 3A. No authorization for 3B.
 
 ## Milestone 2C Cognizant
 
@@ -458,3 +515,9 @@ Earlier rows describe the state at that checkpoint. The 0 recheck supersedes the
 | 22 Dec 2026 | 2C C | See 2C files | First production export passed with only Cognizant generated. All 13 initial captures had zero horizontal overflow and Experience active. Return focus landed on #experience. Lint flags the native root return link. Initial mobile page height 1398px, short laptops scroll 9px and 4px. | Wild detail reserved | Calibrate D against the reference, address native link lint, test the boundaries and capture the revised export. |
 | 22 Dec 2026 | 2C D | See 2C files | 31 references, 9 content tests, lint, typecheck, export and first 123 Chromium checks passed. Verified 200% zoom and real tab suspension. Pixel comparisons found a fragment outline on Experience. Limited the fix to its noninteractive root, retained control rings and added a safe area test. | Wild detail reserved | Run E on the final export, verify all 124 checks and 36 pixel comparisons, confirm preview and complete the report. |
 | 22 Dec 2026 | 2C E | Report and files above | 31/31 references, 9/9 content, lint, typecheck, production export, 124/124 Chromium tests, 36/36 unchanged screenshot pairs and whitespace checks passed. | About photo pending and Wild detail reserved | Wait for explicit owner visual approval of 2C. No staging, commit, push, deployment or 3A. |
+| 22 Dec 2026 | 3A A | See 3A files | 31/31 references matched. Reuse the 2C baseline of 9 content tests, 124 browser tests, 36 section and 13 study viewport captures. | URLs and two previews absent | Implement B with typed selection, links, query state, CTA and registry. Then finish C media and D calibration before full E verification. |
+| 22 Dec 2026 | 3A B | See 3A files | Source wiring reviewed. Existing URLs are blank and the last two projects have no media. Initial export awaits ProjectPreview. | URLs and two previews absent | Finish C with the verified Inventory MP4, poster, expandable player and playback checks. |
+| 22 Dec 2026 | 3A C | See 3A files | Build and lint passed after initial edits. Local browser confirmed direct NexChat made no preview request. Inventory advanced 0.490→0.896s through expansion. Back/Forward preserved the unrelated query. First comparisons caught a selected arrow angle and secondary stack alignment issue. | URLs and two previews absent | Refine D, then capture normal and expanded views, measure 200% zoom and compare the approved baseline. |
+| 22 Dec 2026 | 3A D | See 3A files | Static export passed. Zero page overflow and ≥25px clearance after scrolling. Native 200% at 720×450, 768×365 and 320×640 passed. 42/49 prior views identical. Six tiny ruler raster differences and three pixels in one Experience frame, see regression.json. | URLs and two previews absent | Finish E by exercising navigation, keyboard, mobile, video and dialog states. Run all checks on a fresh export and document results. |
+| 22 Dec 2026 | 3A E | See 3A files and docs/SELECTED_WORK_REVIEW.md | 31/31 references, 11/11 content, lint, typecheck, static export, 148/148 one-worker Chromium tests, 49 pixel comparisons recounted and git diff --check passed | Two missing previews, blank URLs, Chromium only | Await owner approval of 3A. No 3B authorization. |
+| 22 Dec 2026 | Wild By Nature A–C | See Wild By Nature checkpoints | 31/31 references, 11/11 content, lint, typecheck, static export, 166/166 Chromium tests, 14 layouts and 3 native zoom checks passed | Visual review pending | Preserve both studies and wait for approval. |

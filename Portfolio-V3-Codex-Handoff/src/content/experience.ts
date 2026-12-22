@@ -66,14 +66,18 @@ export const experiences: Experience[] = [
       description: "Full-stack development and digital transformation overview",
     },
     study: {
-      published: false,
+      published: true,
+      companyName: "Wild By Nature Global Private Limited",
+      cardLink: true,
       title: "E-commerce Platform Transformation",
       intro:
         "Modernizing a legacy PHP system into a full-stack e-commerce platform with integrated authentication, payments, and administrative capabilities.",
       media: {
         src: "/media/Wild-By-Nature-Mentor-Flow.mp4",
+        aspectRatio: "5 / 3",
+        caption: "Sample mentor profile lookup",
         description:
-          "Full-stack architecture, system migration, and e-commerce integrations",
+          "A visitor selects a mentor. The website requests the profile by ID through the API, which retrieves the record from the database and returns it for display.",
       },
       sections: [
         {

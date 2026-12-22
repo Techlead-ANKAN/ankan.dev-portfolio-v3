@@ -7,7 +7,7 @@ import { home } from "../src/content/home.ts"
 import { about } from "../src/content/about.ts"
 import { projects, work } from "../src/content/projects.ts"
 import { experiences } from "../src/content/experience.ts"
-import { visible, publicLinks, draftURL, studyParams, studyMedia, requiresManager } from "../src/content/selectors.ts"
+import { visible, projectOptions, selectedProject, publicLinks, draftURL, studyParams, studyMedia, requiresManager } from "../src/content/selectors.ts"
 
 function unique(list) {
   assert.ok(list.every(value => value.trim().length > 0))
@@ -92,7 +92,7 @@ test("an empty contact email never starts a draft and special characters survive
 })
 
 test("only complete published experience studies generate routes", () => {
-  assert.deepEqual(studyParams(experiences), [{ slug: "cognizant" }])
+  assert.deepEqual(studyParams(experiences), [{ slug: "cognizant" }, { slug: "wild-by-nature" }])
   for (const modify of [
     entry => { entry.hidden = true },
     entry => { entry.study.published = false },
@@ -103,9 +103,11 @@ test("only complete published experience studies generate routes", () => {
     entry => { entry.study.sections[0].caption = "" },
     entry => { entry.study.media.src = "" },
   ]) {
-    const entry = structuredClone(experiences[0])
-    modify(entry)
-    assert.deepEqual(studyParams([entry]), [])
+    for (const original of experiences) {
+      const entry = structuredClone(original)
+      modify(entry)
+      assert.deepEqual(studyParams([entry]), [])
+    }
   }
 })
 
@@ -116,4 +118,31 @@ test("the exact claim limit is inclusive and the next rupee requires manager app
   assert.equal(requiresManager(flow, flow.example), true)
   assert.match(sections[0].caption, /up to ₹1,00,000\. Larger claims also need a manager/)
   assert.match(sections[1].caption, /manager returns.*adjuster corrects and resubmits/)
+})
+
+test("visible project order, request, configured default, first and empty fallbacks", () => {
+  const [inventory, task, chat] = projects
+  const added = { ...task, slug: "extra" }
+  const items = projectOptions([chat, added, inventory, { ...task, hidden: true }])
+  assert.deepEqual(items.map(item => item.slug), [chat.slug, added.slug, inventory.slug])
+  assert.equal(selectedProject(items, added.slug, inventory.slug), items[1])
+  for (const slug of [null, "unknown", task.slug]) {
+    assert.equal(selectedProject(items, slug, inventory.slug), items[2])
+    assert.equal(selectedProject(items, slug, task.slug), items[0])
+  }
+  assert.equal(selectedProject(projectOptions([]), "unknown", work.defaultSlug), undefined)
+  assert.ok(items.every(item => !("study" in item)))
+  assert.deepEqual(studyParams(projects), [])
+})
+
+test("each project destination is independent and only verified HTTPS shapes survive", () => {
+  const links = ["Source code", "Live demo", "Documentation"].map((label, i) =>
+    ({ label, url: "https://example.org/" + i }))
+  const invalid = ["", " ", "/local", "http://example.org", "javascript:void(0)", "https://x:y@example.org"]
+    .map(url => ({ label: "Invalid", url }))
+  for (let mask = 0; mask < 8; mask++) {
+    const enabled = links.filter((_, i) => mask & (1 << i))
+    const [row] = projectOptions([{ ...projects[0], links: [...invalid, ...enabled] }])
+    assert.deepEqual(row.links, enabled)
+  }
 })

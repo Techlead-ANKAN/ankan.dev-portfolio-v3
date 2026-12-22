@@ -12,12 +12,14 @@ export type ClaimFlow = {
 }
 export type Study = {
   published?: boolean
+  companyName?: string
+  cardLink?: boolean
   heading?: string
   verification?: string
   flow?: ClaimFlow
   title: string
   intro: string
-  media?: Media
+  media?: Media & { aspectRatio?: string; caption?: string }
   sections: { title: string; text: string; caption?: string }[]
 }
 export type Entry = {

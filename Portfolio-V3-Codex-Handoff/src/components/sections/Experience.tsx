@@ -23,29 +23,38 @@ export function Experience() {
         </h2>
         {entries.map(entry => {
           const { slug, title, role, period, summary, study, preview } = entry;
+          const published = hasPublicStudy(entry);
+          const wholeCard = published && study?.cardLink;
+          const Copy = wholeCard ? "a" : "div";
+          const destination = `/experience/${slug}/`;
+          const label = `${site.labels.caseStudy} — ${title}`;
           return (
             <article className={styles.entry} key={slug} aria-labelledby={`company-${slug}`}>
-              <div className={styles.copy}>
+              <Copy
+                className={styles.copy}
+                href={wholeCard ? destination : undefined}
+                aria-label={wholeCard ? label : undefined}
+              >
                 {period && <p className={styles.period} title={period}>{shortPeriod(period)}</p>}
                 <div className={styles.company}>
                   <h3 id={`company-${slug}`}>{title}</h3>
-                  {hasPublicStudy(entry) ? (
+                  {published && !wholeCard ? (
                     <a
-                      href={`/experience/${slug}/`}
-                      aria-label={`${site.labels.caseStudy} — ${title}`}
+                      href={destination}
+                      aria-label={label}
                       className={styles.arrow}
                     >
                       <Arrow />
                     </a>
                   ) : study && (
-                    <span aria-hidden="true" title={site.labels.unavailable} className={styles.arrow}>
+                    <span aria-hidden="true" title={published ? undefined : site.labels.unavailable} className={styles.arrow}>
                       <Arrow />
                     </span>
                   )}
                 </div>
                 <p className={styles.role}>{role}</p>
                 <p className={styles.summary}>{summary}</p>
-              </div>
+              </Copy>
               <div className={styles.media}>
                 {preview ? (
                   <PreviewPlayer

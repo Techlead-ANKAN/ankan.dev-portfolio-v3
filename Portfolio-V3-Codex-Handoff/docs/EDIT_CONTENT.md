@@ -50,11 +50,17 @@ For an experience detail, copy the Cognizant structure and set `study.published`
 
 - The page uses `study.heading` when present. The media title uses `study.title`. The summary and optional `study.verification` provide context. A section's optional `caption` holds the short reference wording and takes precedence over `text`. Keep both versions consistent. `study.intro` is used in metadata.
 - Use `study.media` for a dedicated video. Supply a same-stem WebP poster or an explicit poster URL. The optional `flow` describes the narrow claim-routing diagram. Its timing follows the supplied film in StudyMotion.tsx. Omit that field for unrelated studies. Changing the threshold or example also requires reviewing the amounts and timing embedded in the video.
-- Rebuild and test the direct route, its overview link and the return path before review. Leave the Wild By Nature detail unpublished until its evidence matches its narrative.
+- Wild By Nature uses `study.companyName` for the full name on the detail page and `entry.title` for the approved abbreviated overview. Use `study.cardLink: true` to link the copy and arrow together, leaving the preview as a separate button. Without that option only the arrow links to the study.
+- In a study without a claim flow, supply `study.media.aspectRatio` (for example `"5 / 3"`) to reserve the film’s frame. An optional `study.media.caption` labels the example below the film. The Wild By Nature video demonstrates a sample mentor lookup. Keep its label distinct from the e-commerce implementation notes.
+- Rebuild and test direct links, preview controls, keyboard navigation and the native return path after editing either employer.
 
 ## Add a project, screenshot or link
 
-Copy a project object and replace its slug, title, summary and stack. Use `links` for any number of HTTPS destinations. Add media to `public/media/` and use a path such as `/media/demo.mp4`. Keep the preview and detail on one video by omitting `study.media`. Add a separate detail video only when needed.
+Edit `src/content/projects.ts`. Give each entry a unique lowercase hyphenated slug, title, summary and stack. Array order controls the list. Use `hidden: true` to hide an entry. Set `work.defaultSlug` to a visible slug. A matching `?project=` query takes precedence. Check direct entry with [Inventory API](http://localhost:3000/?project=inventory-api#projects).
+
+Supply verified HTTPS destinations individually in `links` using the labels Source code, Live demo and Documentation. Blank and invalid values disappear. Keep `study.published` false for Inventory during 3A. The overview has no full-study link.
+
+For a preview, supply a local 3:2 MP4, a description of its meaning and a WebP poster with the same basename or a custom `poster` path. Omit `preview` for a text-only entry. Keep Inventory at `/media/Inventory-API-Flow.mp4` and omit `study.media` so the existing fallback reuses that file.
 
 ## Add a simple section
 

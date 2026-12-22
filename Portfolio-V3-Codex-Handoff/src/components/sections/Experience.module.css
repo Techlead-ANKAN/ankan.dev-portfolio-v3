@@ -45,11 +45,28 @@
 }
 
 .entry {
+  position: relative;
   display: grid;
   align-items: center;
   gap: 1.25rem;
   padding-block: clamp(1.5rem, 7cqw, 2rem);
   border-block-start: 2px solid var(--line);
+}
+
+/* Extend the native link through the card gutters. The later, positioned
+   preview remains a separate play/pause control above this hit area. */
+a.copy {
+  text-decoration: none;
+}
+
+a.copy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+a.copy > * {
+  position: relative;
 }
 
 .entry:last-child {

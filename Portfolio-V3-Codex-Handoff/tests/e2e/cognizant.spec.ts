@@ -9,14 +9,14 @@ const study = job.study!;
 const media = study.media!;
 const control = (page: Page) => page.locator("#study-motion");
 const current = (page: Page) => page.locator("nav [aria-current]");
-const videos = (page: Page) => page.locator("button video");
+const videos = (page: Page) => page.locator("#experience button video, article[data-study] button video");
 const times = (page: Page) => videos(page).evaluateAll(nodes => nodes.map(node => (node as HTMLVideoElement).currentTime));
 
 test("direct entry, static HTML, reload, metadata and unpublished routes", async ({ page }) => {
   const response = await page.goto(route);
   expect(response?.status()).toBe(200);
   expect(await response!.text()).toBe(readFileSync("out/experience/cognizant/index.html", "utf8"));
-  for (const slug of ["wild-by-nature", "missing", "Cognizant-test"]) {
+  for (const slug of ["wild-by-nature-draft", "missing", "Cognizant-test"]) {
     const missing = await page.request.get(`/experience/${slug}/`);
     expect(missing.status()).toBe(404);
     expect(await missing.text()).not.toContain('id="home"');
@@ -32,13 +32,13 @@ test("direct entry, static HTML, reload, metadata and unpublished routes", async
   await expect(page.locator("section h2")).toHaveText(study.sections.map(s => s.title));
   await expect(page.locator("section p")).toHaveText(study.sections.map(s => s.caption ?? s.text));
   await expect(current(page)).toHaveText("/Experience");
-  await expect(page.locator("nav a")).toHaveCount(3);
-  await expect(page.locator("nav [aria-disabled]")).toHaveCount(3);
+  await expect(page.locator("nav a")).toHaveCount(4);
+  await expect(page.locator("nav [aria-disabled]")).toHaveCount(2);
 });
 
 test("keyboard opens the study independently, Back, Forward and native return restore Experience", async ({ page }) => {
   await page.goto("/#experience");
-  const link = page.locator("#experience a");
+  const link = page.locator('#experience a[href="/experience/cognizant/"]');
   await page.keyboard.press("Tab");
   await expect(link).toBeFocused();
   await expect(link).toHaveCSS("outline-style", "solid");
@@ -61,7 +61,7 @@ test("keyboard opens the study independently, Back, Forward and native return re
 });
 
 test("the study ruler returns to all implemented sections with the correct marker", async ({ page }) => {
-  for (const id of ["home", "about", "experience"]) {
+  for (const id of ["home", "about", "experience", "projects"]) {
     await page.goto(route);
     await page.locator(`nav a[href="/#${id}"]`).click();
     await expect(page).toHaveURL("/#" + id);
@@ -86,9 +86,9 @@ test("only overview requests precede entry and only the detail video runs on the
   await expect.poll(async () => (await times(page)).every((t, i) => t > start[i] + 0.25)).toBe(true);
   expect(requests.every(path => path.startsWith("/media/Experience-"))).toBe(true);
   await expect(current(page)).toHaveText("/Experience");
-  await expect(page.locator("#experience a")).toBeInViewport();
+  await expect(page.locator('#experience a[href="/experience/cognizant/"]')).toBeInViewport();
   requests.length = 0;
-  await page.locator("#experience a").click();
+  await page.locator('#experience a[href="/experience/cognizant/"]').click();
   await expect(control(page)).toHaveAccessibleName(/Pause.*Claim routing/);
   const clip = videos(page);
   await expect(clip).toHaveCount(1);
@@ -160,7 +160,7 @@ test.describe("mobile interaction", () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
   test("touch entry, motion opt-in, vertical branches, correction and return", async ({ page }) => {
     await page.goto("/#experience");
-    await page.locator("#experience a").tap();
+    await page.locator('#experience a[href="/experience/cognizant/"]').tap();
     await expect(page).toHaveURL(route);
     const clip = videos(page);
     await expect(clip).toHaveAttribute("poster", /Claim-Routing.webp/);
@@ -185,7 +185,7 @@ test.describe("static reading", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   test("the export exposes both branches, correction, poster and anchors before hydration", async ({ page }) => {
     await page.goto("/#experience");
-    await page.locator("#experience a").click();
+    await page.locator('#experience a[href="/experience/cognizant/"]').click();
     await expect(page.locator("h1")).toHaveText("Insurance claims.");
     await expect(current(page)).toHaveText("/Experience");
     await expect(page.locator("article")).toContainText("Adjusters can approve up to ₹1,00,000");

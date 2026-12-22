@@ -10,10 +10,11 @@ type Props = {
   id: string;
   title: string;
   media: Media;
+  replay?: boolean;
   onTime?: (seconds: number) => void;
 };
 
-export function PreviewPlayer({ id, title, media, onTime }: Props) {
+export function PreviewPlayer({ id, title, media, onTime, replay }: Props) {
   const visible = useContext(PlaybackVisibility);
   const video = useRef<HTMLVideoElement>(null);
   const [intent, setIntent] = useState<"auto" | "play" | "pause">("auto");
@@ -89,6 +90,22 @@ export function PreviewPlayer({ id, title, media, onTime }: Props) {
           </span>
         )}
       </button>
+      {replay && !failed && (
+        <button
+          type="button"
+          className={styles.replay}
+          aria-label={`${site.labels.replay} — ${title}`}
+          onClick={() => {
+            if (video.current) video.current.currentTime = 0;
+            setBlocked(false);
+            setIntent("play");
+          }}
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+            <path d="M4 10a8 8 0 1 1 0 5M4 4v6h6" />
+          </svg>
+        </button>
+      )}
       <noscript>
         <video className={styles.still} poster={poster} aria-label={media.description} preload="none" />
       </noscript>

@@ -23,7 +23,7 @@ async function getEntry(params: Props["params"]) {
 export async function generateMetadata({ params }: Props) {
   const entry = await getEntry(params);
   return {
-    title: `${entry.study.heading ?? entry.study.title} · ${entry.title} | ${site.title}`,
+    title: `${entry.study.heading ?? entry.study.title} · ${entry.study.companyName ?? entry.title} | ${site.title}`,
     description: `${entry.summary} ${entry.study.intro}`,
   };
 }

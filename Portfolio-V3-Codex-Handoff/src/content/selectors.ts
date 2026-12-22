@@ -1,4 +1,4 @@
-import type { ClaimFlow, Entry, Link, Study } from "./types"
+import type { ClaimFlow, Entry, Link, Project, Study } from "./types"
 
 export function visible<T extends Entry>(entries: T[]): T[] {
   const seen = new Set<string>()
@@ -56,4 +56,18 @@ export function shortPeriod(period: string) {
 
 export function requiresManager(flow: ClaimFlow, amount: number) {
   return amount > flow.limit
+}
+
+// Pass only visible, public overview data across the server/client boundary.
+export function projectOptions(entries: Project[]) {
+  return visible(entries).map(({ slug, title, summary, stack, preview, links }) => ({
+    slug, title, summary, stack, preview, links: publicLinks(links),
+  }))
+}
+
+export function selectedProject<T extends { slug: string }>(
+  options: T[], requested: string | null, defaultSlug: string,
+): T | undefined {
+  return options.find(p => p.slug === requested) ??
+    options.find(p => p.slug === defaultSlug) ?? options[0]
 }

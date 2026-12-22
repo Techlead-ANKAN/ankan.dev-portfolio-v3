@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { experienceHeading, experiences } from "../../src/content/experience";
-import { visible } from "../../src/content/selectors";
+import { hasPublicStudy, visible } from "../../src/content/selectors";
 import { site } from "../../src/content/site";
 
 const entries = visible(experiences);
@@ -27,15 +27,15 @@ test("professional details and published study entries come from the content mod
     await expect(row.getByText(entry.role, { exact: true })).toBeVisible();
     await expect(row.getByText(entry.summary, { exact: true })).toBeVisible();
     const arrow = row.getByRole("link");
-    if (entry.slug === "cognizant") {
+    if (hasPublicStudy(entry)) {
       await expect(arrow).toHaveAccessibleName(`${site.labels.caseStudy} — ${entry.title}`);
-      await expect(arrow).toHaveAttribute("href", "/experience/cognizant/");
+      await expect(arrow).toHaveAttribute("href", `/experience/${entry.slug}/`);
     } else {
       await expect(arrow).toHaveCount(0);
       await expect(row.locator("a")).toHaveCount(0);
     }
     await expect(players(page).nth(index)).toHaveAccessibleDescription(entry.preview!.description);
-    expect((await page.request.get(`/experience/${entry.slug}/`)).status()).toBe(index ? 404 : 200);
+    expect((await page.request.get(`/experience/${entry.slug}/`)).status()).toBe(hasPublicStudy(entry) ? 200 : 404);
   }
 });
 
@@ -238,12 +238,15 @@ for (const [width, height] of [
     if (target) {
       expect(layout.scale).toEqual([1, 1]);
       expect(Math.abs(layout.pin.x + layout.pin.width / 2 - target.marker)).toBeLessThan(1);
-      await page.screenshot({ path: `artifacts/review/2c/regression/experience-${target.device}-${width}x${height}.png` });
+      await page.screenshot({ path: `artifacts/review/3a/regression/experience-${target.device}-${width}x${height}.png` });
     }
-    // The published study precedes both players in the tab order.
-    await page.keyboard.press("Tab");
-    await expect(section(page).getByRole("link")).toBeFocused();
-    for (const button of await players(page).all()) {
+    for (const [index, button] of (await players(page).all()).entries()) {
+      if (hasPublicStudy(entries[index])) {
+        await page.keyboard.press("Tab");
+        const link = section(page).getByRole("article").nth(index).getByRole("link");
+        await expect(link).toBeFocused();
+        await expect(link).toHaveCSS("outline-style", "solid");
+      }
       await page.keyboard.press("Tab");
       await expect(button).toBeFocused();
       await expect(button).toHaveCSS("outline-style", "solid");
@@ -252,7 +255,9 @@ for (const [width, height] of [
     }
     if (width < 1024) {
       expect(layout.rows[1].copy.top - layout.rows[0].media.bottom).toBeGreaterThanOrEqual(48);
-      await page.keyboard.press("End");
+      // The end of Experience now precedes Projects. Reveal its own bottom edge.
+      await section(page).evaluate(el => scrollBy(0, el.getBoundingClientRect().bottom -
+        document.querySelector("nav")!.getBoundingClientRect().top));
       await expect(players(page).last()).toBeInViewport({ ratio: 1 });
       await expect.poll(async () => (await players(page).last().boundingBox())!.y + layout.rows[1].media.height)
         .toBeLessThan(layout.nav);

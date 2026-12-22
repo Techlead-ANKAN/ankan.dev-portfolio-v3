@@ -321,3 +321,78 @@
     width: min(100%, max(28rem, var(--usable-height) * 0.95));
   }
 }
+
+/* Reserve the supplied film's intrinsic area before playback or poster loading. */
+.period span {
+  white-space: nowrap;
+}
+
+.captioned {
+  aspect-ratio: auto;
+  background: none;
+}
+
+.frame {
+  position: relative;
+  border-radius: inherit;
+  background: var(--ink);
+}
+
+.captioned figcaption {
+  margin-block-start: 0.7em;
+  font-size: clamp(0.875rem, 1.2cqw, 1.25rem);
+  color: var(--muted);
+  letter-spacing: -0.02em;
+}
+
+.context .longHeading {
+  font-size: clamp(2rem, 13.3cqw, 4.5rem);
+  max-inline-size: none;
+}
+
+@media (min-width: 64rem) {
+  .study:has(.captioned) {
+    row-gap: clamp(1rem, 2.4vh, 2.5rem);
+    padding-block-end: var(--edge-space);
+  }
+
+  .captioned {
+    width: min(100%, max(28rem, var(--usable-height) * 0.91));
+  }
+
+  .context .longHeading {
+    font-size: clamp(2.625rem, min(5.25cqw, var(--usable-height) * 0.091), 7.5rem);
+  }
+
+  .notes:has(section:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 3%;
+  }
+
+  .notes:has(section:nth-child(4)) p {
+    max-inline-size: 36em;
+    text-wrap: pretty;
+  }
+}
+
+@container (width >= 66rem) {
+  .notes:has(section:nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .notes:has(section:nth-child(4)) h2 {
+    font-size: clamp(1.25rem, min(1.85cqw, var(--usable-height) * 0.033), 2.25rem);
+    text-wrap: balance;
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 48rem) {
+  .study:has(.captioned) {
+    row-gap: 1rem;
+    padding-block-end: 1.25rem;
+  }
+
+  .captioned {
+    width: min(100%, max(28rem, var(--usable-height) * 0.84));
+  }
+}

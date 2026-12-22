@@ -25,32 +25,32 @@ async function mountSections(page: Page) {
   await expect(ruler(page).getByRole("link")).toHaveCount(site.navigation.length);
 }
 
-test("export has three live anchors, three unavailable labels and keyboard focus", async ({ page }) => {
+test("export has four live anchors, two unavailable labels and keyboard focus", async ({ page }) => {
   await page.goto("/");
   const nav = ruler(page);
   await expect(nav.getByRole("listitem")).toHaveText(site.navigation.map(item => item.label));
-  await expect(nav.getByRole("link")).toHaveCount(3);
+  await expect(nav.getByRole("link")).toHaveCount(4);
   await expect(active(page)).toHaveAttribute("href", "/#home");
-  await expect(nav.locator('[aria-disabled="true"]')).toHaveCount(3);
-  await expect(page.locator("main section[id]")).toHaveCount(3);
-  await expect(nav.getByRole("link")).toHaveText(["/Home", "/About", "/Experience"]);
-  await expect(nav.locator('[aria-disabled="true"]')).toHaveText(["/Projects", "/Skills", "/Contact"]);
+  await expect(nav.locator('[aria-disabled="true"]')).toHaveCount(2);
+  await expect(page.locator("main section[id]")).toHaveCount(4);
+  await expect(nav.getByRole("link")).toHaveText(["/Home", "/About", "/Experience", "/Projects"]);
+  await expect(nav.locator('[aria-disabled="true"]')).toHaveText(["/Skills", "/Contact"]);
   await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: home.action.label })).toBeFocused();
-  for (const control of await page.locator("#experience a, #experience button").all()) {
+  for (const control of await page.locator("#experience a, #experience button, #projects [aria-selected=true], #project-panel button, #project-panel a").all()) {
     await page.keyboard.press("Tab");
     await expect(control).toBeFocused();
   }
   await page.keyboard.press("Tab");
-  // Tabbing through the players scrolls Experience into view before the first anchor.
+  // All section controls precede the ruler in reading order.
   const first = nav.getByText("/Home");
   await expect(first).toBeFocused();
   await expect(first).toHaveCSS("outline-style", "solid");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL("/#home");
   await expect(active(page)).toHaveText("/Home");
-  await nav.getByText("/Projects").click();
+  await nav.getByText("/Skills").click();
   await expect(page).toHaveURL("/#home");
 });
 
@@ -111,7 +111,7 @@ test.describe("static navigation", () => {
   test.use({ javaScriptEnabled: false, hasTouch: true, viewport: { width: 320, height: 640 } });
   test("Home works without hydration at narrow width", async ({ page }) => {
     await page.goto("/");
-    await expect(ruler(page).getByRole("link")).toHaveCount(3);
+    await expect(ruler(page).getByRole("link")).toHaveCount(4);
     await ruler(page).getByText("/About").tap();
     await expect(page).toHaveURL("/#about");
     await expect(page.locator("#about h2")).toBeInViewport();

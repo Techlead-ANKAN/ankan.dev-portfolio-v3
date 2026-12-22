@@ -6,12 +6,16 @@ import { StudyMotion } from "./StudyMotion";
 import styles from "./CaseStudy.module.css";
 
 function flowClass(study: Study) {
-  return study.flow ? `${styles.media} ${styles.vertical}` : styles.media;
+  if (study.flow) return `${styles.media} ${styles.vertical}`;
+  return study.media?.aspectRatio ? `${styles.media} ${styles.captioned}` : styles.media;
 }
 
 export function CaseStudy({ entry }: { entry: Experience & { study: Study } }) {
   const { slug, title, period, role, summary, study } = entry;
   const media = studyMedia(entry);
+  const heading = study.heading ?? study.title;
+  const longHeading = heading.split(/\s+/).some(word => word.length > 10);
+  const player = media && <StudyMotion media={media} title={study.title} flow={study.flow} />;
   return (
     <article className={styles.study} data-study={slug}>
       {/* Full document navigation preserves native fragment focus and works without hydration. */}
@@ -23,16 +27,23 @@ export function CaseStudy({ entry }: { entry: Experience & { study: Study } }) {
         {site.labels.backExperience}
       </a>
       <p className={styles.period}>
-        {title}{period && <span title={period}> / {shortPeriod(period)}</span>}
+        {study.companyName ?? title}{period && <span title={period}> / {shortPeriod(period)}</span>}
       </p>
       <div className={styles.context}>
         <p className={styles.role}>{role}</p>
-        <h1>{study.heading ?? study.title}<span>.</span></h1>
+        <h1 className={longHeading ? styles.longHeading : undefined}>{heading}<span>.</span></h1>
         <p className={styles.summary}>{summary} {study.verification}</p>
       </div>
       {media && (
         <PlaybackScope as="figure" className={flowClass(study)}>
-          <StudyMotion media={media} title={study.title} flow={study.flow} />
+          {study.media?.aspectRatio && !study.flow ? (
+            <>
+              <div className={styles.frame} style={{ aspectRatio: study.media.aspectRatio }}>
+                {player}
+              </div>
+              {study.media.caption && <figcaption>{study.media.caption}</figcaption>}
+            </>
+          ) : player}
         </PlaybackScope>
       )}
       <div className={styles.notes}>

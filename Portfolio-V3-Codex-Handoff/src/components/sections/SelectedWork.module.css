@@ -1,0 +1,275 @@
+.work {
+  container-type: inline-size;
+  margin-block-start: var(--ruler-height);
+  font-family: "Inter Variable", "Inter fallback", var(--font-body);
+}
+
+.work:focus-visible {
+  outline: none;
+}
+
+.composition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  margin-inline: auto;
+  padding: max(clamp(1.5rem, 3.5svh, 2.5rem), env(safe-area-inset-top)) 0.125rem var(--edge-space);
+  min-block-size: var(--usable-height);
+  max-inline-size: 35.5rem;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  font: 0.75rem / 1.25 var(--font-label);
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  inline-size: 0.75em;
+  aspect-ratio: 1;
+  background: var(--accent);
+}
+
+.intro h2 {
+  margin: 0.26em 0 0.24em -0.055em;
+  font-size: clamp(2.4rem, 14.3cqw, 4.5rem);
+  letter-spacing: -0.074em;
+  line-height: 1.07;
+}
+
+.intro h2 span,
+.links svg {
+  color: var(--accent);
+}
+
+.intro > p:last-child, .textPreview p, .caption p {
+  color: var(--muted);
+  font-size: clamp(1rem, 4.65cqw, 1.25rem);
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+
+.list {
+  margin-block-start: 1.25rem;
+}
+
+.list button {
+  border: 0;
+  border-block-start: 2px solid var(--line);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  padding: 0.55em 0.25em 0.55em 0;
+  min-block-size: 46px;
+  width: 100%;
+  text-align: start;
+  font-size: clamp(1rem, 4.95cqw, 1.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.list button[aria-selected="true"] {
+  font-weight: var(--weight-bold);
+}
+
+.list svg, .links svg {
+  flex: none;
+  inline-size: 0.9em;
+}
+
+.list button[aria-selected="true"] svg {
+  color: var(--accent);
+  transform: rotate(45deg) scale(0.92);
+}
+
+.panel {
+  min-inline-size: 0;
+  margin-block-start: 0.5rem;
+}
+
+/* Keep the list in place when a shorter text preview replaces the video. */
+@container (width < 56rem) {
+  .panel {
+    min-block-size: calc(min(66.667cqw, 23.5rem) + 9rem);
+  }
+}
+
+.previewLabel {
+  display: flex;
+  align-items: center;
+  min-block-size: 3.25rem;
+  margin: 0;
+  padding-inline-end: 6.5rem;
+  font-size: 1.125rem;
+  letter-spacing: -0.035em;
+}
+
+.caption {
+  margin-block-start: 0.875rem;
+}
+
+.caption p {
+  font-size: clamp(0.9375rem, 4.45cqw, 1.125rem);
+}
+
+.stack, .links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack {
+  gap: 0.6em 1.25em;
+  font: clamp(0.75rem, 3.6cqw, 1rem) / 1.4 var(--font-label);
+  color: var(--muted);
+  margin-block-start: 1.2em;
+}
+
+.textPreview {
+  border-block-start: var(--hairline);
+  padding-block-start: 1.5rem;
+}
+
+.textPreview h4 {
+  font-size: clamp(1.75rem, 8cqw, 3rem);
+  line-height: 1.1;
+  font-weight: var(--weight-regular);
+  margin: 0 0 0.65em;
+  letter-spacing: var(--tracking-heading);
+}
+
+.links {
+  gap: 0 1.35em;
+  margin-block-start: 0.75rem;
+  font-size: clamp(0.8125rem, 3.8cqw, 1rem);
+  letter-spacing: -0.035em;
+}
+
+.links a, .staticProject a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-block-size: 44px;
+  text-decoration: none;
+}
+
+.links a:hover, .staticProject a:hover {
+  text-decoration: underline;
+}
+
+@container (width >= 56rem) {
+  .composition {
+    grid-template-columns: minmax(0, 33.3%) minmax(0, 60.8%);
+    align-content: center;
+    justify-content: space-between;
+    max-inline-size: min(100%, max(56rem, var(--usable-height) * 1.8));
+    padding: var(--edge-space) 0;
+  }
+
+  .intro {
+    align-self: end;
+    padding-block-start: clamp(1rem, var(--usable-height) * 0.045, 4rem);
+  }
+
+  .eyebrow {
+    font-size: clamp(0.75rem, 1.1cqw, 1.25rem);
+  }
+
+  .intro h2 {
+    font-size: clamp(3.5rem, min(6.82cqw, var(--usable-height) * 0.115), 8.75rem);
+    max-inline-size: 5em;
+    line-height: 0.99;
+    margin-block: 0.57em 0.43em;
+  }
+
+  .intro > p:last-child, .textPreview p {
+    font-size: clamp(1rem, min(1.68cqw, var(--usable-height) * 0.029), 2rem);
+  }
+
+  .list {
+    grid-column: 1;
+    align-self: start;
+    margin-block-start: clamp(1.5rem, var(--usable-height) * 0.078, 5.5rem);
+  }
+
+  .list button {
+    font-size: clamp(1.0625rem, min(1.8cqw, var(--usable-height) * 0.031), 2.25rem);
+    min-block-size: clamp(3rem, min(5.38cqw, var(--usable-height) * 0.09), 7rem);
+  }
+
+  .panel {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    margin: 0;
+    align-self: center;
+    padding-block-end: clamp(1rem, 3.4vh, 3rem);
+  }
+
+  .previewLabel {
+    display: none;
+  }
+
+  .caption {
+    min-block-size: 44px;
+    padding-inline-end: 7em;
+    display: grid;
+    align-content: center;
+    margin-block-start: 0.75rem;
+  }
+
+  .caption p, .links {
+    font-size: clamp(0.9375rem, 1.37cqw, 1.5rem);
+  }
+
+  .stack {
+    font-size: clamp(0.875rem, 1.16cqw, 1.25rem);
+  }
+
+  /* The movie labels the stack. Retain the text equivalent for assistive technology. */
+  .caption .stack {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    display: block;
+    white-space: nowrap;
+  }
+
+  .caption .stack li {
+    display: inline;
+  }
+
+  .textPreview {
+    border: 0;
+    padding: 0;
+  }
+}
+
+@media (scripting: none) {
+  .list, .panel {
+    display: none;
+  }
+
+  .staticProject {
+    grid-column: 1 / -1;
+    margin-block-start: var(--space-md);
+    padding-block: var(--space-sm);
+    border-block-start: var(--hairline);
+  }
+
+  .staticProject a {
+    margin-inline-end: 1rem;
+  }
+}

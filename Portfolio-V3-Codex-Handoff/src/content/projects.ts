@@ -4,6 +4,7 @@ export const work = {
   eyebrow: "Projects",
   title: "Selected work.",
   intro: "Python APIs and real-time messaging.",
+  empty: "No projects available.",
   defaultSlug: "inventory-api",
 }
 export const projects: Project[] = [
@@ -12,13 +13,14 @@ export const projects: Project[] = [
     title: "Inventory API",
     summary: "Zero stock is valid. A zero price is rejected.",
     stack: ["FastAPI", "Pydantic", "SQLAlchemy", "PostgreSQL"],
-    preview: { src: "/media/Inventory-API-Flow.mp4", description: "A product request is validated before the database write." },
+    preview: { src: "/media/Inventory-API-Flow.mp4", description: "A zero price returns 422 before a database write. With a positive price and zero stock, validation passes and the product is created with status 201." },
     links: [
       { label: "Source code", url: "" },
       { label: "Live demo", url: "" },
       { label: "Documentation", url: "" },
     ],
     study: {
+      published: false,
       title: "Inventory API.",
       intro: "A product can sell out and still belong in the catalogue.",
       sections: [

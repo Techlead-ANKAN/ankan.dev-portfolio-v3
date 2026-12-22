@@ -15,7 +15,7 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | `/#skills` | Render every group and item from skills data independently of the illustrative flow SVG. |
 | `/#contact` | Social and email links, plus the local message composer |
 | `/experience/[slug]/` | Static case study with an Experience marker and native return to /#experience |
-| `/projects/[slug]/` | Project case study and return link |
+| `/projects/[slug]/` | Reserved for a future milestone. No project study is exported in 3A. |
 
 ## Application files and planned extensions
 
@@ -27,10 +27,13 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | `src/app/experience/[slug]/page.tsx` | Generate experience paths in the same way with `experiences` |
 | `src/components/sections/` | Home, About, Experience, SelectedWork, Skills, Contact and generic text section |
 | `src/components/SectionRuler.tsx` | Marker, anchor links, accessible focus and browser history |
-| `src/components/PreviewPlayer.tsx` | Reusable per-clip state, user pause, poster, blocked autoplay and reduced motion. Expansion is planned for Inventory. |
+| `src/components/PreviewPlayer.tsx` | Shared playback state, pause, poster, blocked autoplay, reduced motion and optional replay |
+| `src/components/ProjectSelector.tsx` | Keyboard tabs, selected content, optional public links and text-only summaries |
+| `src/components/usePageSearch.ts` | Stable server snapshot and browser query updates for the selector, section CTA and ruler |
+| `src/components/ProjectPreview.tsx` | Expand the existing figure in place, isolate the background and restore keyboard focus |
 | `src/components/PlaybackScope.tsx` | One visibility boundary for both overview players or the detail figure, including tab suspension |
 | `src/components/StudyMotion.tsx` | Use PreviewPlayer and synchronize the optional narrow HTML diagram to the same video clock |
-| `src/components/LinkList.tsx` | Render verified social and project links with wrapping |
+| `src/components/LinkList.tsx` | Planned shared links. Selected Work currently renders validated links directly. |
 | `src/components/CaseStudy.tsx` | Render the published role, context, media and editable sections. Use studyMedia for the correct asset |
 | `src/components/MessageForm.tsx` | Render configured fields, local validation, draft handoff and copy fallback |
 | `src/content/` | Supplied public data, types, selectors and CSS tokens |
@@ -74,7 +77,13 @@ export function ExperienceList() {
 }
 ```
 
-These snippets illustrate data binding. Apply the approved layout and add the preview and study controls in the implementation. For Experience, generate only explicit, complete, visible studies through `studyParams` and `hasPublicStudy`. Resolve each slug with the same predicate before rendering. Render the overview from the server so unpublished narratives stay out of the client payload. The detail ruler retains the three real anchors without discovering sections inside the article. The native return anchor targets a focusable reading position and works without script. Keep project detail media inherited from the preview unless a separate detail asset is provided. Unknown slugs should show a 404.
+These snippets illustrate data binding. Apply the approved layout and add the preview and study controls in the implementation. For Experience, generate only explicit, complete, visible studies through `studyParams` and `hasPublicStudy`. Resolve each slug with the same predicate before rendering. Render the overview from the server so unpublished narratives stay out of the client payload. The detail ruler retains four active anchors without discovering sections inside the article. The native return anchor targets a focusable reading position and works without script. Keep project detail media inherited from the preview unless a separate detail asset is provided. Unknown slugs should show a 404.
+
+### Selected Work in 3A
+
+`SelectedWork` sends only visible overview records and validated links across the client boundary. With scripting disabled, the static page lists every visible summary and stack. With scripting enabled, the visible query match takes priority over the configured default, then the first visible row. An empty list shows `work.empty`. Only an explicit selection writes history. Browser navigation reads the query again. Scrolling only updates the ruler.
+
+The selected slug keys the preview. Changing it retires the old player. Expansion leaves the video mounted, with a modal focus cycle, Escape and scroll lock. Experience keeps its separate shared visibility boundary. See the [3A review](SELECTED_WORK_REVIEW.md) for measured results.
 
 ## Contact behavior
 
