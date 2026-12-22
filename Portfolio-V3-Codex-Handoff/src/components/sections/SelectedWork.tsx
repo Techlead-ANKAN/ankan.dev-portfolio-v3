@@ -1,5 +1,6 @@
 import { projects, work } from "../../content/projects";
 import { projectOptions } from "../../content/selectors";
+import { site } from "../../content/site";
 import { ProjectSelector } from "../ProjectSelector";
 import styles from "./SelectedWork.module.css";
 
@@ -27,6 +28,7 @@ export function SelectedWork() {
                   <p>{item.stack.join(" · ")}</p>
                   {item.preview && <p>{item.preview.description}</p>}
                   {item.links.map(link => <a key={link.url} href={link.url}>{link.label}</a>)}
+                  {item.studyPath && <a href={item.studyPath}>{site.labels.caseStudy}</a>}
                 </article>
               ))}
             </noscript>

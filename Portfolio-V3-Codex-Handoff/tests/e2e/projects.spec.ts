@@ -18,7 +18,13 @@ async function verifySelected(page: Page, slug: string) {
   await expect(panel(page)).toHaveAccessibleName(item.title);
   await expect(panel(page).locator("p")).toHaveText(item.summary);
   await expect(panel(page).locator("li")).toHaveText(item.stack);
-  await expect(panel(page).getByRole("link")).toHaveCount(item.links.length);
+  await expect(panel(page).getByRole("link")).toHaveCount(item.links.length + Number(!!item.studyPath));
+  const study = panel(page).getByRole("link", { name: "View case study" });
+  if (item.studyPath) {
+    await expect(study).toHaveAttribute("href", /^\/projects\/inventory-api\/(?:\?|$)/);
+  } else {
+    await expect(study).toHaveCount(0);
+  }
   for (const link of item.links) {
     await expect(panel(page).getByRole("link", { name: link.label })).toHaveAttribute("href", link.url);
   }
@@ -30,7 +36,7 @@ async function verifySelected(page: Page, slug: string) {
   }
 }
 
-test("Home CTA reaches the live section without preloading Inventory or exposing a study", async ({ page }) => {
+test("Home CTA reaches the live section without preloading Inventory or exposing drafts", async ({ page }) => {
   const downloads: string[] = [];
   page.on("request", request => {
     if (request.url().includes("Inventory-API-Flow")) downloads.push(request.url());
@@ -47,7 +53,10 @@ test("Home CTA reaches the live section without preloading Inventory or exposing
   await expect(page.getByRole("tab")).toHaveText(rows.map(row => row.title));
   await verifySelected(page, work.defaultSlug);
   await expect.poll(() => time(page)).toBeGreaterThan(0.15);
-  expect((await page.request.get("/projects/inventory-api/")).status()).toBe(404);
+  expect((await page.request.get("/projects/inventory-api/")).status()).toBe(200);
+  for (const slug of ["task-management-api", "nexchat", "unknown"]) {
+    expect((await page.request.get(`/projects/${slug}/`)).status()).toBe(404);
+  }
 });
 
 test("direct entry, keyboard selection, refresh, Back and Forward retain query state", async ({ page }) => {

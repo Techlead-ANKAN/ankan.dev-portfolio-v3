@@ -26,3 +26,17 @@ export function chooseProject(slug: string) {
   history.pushState(null, "", url);
   window.dispatchEvent(new Event("projectchange"));
 }
+
+// Carry unrelated parameters through native document navigation. The detail
+// path, rather than an incoming query, identifies the project to restore.
+export function projectReturnHref(slug: string, search: string) {
+  const params = new URLSearchParams(search);
+  params.set("project", slug);
+  return `/?${params}#projects`;
+}
+
+export function projectDetailHref(path: string, search: string) {
+  const params = new URLSearchParams(search);
+  params.delete("project");
+  return params.size ? `${path}?${params}` : path;
+}

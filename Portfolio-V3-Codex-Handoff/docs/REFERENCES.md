@@ -15,7 +15,9 @@ These are the 31 indexed reference files, including the two additional Wild By N
 | Contact | `Contact-Desktop-v2.png`<br>`Contact-Mobile.png` |
 | Message form | `Message-Form-Desktop.png`<br>`Message-Form-Mobile.png` |
 
-Inventory detail uses the exact same `Inventory-API-Flow.mp4` as Selected work. Both Contact surfaces have desktop and mobile references. Interpolate the laptop layout from the existing desktop and mobile screens.
+The Inventory detail PNGs and `Inventory-API-Flow.mp4` are under `Selected Work Page/Full Case Study Page/`. Both screens use one runtime file at `/media/Inventory-API-Flow.mp4`. Compare the 422 detail frame at 4 seconds and the 201 overview at 17.5 seconds. Check the 390×1180 full composition and scrolling at 390×844. The endpoint appears in the diagram but was not independently verified. See the [3B review](INVENTORY_API_REVIEW.md).
+
+Both Contact surfaces have desktop and mobile references. Interpolate the laptop layout from the existing desktop and mobile screens.
 
 ## Check the folder
 

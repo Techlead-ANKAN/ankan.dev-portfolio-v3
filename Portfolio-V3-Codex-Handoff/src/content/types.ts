@@ -32,4 +32,7 @@ export type Entry = {
   study?: Study
 }
 export type Experience = Entry & { role: string; period?: string }
-export type Project = Entry & { stack: string[] }
+export type Project = Entry & {
+  stack: string[]
+  study?: Study & { category?: string; discipline?: string; exampleLabel?: string }
+}

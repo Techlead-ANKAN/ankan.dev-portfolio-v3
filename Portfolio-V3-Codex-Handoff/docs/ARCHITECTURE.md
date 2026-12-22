@@ -15,7 +15,7 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | `/#skills` | Render every group and item from skills data independently of the illustrative flow SVG. |
 | `/#contact` | Social and email links, plus the local message composer |
 | `/experience/[slug]/` | Static case study with an Experience marker and native return to /#experience |
-| `/projects/[slug]/` | Reserved for a future milestone. No project study is exported in 3A. |
+| `/projects/[slug]/` | Static project study. In 3B only `/projects/inventory-api/` is public. |
 
 ## Application files and planned extensions
 
@@ -33,7 +33,7 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | `src/components/ProjectPreview.tsx` | Expand the existing figure in place, isolate the background and restore keyboard focus |
 | `src/components/PlaybackScope.tsx` | One visibility boundary for both overview players or the detail figure, including tab suspension |
 | `src/components/StudyMotion.tsx` | Use PreviewPlayer and synchronize the optional narrow HTML diagram to the same video clock |
-| `src/components/LinkList.tsx` | Planned shared links. Selected Work currently renders validated links directly. |
+| `src/components/LinkList.tsx` | Planned social links. Projects use `ProjectLinks`. |
 | `src/components/CaseStudy.tsx` | Render the published role, context, media and editable sections. Use studyMedia for the correct asset |
 | `src/components/MessageForm.tsx` | Render configured fields, local validation, draft handoff and copy fallback |
 | `src/content/` | Supplied public data, types, selectors and CSS tokens |
@@ -84,6 +84,14 @@ These snippets illustrate data binding. Apply the approved layout and add the pr
 `SelectedWork` sends only visible overview records and validated links across the client boundary. With scripting disabled, the static page lists every visible summary and stack. With scripting enabled, the visible query match takes priority over the configured default, then the first visible row. An empty list shows `work.empty`. Only an explicit selection writes history. Browser navigation reads the query again. Scrolling only updates the ruler.
 
 The selected slug keys the preview. Changing it retires the old player. Expansion leaves the video mounted, with a modal focus cycle, Escape and scroll lock. Experience keeps its separate shared visibility boundary. See the [3A review](SELECTED_WORK_REVIEW.md) for measured results.
+
+### Inventory API in 3B
+
+`studyParams(projects)`, the route lookup and `projectOptions` share `hasPublicStudy`. A visible project with complete study content, effective media and no publication opt-out gets a study path. The overview receives the path without the study narrative. Experience still requires explicit publication. Project routes use `dynamicParams = false` and static metadata.
+
+`ProjectStudy` and the Experience template share `StudyBack` and `StudyNotes`. The detail reuses `ProjectPreview`, `PlaybackScope`, `PreviewPlayer` and `studyMedia`. Each document owns its playback state. The detail controls sit outside the diagram. `ProjectLinks` filters destinations on both screens.
+
+The ruler and the native return action use the route slug to restore `/?project=inventory-api#projects`. Hydrated links preserve unrelated search parameters. Static anchors still target the focusable section without script. See the [3B review](INVENTORY_API_REVIEW.md).
 
 ## Contact behavior
 

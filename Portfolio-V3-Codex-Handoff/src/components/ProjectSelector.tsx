@@ -3,19 +3,12 @@
 import { useRef, type KeyboardEvent } from "react";
 import { site } from "../content/site";
 import { selectedProject, type projectOptions } from "../content/selectors";
-import { chooseProject, usePageSearch } from "./usePageSearch";
+import { chooseProject, projectDetailHref, usePageSearch } from "./usePageSearch";
+import { Arrow, ProjectLinks } from "./ProjectLinks";
 import { ProjectPreview } from "./ProjectPreview";
 import styles from "./sections/SelectedWork.module.css";
 
 type Options = ReturnType<typeof projectOptions>;
-
-function Arrow() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <path d="M3 17 17 3M3 3h14v14" />
-    </svg>
-  );
-}
 
 export function ProjectSelector({ items, defaultSlug }: { items: Options; defaultSlug: string }) {
   const list = useRef<HTMLDivElement>(null);
@@ -37,7 +30,7 @@ export function ProjectSelector({ items, defaultSlug }: { items: Options; defaul
     chooseProject(items[next].slug);
   }
 
-  const { slug, title, summary, stack, preview, links } = selected;
+  const { slug, title, summary, stack, preview, links, studyPath } = selected;
   return (
     <>
       <div ref={list} role="tablist" aria-orientation="vertical" aria-labelledby="work-title" className={styles.list}>
@@ -72,10 +65,11 @@ export function ProjectSelector({ items, defaultSlug }: { items: Options; defaul
           {preview && <p>{summary}</p>}
           <ul className={styles.stack}>{stack.map(tech => <li key={tech}>{tech}</li>)}</ul>
         </div>
-        {links.length > 0 && (
-          <div className={styles.links}>
-            {links.map(link => <a key={link.label} href={link.url}>{link.label}<Arrow /></a>)}
-          </div>
+        <ProjectLinks links={links} className={styles.links} />
+        {studyPath && (
+          <a className={styles.studyLink} href={projectDetailHref(studyPath, search)}>
+            {site.labels.caseStudy}<Arrow />
+          </a>
         )}
       </div>
     </>

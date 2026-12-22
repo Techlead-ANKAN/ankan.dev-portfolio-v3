@@ -1,10 +1,46 @@
 # AI handover · Portfolio V3
 
-**Wild By Nature study · Engineering verified. Owner visual review pending.** 3A visual approval remains pending. No 3B work.
+**Milestone 3B · Engineering verified, owner visual review pending.** Await explicit owner visual approval of 3B. Do not start 4A.
 
 ## Owner decisions
 
 Ankan wants local Codex edits visible in the same project folder in VS Code. Retain his Contact and Message Form references. Use one Inventory flow video in Selected work and its case study. Include source, live demo and documentation options per project. Ankan will edit every section directly in code. Use static content modules for copy, skills, social handles, links, experiences, case studies, projects, ordering and theme settings. No database, admin area or sign-in.
+
+## Milestone 3B Inventory API full case study
+
+Owner approved 3A at `d08c099` and authorized 3B only. Wild By Nature is already implemented. Preserve both Experience studies, the About placeholder, 2B.1 rules and existing 166 browser cases. No staging, commit, push, deployment or 4A.
+
+**Files through E** `AI_HANDOVER.md`, `DEVELOPMENT_PROGRESS.md`, `src/content/types.ts`, `src/content/projects.ts`, `src/content/selectors.ts`, `src/app/projects/[slug]/page.tsx`, `src/components/usePageSearch.ts`, `src/components/SectionRuler.tsx`, `src/components/StudyBack.tsx`, `src/components/CaseStudy.tsx`, `src/components/ProjectLinks.tsx`, `src/components/ProjectStudy.tsx`, `src/components/ProjectSelector.tsx`, `src/components/sections/SelectedWork.tsx`, `src/components/sections/SelectedWork.module.css`, `src/components/ProjectPreview.module.css`, `src/components/ProjectStudy.module.css`, `src/components/ProjectPreview.tsx`, `src/components/PreviewPlayer.module.css`, `tools/content.test.mjs`, `tests/e2e/projects.spec.ts`, `tests/e2e/inventory.spec.ts`, `docs/ARCHITECTURE.md`, `docs/EDIT_CONTENT.md`, `docs/REFERENCES.md`, `docs/INVENTORY_API_REVIEW.md`.
+
+### 3B A · 22 Dec 2026
+
+Started clean on master with 3A and Wild By Nature committed. Read the owner brief, repository instructions, acceptance, responsive audit, installed Next static route guidance, current source and prior review. Inspected all three approved detail PNGs (including 390×1180), 12 local clip frames and the shared 678,194-byte MP4. At 4s zero price fails before a write. The example changes the price to ₹24,000, keeps stock zero and shows 201 at 17.5s. No independent backend source or configured URLs. Keep this a demonstrated example.
+
+31/31 reference names and sizes matched. Source and runtime SHA-256 match. Prior 166/166 Chromium tests. Implement B with shared publication checks, static route, overview action, content, return focus and ruler state.
+
+### 3B B · 22 Dec 2026
+
+Connected Inventory through projectOptions, hasPublicStudy and studyParams. Added the project route, metadata, project template, shared study return and notes, validated links and a native overview action. Return links and the project ruler restore the slug and retain unrelated query data with scripting. Made the demonstration wording editable, retaining the owner’s challenge and result. No ID or new endpoint claim.
+
+Reviewed wiring and content against the three supplied references. Build awaits the detail player mode and CSS. Implement C, export and measure the detail and overview at normal and native 200% zoom.
+
+### 3B C · 22 Dec 2026
+
+Reused ProjectPreview, the existing MP4 and WebP. Added an external control strip so diagram labels remain visible, with the same focus-contained Expand action. Fixed the first CSS Modules build error by scoping the video selector. Refined the overview action spacing, detail note wrapping and desktop media placement against the supplied 422 frame. No replacement links, extra media file or new dependencies. Updated the old 404 check to test the two unavailable projects and unknown paths.
+
+Static export passed. All 15 views at DPR 1 had zero horizontal overflow. Mobile full scroll is 1180px at 390px width. Native 200% zoom passed at 720×450, 768×365 and 320×640. Evidence in artifacts/review/3b/. Run focused and full verification in D, resolve defects and record comparison results.
+
+### 3B D · 22 Dec 2026
+
+The first targeted run passed 21/23. Hid an inert no-script Replay button. Isolated simulated autoplay denial from the independent media network failure because the rejected play prevented that request. All nine targeted repetitions passed. Updated architecture, editing and reference guides. Checked localhost, return, selection, focus and playback. Both Experience studies matched 26/26 saved screen pairs and nine primary Home, About and Experience captures were byte-identical. Selected Work now includes the live study action. Preserve the old 3A baselines.
+
+31/31 references, 12/12 content tests, lint, typecheck, 6/6 static generation, 190/190 Chromium tests with one worker and git diff --check passed. Finish E by checking the local gallery, report and working tree, then await owner review.
+
+### 3B E · 22 Dec 2026
+
+Open the [engineering report](docs/INVENTORY_API_REVIEW.md), [gallery](artifacts/review/3b/index.html) and [live study](http://localhost:3000/projects/inventory-api/). The gallery loaded 35 images and all 94 local links resolved. The study and overview use one verified MP4. All 15 viewport measurements had zero horizontal overflow, and the three native 200% zoom checks passed. Chromium emulation only. No verified public project links or independent backend source. Refer to the clip as a demonstration. The mobile full scroll measures 1180px at 390px width. 19 modified files, 7 untracked, no staged paths.
+
+31/31 references, 12/12 content, lint, typecheck, 6/6 static generation, 190/190 Chromium tests, 26/26 study comparisons, 9/9 primary overview matches and git diff --check passed. Await explicit owner visual approval of 3B.
 
 ## Wild By Nature Global Private Limited · Experience case study
 
@@ -64,7 +100,7 @@ Checked 13 normal and three native 200% zoom records. Independently recounted th
 
 ## Recovery
 
-Await visual review of Wild By Nature and 3A. Reopen artifacts/review/wild/full.log, the gallery, and the 3A report and saved resume-full.log before rerunning anything. If corrections are requested, verify the Git state, preserve the approved baseline and local changes, then retest affected behavior and run regression with one worker on a fresh static export. Read AGENTS, DESIGN, ACCEPTANCE and RESPONSIVE_AUDIT. Prior 2C evidence remains in docs/COGNIZANT_REVIEW.md and DEVELOPMENT_PROGRESS.md. Do not start 3B without separate authorization.
+Await explicit owner visual approval of 3B. Check the current Git state and artifacts/review/3b/ before repeating checks. Keep 3A and Wild evidence. Use Node 24, a fresh static build and one Playwright worker on free port 4173. No 4A authorization.
 
 ## Inputs to resolve before affected reviews
 

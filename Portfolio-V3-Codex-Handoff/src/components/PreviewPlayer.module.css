@@ -103,3 +103,41 @@
 .replay:focus-visible {
   outline-offset: -3px;
 }
+
+[data-toolbar] .player {
+  overflow: visible;
+}
+
+[data-toolbar] .player video, [data-toolbar] .failure {
+  border-radius: inherit;
+}
+
+[data-toolbar] .control, [data-toolbar] .replay {
+  inset: var(--controls-top) var(--expand-space) auto auto;
+  width: 44px;
+  height: 44px;
+  border: none;
+  color: var(--ink);
+  background: transparent;
+}
+
+[data-toolbar] .replay {
+  margin-inline-end: 44px;
+}
+
+[data-toolbar]:is(:hover, :focus-within) .control,
+[data-toolbar]:is(:hover, :focus-within) .replay {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  [data-toolbar] .control, [data-toolbar] .replay {
+    opacity: 1;
+  }
+}
+
+@media (scripting: none) {
+  .replay {
+    display: none;
+  }
+}

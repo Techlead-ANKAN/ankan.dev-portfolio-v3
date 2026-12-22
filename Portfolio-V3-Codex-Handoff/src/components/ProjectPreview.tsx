@@ -7,7 +7,7 @@ import { PlaybackScope } from "./PlaybackScope";
 import { PreviewPlayer } from "./PreviewPlayer";
 import styles from "./ProjectPreview.module.css";
 
-export function ProjectPreview({ media, title }: { media: Media; title: string }) {
+export function ProjectPreview({ media, title, detail = false }: { media: Media; title: string; detail?: boolean }) {
   const [expanded, setExpanded] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -55,7 +55,7 @@ export function ProjectPreview({ media, title }: { media: Media; title: string }
   }
 
   return (
-    <PlaybackScope as="figure" className={styles.shell}>
+    <PlaybackScope as="figure" className={detail ? `${styles.shell} ${styles.detail}` : styles.shell}>
       <div
         ref={panel}
         className={styles.window}
@@ -64,7 +64,7 @@ export function ProjectPreview({ media, title }: { media: Media; title: string }
         aria-label={expanded ? `${site.labels.preview} — ${title}` : undefined}
         onKeyDown={handleKey}
       >
-        <div className={styles.picture}>
+        <div className={styles.picture} data-toolbar={detail && !expanded ? true : undefined}>
           <PreviewPlayer id="project-motion" title={title} media={media} replay />
         </div>
         <button

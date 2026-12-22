@@ -43,6 +43,7 @@
   .toggle {
     bottom: auto;
     top: calc(100% + 0.75rem);
+    right: var(--study-width, 0);
     font-size: clamp(0.9375rem, 1.21cqw, 1.25rem);
   }
 }
@@ -73,4 +74,36 @@
 .window[aria-modal] button:focus-visible {
   outline-color: var(--paper);
   outline-offset: -4px;
+}
+
+/* The detail has its own control strip outside the diagram. */
+.detail {
+  --controls-top: -48px;
+  --expand-space: 5.5rem;
+}
+
+@media (min-width: 64rem) {
+  .detail {
+    --controls-top: 100%;
+    --expand-space: clamp(6rem, 8cqw, 8rem);
+  }
+
+  .detail .window:not([aria-modal]) .toggle {
+    top: var(--controls-top);
+    outline-offset: -2px;
+    bottom: auto;
+    font-size: clamp(0.9375rem, 1.2cqw, 1.25rem);
+  }
+
+  @media (hover: hover) {
+    .detail:not(:hover, :focus-within, :has([data-prompt="true"])) .window:not([aria-modal]) .toggle {
+      opacity: 0;
+    }
+  }
+}
+
+@media (scripting: none) {
+  .toggle {
+    display: none;
+  }
 }

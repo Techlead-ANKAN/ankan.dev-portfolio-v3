@@ -58,7 +58,11 @@ For an experience detail, copy the Cognizant structure and set `study.published`
 
 Edit `src/content/projects.ts`. Give each entry a unique lowercase hyphenated slug, title, summary and stack. Array order controls the list. Use `hidden: true` to hide an entry. Set `work.defaultSlug` to a visible slug. A matching `?project=` query takes precedence. Check direct entry with [Inventory API](http://localhost:3000/?project=inventory-api#projects).
 
-Supply verified HTTPS destinations individually in `links` using the labels Source code, Live demo and Documentation. Blank and invalid values disappear. Keep `study.published` false for Inventory during 3A. The overview has no full-study link.
+Supply verified HTTPS destinations individually in `links` using the labels Source code, Live demo and Documentation. Blank and invalid values disappear. Both project screens read these links. Leave the Inventory URLs blank until verified.
+
+The [Inventory study](http://localhost:3000/projects/inventory-api/) is public in the local export. Edit `study.title`, `intro` and `sections` in `projects.ts`. The category, desktop discipline and mobile example label live in `study.category`, `study.discipline` and `study.exampleLabel`. Confirm the actual implementation before adding an endpoint or new database claims.
+
+For drafts set `study.published: false` explicitly. Omission preserves the existing opt-out convention for projects. Publishing requires a visible entry with nonblank title and summary, a study title and intro, at least one complete section and described media. Rebuild to regenerate the overview action and static route together.
 
 For a preview, supply a local 3:2 MP4, a description of its meaning and a WebP poster with the same basename or a custom `poster` path. Omit `preview` for a text-only entry. Keep Inventory at `/media/Inventory-API-Flow.mp4` and omit `study.media` so the existing fallback reuses that file.
 

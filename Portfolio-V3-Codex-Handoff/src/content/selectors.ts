@@ -15,10 +15,9 @@ export function visible<T extends Entry>(entries: T[]): T[] {
 export function hasPublicStudy<T extends Entry>(entry: T): entry is T & { study: Study } {
   const { study } = entry
   if (entry.hidden || !study || study.published === false) return false
-  if (!("role" in entry)) return true
+  if ("role" in entry && (!study.published || typeof entry.role !== "string" || !entry.role.trim())) return false
   const media = studyMedia(entry)
-  return Boolean(study.published && entry.title.trim() && entry.summary.trim() &&
-    typeof entry.role === "string" && entry.role.trim() &&
+  return Boolean(entry.title.trim() && entry.summary.trim() &&
     (study.heading === undefined || study.heading.trim()) &&
     study.title.trim() && study.intro.trim() && media?.src.trim() && media.description.trim() &&
     study.sections.length && study.sections.every(row => row.title.trim() && row.text.trim() &&
@@ -60,9 +59,11 @@ export function requiresManager(flow: ClaimFlow, amount: number) {
 
 // Pass only visible, public overview data across the server/client boundary.
 export function projectOptions(entries: Project[]) {
-  return visible(entries).map(({ slug, title, summary, stack, preview, links }) => ({
-    slug, title, summary, stack, preview, links: publicLinks(links),
-  }))
+  return visible(entries).map(entry => {
+    const { slug, title, summary, stack, preview, links } = entry
+    const studyPath = hasPublicStudy(entry) ? `/projects/${slug}/` : undefined
+    return { slug, title, summary, stack, preview, links: publicLinks(links), studyPath }
+  })
 }
 
 export function selectedProject<T extends { slug: string }>(

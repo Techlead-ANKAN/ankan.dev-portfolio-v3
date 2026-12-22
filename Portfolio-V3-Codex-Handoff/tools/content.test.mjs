@@ -132,7 +132,7 @@ test("visible project order, request, configured default, first and empty fallba
   }
   assert.equal(selectedProject(projectOptions([]), "unknown", work.defaultSlug), undefined)
   assert.ok(items.every(item => !("study" in item)))
-  assert.deepEqual(studyParams(projects), [])
+  assert.deepEqual(studyParams(projects), [{ slug: "inventory-api" }])
 })
 
 test("each project destination is independent and only verified HTTPS shapes survive", () => {
@@ -145,4 +145,31 @@ test("each project destination is independent and only verified HTTPS shapes sur
     const [row] = projectOptions([{ ...projects[0], links: [...invalid, ...enabled] }])
     assert.deepEqual(row.links, enabled)
   }
+})
+
+test("project study publication keeps routes, overview actions and inherited media in sync", () => {
+  const inventory = projects.find(item => item.slug === "inventory-api")
+  assert.equal(studyMedia(inventory), inventory.preview)
+  assert.equal(inventory.study.published, true)
+  assert.deepEqual(projectOptions(projects).map(item => item.studyPath),
+    ["/projects/inventory-api/", undefined, undefined])
+  for (const change of [
+    item => { item.hidden = true },
+    item => { delete item.study },
+    item => { item.study.published = false },
+    item => { item.study.title = "" },
+    item => { item.study.intro = " " },
+    item => { item.study.sections = [] },
+    item => { item.study.sections[0].text = "" },
+    item => { item.preview.description = "" },
+    item => { delete item.preview },
+  ]) {
+    const item = structuredClone(inventory)
+    change(item)
+    assert.deepEqual(studyParams([item]), [])
+    assert.equal(projectOptions([item])[0]?.studyPath, undefined)
+  }
+  const renamed = { ...inventory, slug: "another-example" }
+  assert.deepEqual(studyParams([renamed]), [{ slug: renamed.slug }])
+  assert.equal(projectOptions([renamed])[0].studyPath, "/projects/another-example/")
 })
