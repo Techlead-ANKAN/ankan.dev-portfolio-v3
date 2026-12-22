@@ -1,0 +1,323 @@
+.study {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: max(1rem, env(safe-area-inset-top)) 2px 1.5rem;
+  max-inline-size: 35.5rem;
+  margin-inline: auto;
+  font-family: "Inter Variable", "Inter fallback", var(--font-body);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-block-size: 44px;
+  justify-self: start;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  letter-spacing: -0.035em;
+}
+
+.back svg {
+  inline-size: 1.3em;
+  block-size: 1.3em;
+}
+
+.period, .example {
+  font: 0.75rem/1.25 var(--font-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.period {
+  margin-block: 2.125rem 1.125rem;
+}
+
+.period::before, .role::before {
+  display: inline-block;
+  inline-size: 0.75em;
+  aspect-ratio: 1;
+  background: var(--accent);
+  margin-inline-end: 0.85em;
+}
+
+.period::before {
+  content: "";
+}
+
+.context {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+}
+
+.context h1 {
+  order: -1;
+  font-size: clamp(2.875rem, 18cqw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.075em;
+  margin-inline-start: -0.055em;
+  max-inline-size: 6em;
+  text-wrap: balance;
+}
+
+.context h1 span {
+  color: var(--accent);
+}
+
+.role {
+  margin-block-start: 1.4em;
+  font-size: 1.1875rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+
+.summary, .notes p {
+  font-size: clamp(1rem, 4.98cqw, 1.1875rem);
+  line-height: 1.45;
+  color: var(--muted);
+  letter-spacing: -0.03em;
+  max-inline-size: 29em;
+  text-wrap: pretty;
+}
+
+.summary {
+  margin-block-start: 1.08em;
+}
+
+.media {
+  position: relative;
+  margin-block-start: 2rem;
+  aspect-ratio: 1296 / 766;
+  background: #e7e9e6;
+  border-radius: 0.75rem;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.875rem;
+  margin-block-start: 2.625rem;
+}
+
+.notes section {
+  border-block-start: 2px solid var(--line);
+  padding-block-start: 1.25rem;
+}
+
+.notes h2 {
+  font-size: clamp(1.375rem, 6.7cqw, 1.625rem);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  margin-block-end: 0.85em;
+}
+
+.flow {
+  display: none;
+}
+
+/* The narrow presentation follows the film clock but keeps labels at text size. */
+@container (width < 34rem) {
+  .vertical {
+    aspect-ratio: auto;
+    min-block-size: 22.625rem;
+  }
+
+  .vertical button > span {
+    z-index: 1;
+  }
+
+  .vertical:has(button:disabled) .flow {
+    visibility: hidden;
+  }
+
+  .flow {
+    pointer-events: none;
+    border-radius: inherit;
+    min-block-size: inherit;
+    position: relative;
+    display: block;
+    padding: 1.45rem clamp(0.75rem, 6.4cqw, 1.5rem) 1.125rem;
+    text-align: start;
+    background: #e7e9e6;
+    letter-spacing: -0.035em;
+  }
+
+  .example {
+    display: block;
+    color: var(--muted);
+  }
+
+  .amount {
+    display: block;
+    margin-block: 0.4rem 1.125rem;
+    padding-block-end: 0.875rem;
+    border-block-end: 2px solid var(--line);
+    font-size: clamp(2rem, 11.7cqw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.065em;
+  }
+
+  .steps {
+    display: grid;
+    position: relative;
+    font-size: clamp(0.9375rem, 5cqw, 1.0625rem);
+    line-height: 1.25;
+  }
+
+  .steps span {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-inline-start: 1.95em;
+    min-block-size: 3.4375rem;
+    color: var(--muted);
+    --path: #909994;
+  }
+
+  .steps span[data-lit="true"] {
+    --path: var(--accent);
+    color: var(--ink);
+  }
+
+  .steps span[data-current="true"] {
+    font-weight: var(--weight-bold);
+  }
+
+  .steps span::before, .steps span + span::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.55rem;
+    translate: -50% 0;
+  }
+
+  .steps span::before {
+    inline-size: 1.125rem;
+    aspect-ratio: 1;
+    border: 0.33rem solid var(--path);
+    background: white;
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  .steps span + span::after {
+    inset-block-end: 50%;
+    block-size: 100%;
+    inline-size: 2px;
+    background: var(--path);
+  }
+
+  .steps svg {
+    position: absolute;
+    inset-block-start: 1.2rem;
+    inset-inline-end: 3%;
+    width: min(36%, 6.75rem);
+    height: 7.875rem;
+    color: var(--accent);
+  }
+}
+
+@container (width < 20rem) {
+  .steps svg {
+    width: 3rem;
+    inset-inline-end: 0;
+  }
+
+  .steps span:not(:last-of-type) {
+    padding-inline-end: 3rem;
+  }
+}
+
+/* Use the same effective content breakpoint as Experience after the page gutters. */
+@media (min-width: 64rem) {
+  .study {
+    max-inline-size: none;
+    min-block-size: var(--usable-height);
+    grid-template-columns: minmax(0, 39%) minmax(0, 56%);
+    grid-template-rows: auto auto auto;
+    align-content: space-evenly;
+    justify-content: space-between;
+    gap: clamp(1.125rem, 3.5vh, 3.5rem) 0;
+    padding: max(1rem, env(safe-area-inset-top)) 0 calc(var(--edge-space) + 1rem);
+  }
+
+  .back {
+    font-size: clamp(1rem, 1.25vw, 1.875rem);
+  }
+
+  .period, .role {
+    font: clamp(0.75rem, 0.96vw, 1.375rem)/1.25 var(--font-label);
+    text-transform: uppercase;
+    letter-spacing: 0.065em;
+    margin: 0;
+  }
+
+  .period {
+    justify-self: end;
+    align-self: center;
+    color: var(--muted);
+  }
+
+  .period::before { content: none; }
+  .role::before { content: ""; }
+
+  .context h1 {
+    order: 0;
+    margin-block: 0.38em 0.47em;
+    font-size: clamp(3.75rem, min(7.3cqw, var(--usable-height) * 0.119), 9rem);
+    line-height: 0.99;
+  }
+
+  .summary {
+    margin: 0;
+    font-size: clamp(1.0625rem, min(1.76cqw, var(--usable-height) * 0.03), 2.125rem);
+    max-inline-size: 19em;
+  }
+
+  .media {
+    margin: 0;
+    align-self: center;
+    justify-self: end;
+    width: min(100%, max(28rem, var(--usable-height) * 1.02));
+    border-radius: clamp(0.5rem, 0.7vw, 1rem);
+  }
+
+  .notes {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    column-gap: 5%;
+    margin: 0;
+    padding-block-start: clamp(1rem, 2.4vh, 2rem);
+    border-block-start: 2px solid var(--line);
+  }
+
+  .notes section {
+    border: none;
+    padding: 0;
+  }
+
+  .notes h2 {
+    font-size: clamp(1.375rem, min(2.06cqw, var(--usable-height) * 0.035), 2.5rem);
+    margin-block-end: 0.58em;
+  }
+
+  .notes p {
+    font-size: clamp(0.9375rem, min(1.36cqw, var(--usable-height) * 0.023), 1.6875rem);
+    max-inline-size: 21em;
+    text-wrap: balance;
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 48rem) {
+  .study {
+    row-gap: 1.125rem;
+    padding-block-end: 1.25rem;
+    max-inline-size: min(100%, max(62rem, var(--usable-height) * 1.97));
+  }
+
+  .media {
+    width: min(100%, max(28rem, var(--usable-height) * 0.95));
+  }
+}

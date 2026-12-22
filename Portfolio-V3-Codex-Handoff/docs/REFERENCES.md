@@ -22,7 +22,7 @@ Inventory detail uses the exact same `Inventory-API-Flow.mp4` as Selected work. 
 From the root of the extracted project, run the command below with Node.js. You can substitute an absolute path in quotes. The checker reads filenames and file sizes recursively, skips symlinks, and never modifies files.
 
 ```sh
-node tools/check-references.mjs "./references"
+node tools/check-references.mjs "../Reference"
 ```
 
 - **MATCH** means a single case-insensitive filename and byte count match the saved inventory. This alone cannot establish visual identity.
@@ -39,4 +39,4 @@ The handoff was informed by Home, About, Selected work, Inventory detail and the
 
 ## Experience overview media
 
-The two 25:9 overview videos live in `../Reference/Experience Page/`. Preserve the original names in `public/media/` and use matching WebP poster stems. The 2B.1 specification supersedes the earlier WildByNature aliases. Use `Experience-Cognizant-Motion.mp4` and `Experience-Wild-By-Nature-Motion.mp4` simultaneously. Reserve `Cognizant-Claim-Routing.mp4` and `Wild-By-Nature-Mentor-Flow.mp4` for future detail work only. Before publishing a Wild By Nature detail, review the existing architecture description against the mentor demo. Keep the approved professional text intact.
+The two 25:9 overview videos live in `../Reference/Experience Page/`. Preserve the original names in `public/media/` and use matching WebP poster stems. The 2B.1 specification supersedes the earlier WildByNature aliases. Use `Experience-Cognizant-Motion.mp4` and `Experience-Wild-By-Nature-Motion.mp4` simultaneously. Use the separate `Cognizant-Claim-Routing.mp4` (1296×766, 21 seconds) only on the Cognizant study. Its production WebP comes from the 14.45s resubmission frame. The mobile guide is vertical, so the narrow layout follows the same clock with live HTML and SVG. Keep `Wild-By-Nature-Mentor-Flow.mp4` private. The mentor profile lookup does not demonstrate migration, payment or admin flows. Before publishing a Wild By Nature detail, review the existing architecture description against the mentor demo. Keep the approved professional text intact.

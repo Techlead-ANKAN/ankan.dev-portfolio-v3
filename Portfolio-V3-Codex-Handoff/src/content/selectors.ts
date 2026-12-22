@@ -1,4 +1,4 @@
-import type { Entry, Link } from "./types"
+import type { ClaimFlow, Entry, Link, Study } from "./types"
 
 export function visible<T extends Entry>(entries: T[]): T[] {
   const seen = new Set<string>()
@@ -11,8 +11,22 @@ export function visible<T extends Entry>(entries: T[]): T[] {
   return entries.filter(entry => !entry.hidden)
 }
 
+// Experience studies require explicit publication. Projects keep their existing opt-out model.
+export function hasPublicStudy<T extends Entry>(entry: T): entry is T & { study: Study } {
+  const { study } = entry
+  if (entry.hidden || !study || study.published === false) return false
+  if (!("role" in entry)) return true
+  const media = studyMedia(entry)
+  return Boolean(study.published && entry.title.trim() && entry.summary.trim() &&
+    typeof entry.role === "string" && entry.role.trim() &&
+    (study.heading === undefined || study.heading.trim()) &&
+    study.title.trim() && study.intro.trim() && media?.src.trim() && media.description.trim() &&
+    study.sections.length && study.sections.every(row => row.title.trim() && row.text.trim() &&
+      (row.caption === undefined || row.caption.trim())))
+}
+
 export function studyParams(entries: Entry[]) {
-  return visible(entries).filter(entry => entry.study).map(({ slug }) => ({ slug }))
+  return visible(entries).filter(hasPublicStudy).map(({ slug }) => ({ slug }))
 }
 
 export function studyMedia(entry: Entry) {
@@ -34,4 +48,12 @@ export function publicLinks<T extends Link>(links: T[] = []): T[] {
 export function draftURL(email: string, subject: string, body: string) {
   if (!/^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) return null
   return "mailto:" + email + "?subject=" + encodeURIComponent(subject.replace(/[\r\n]/g, " ")) + "&body=" + encodeURIComponent(body)
+}
+
+export function shortPeriod(period: string) {
+  return period.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b/g, "$1")
+}
+
+export function requiresManager(flow: ClaimFlow, amount: number) {
+  return amount > flow.limit
 }

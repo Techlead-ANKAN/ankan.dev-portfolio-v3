@@ -1,6 +1,6 @@
 # Development progress · Portfolio V3
 
-**Milestone 2B.1 · Engineering verified, visual approval pending.** Wait for explicit owner visual approval of 2B.1. Review the gallery and concurrent playback first. No authorization for 2C.
+**Milestone 2C · Engineering verified, manual visual approval pending.** Review [Cognizant](http://localhost:3000/experience/cognizant/) and the [local screenshots](artifacts/review/2c/index.html). Stop before 3A.
 
 ## Milestone register
 
@@ -13,9 +13,9 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | 1B · Homepage and layered illustration | Approved at `8c8731d` | A, B and C1–C4 complete | None | Both logs and checkpoint files below | 29/29 references, 7/7 content tests, lint, typecheck, static export, 30/30 Chromium tests, three primary visual comparisons and git diff --check passed | Vector material and type rasterization differences remain. Projects destination and navigation ruler deferred | Preserve approved composition in 1C. |
 | 1C · Navigation and homepage verification | Approved at `6ca451d` | A–D complete, ruler, interaction, calibration and production review | None | Both logs and 1C files below | 29/29 references, 7/7 content tests, lint, typecheck, static build, 47/47 Chromium tests and git diff --check passed | Home only. Other sections tested in fixtures. Visual differences in C. Projects CTA has no live target | Retain regression evidence in artifacts/review/1c. |
 | 2A · About | Approved for progression at `c3a0160`, photo pending | A–E recorded below | Approved photo, crop verification and owner review | Both logs and 2A files below | 29/29 references unchanged, 7/7 content and 64/64 Chromium tests passed, lint, typecheck, export and whitespace checks passed | Missing standalone Howrah Bridge photo. Placeholder only | Keep the placeholder until the approved original is available. |
-| 2B · Experience | Engineering verified, corrections requested | A–F recorded below | Owner visual and Git review | Both logs and 2B files below | 31/31 references unchanged, 7/7 content and 84/84 Chromium tests passed. Static build, lint, typecheck, whitespace and six regression image comparisons passed | Owner copy differs from references. Study links pending. About photo still missing | Follow corrective milestone 2B.1. |
-| 2B.1 · Responsive refinement and playback | Engineering verified, visual approval pending | A–G documented below | Owner visual review | Both logs and checkpoint list | 31/31 references, 7/7 content, lint, typecheck, static build and 101/101 Chromium tests passed. After restoring the marker assertion and saving the focus checks, one repeat hit a worker memory failure and tap timeout (99/101). Full rerun passed with one worker and process-local memory limits. No skips. No staging or deployment | Missing About photo. Browser evidence only | Wait for explicit owner visual approval of 2B.1. Review the gallery and concurrent playback first. |
-| 2C · Cognizant case study | Pending | None | Static detail, routing, correction, return link and long mobile check | None | Not run | Mobile diagram and copy differences | Verify detail media and reconcile narrative, then test 100,000 and immediately above. |
+| 2B · Experience | Approved | A–F recorded below | None | Both logs and 2B files below | 31/31 references unchanged, 7/7 content and 84/84 Chromium tests passed. Static build, lint, typecheck, whitespace and six regression image comparisons passed | Owner copy differs from references. Study links pending. About photo still missing | Approved with 2B.1. |
+| 2B.1 · Responsive refinement and playback | Approved | A–G documented below | None | Both logs and checkpoint list | 31/31 references, 7/7 content, lint, typecheck, static build and 101/101 Chromium tests passed. After restoring the marker assertion and saving the focus checks, one repeat hit a worker memory failure and tap timeout (99/101). Full rerun passed with one worker and process-local memory limits. No skips. No staging or deployment | Missing About photo. Browser evidence only | Apply permanent standards to 2C and later milestones. |
+| 2C · Cognizant case study | Engineering verified, manual approval pending | A–E recorded below | Owner visual review | See 2C files and engineering report | 31/31 references, 9/9 content, lint, typecheck, production export, 124/124 Chromium tests, 36/36 unchanged screenshot pairs and whitespace checks passed. | Browser evidence only. About photo missing, Wild study reserved | Wait for explicit owner visual approval of 2C. No staging, commit, push, deployment or 3A. |
 | 3A · Selected Work | Pending | None | Selector, shared player, captions, expansion, links and state | None | Not run | Blank links and missing secondary previews | Check visible projects and default slug, then bind Inventory to its one video. |
 | 3B · Inventory API case study | Pending | None | Static route, study sections, shared playback, return selection and mobile scroll | None | Not run | Endpoint and links unverified | Check studyParams and studyMedia for inventory-api against the 422 reference. |
 | 4A · Skills in Practice | Pending | None | Editable lists, connected flow, text equivalent, mobile and reduced motion | None | Not run | SVG includes shell, skill data differs | Compare SVG layers with skills.ts and identify live labels before integrating the flow. |
@@ -25,6 +25,46 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | 5B · Responsive refinement | Pending | None | Target captures, intermediate widths, zoom, keyboard, safe areas and long pages | None | Not run | Contact interpolation, long-page overflow | Capture at 390×844, 1440×900 and 2560×1440 at 100% and scale 1, then check 320, 768 and 1024 widths. |
 | 6 · Complete QA and optimization | Pending | None | Lint, types, content, browser, static build, routes, motion, accessibility and performance | None | Not run | Requires implemented app and verified content | Run the acceptance suite and serve the export locally for direct-link and failure checks. |
 | 7 · Production preparation | Pending | None | Review metadata, privacy, rights, export, hosting, smoke-test and rollback plan | None | Not run | Host and release authorization unspecified | Review verified output and target with owner. Stop before push or deployment unless explicitly authorized. |
+
+## Milestone 2C Cognizant
+
+Owner approved 2B and 2B.1 on mobile, laptop and monitor. Clean baseline master at `14ede27`. Keep the permanent 2B.1 review rules, pending About photo and independent overview motion. Preserve private inputs. No staging, commit, push or deployment.
+
+**Files through D** `AI_HANDOVER.md`, `DEVELOPMENT_PROGRESS.md`, `src/content/experience.ts`, `src/content/types.ts`, `src/content/selectors.ts`, `src/app/experience/[slug]/page.tsx`, `src/app/layout.module.css`, `src/components/CaseStudy.tsx`, `src/components/SectionRuler.tsx`, `src/components/sections/Experience.tsx`, `src/components/sections/Experience.module.css`, `src/components/PlaybackScope.tsx`, `src/components/PreviewPlayer.tsx`, `src/components/CaseStudy.module.css`, `src/components/StudyMotion.tsx`, `public/media/Cognizant-Claim-Routing.mp4`, `public/media/Cognizant-Claim-Routing.webp`, `tests/e2e/about.spec.ts`, `tests/e2e/home.spec.ts`, `tests/e2e/experience.spec.ts`, `tests/e2e/navigation.spec.ts`, `tests/e2e/cognizant.spec.ts`, `tools/content.test.mjs`. Local evidence in `artifacts/review/2c/` stays ignored.
+
+### 2C A · 22 Dec 2026
+
+Verified repository root and clean commit, instructions, register, current sources and three private reference images. Local frame inspection shows ₹1,00,000 adjuster approval at 4.4s and ₹1,25,000 manager review, correction, resubmission at 14.45s and resolution. Wild footage shows a mentor profile lookup via API and database, not evidence for the PHP to MERN migration, payments or admin features. Retain the approved Full Stack Web Developer role and reserve that detail.
+
+31/31 references, baseline export and 36 before captures passed. Both overview clips advanced on all 12 Experience visits. Implement B with a shared publication rule, typed study and static route, independent arrow and active ruler.
+
+### 2C B · 22 Dec 2026
+
+Added opt-in publication, static parameters, metadata, server-rendered overview link, focusable Experience return target and fixed Experience location for the shared ruler. Moved the existing visibility logic into PlaybackScope. Added the reference heading and case data to the typed study, retaining the owner role, dates, summary and approval wording.
+
+Source wiring reviewed. Build awaits the study stylesheet and StudyMotion component. Finish C with the verified detail MP4 and poster, vertical flow, layout and initial export.
+
+### 2C C · 22 Dec 2026
+
+Added one hash-matched 1296×766 MP4, 14.45s WebP poster and synchronized vertical diagram. The study uses independent figure visibility and the same player as the overview.
+
+First production export passed with only Cognizant generated. All 13 initial captures had zero horizontal overflow and Experience active. Return focus landed on #experience. Lint flags the native root return link. Initial mobile page height 1398px, short laptops scroll 9px and 4px. Calibrate D against the reference, address native link lint, test the boundaries and capture the revised export.
+
+### 2C D · 22 Dec 2026
+
+Calibrated the 39/56 desktop columns, bounded 1296:766 frame and short-height spacing. The 390×844 scroll capture is 1359px tall, the 390×1360 page fits and the last line clears the ruler by 24px or more. Used the reference captions and retained original descriptions. Kept one native return anchor with a local lint exception for fragment focus. Retained 101 checks, updated the single published link, tab order and capture directory. Added routing, playback, correction, boundary, safe area and layout coverage.
+
+31 references, 9 content tests, lint, typecheck, export and first 123 Chromium checks passed. Verified 200% zoom and real tab suspension. Pixel comparisons found a fragment outline on Experience. Limited the fix to its noninteractive root, retained control rings and added a safe area test. Run E on the final export, verify all 124 checks and 36 pixel comparisons, confirm preview and complete the report.
+
+### 2C E · 22 Dec 2026 · Verification and recovery
+
+31/31 references, 9/9 content, lint, typecheck, production export, 124/124 Chromium tests, 36/36 unchanged screenshot pairs and whitespace checks passed. Final one-worker browser run took 57.2s with zero failures or skips. The fresh export contains only the Cognizant study. Its HTML matched the Playwright static server response. Reconfirmed the local development preview and all three runtime MP4 hashes. Reused the 13 measured sizes, native 200% zoom checks and the real background-tab log. The noninteractive fragment outline was corrected before the final pixel comparisons.
+
+The interrupted session left the earlier 123/124 result. Preserved its error context under `artifacts/review/2c/recovery/interrupted-results/`. The link had resolved and stalled before click. Earlier Chromium resource errors make memory pressure plausible, but the saved log cannot establish a single cause. The existing diagnostic checks for location, viewport and player state passed 5/5 isolated runs and the entire suite without increasing timeouts or forcing interaction. Recovery required no application edits.
+
+Additional files include `docs/ARCHITECTURE.md`, `docs/EDIT_CONTENT.md`, `docs/REFERENCES.md`, [docs/COGNIZANT_REVIEW.md](docs/COGNIZANT_REVIEW.md) and both tracking files. See the report for exact paths, responsive measurements and limitations. Final logs in `artifacts/review/2c/recovery/` are ignored. Standalone About photo outstanding. Wild By Nature detail remains unpublished pending reconciliation of the mentor demo and commerce narrative.
+
+Wait for explicit owner visual approval of 2C. No staging, commit, push, deployment or 3A.
 
 ## Milestone 2B.1 responsive corrections
 
@@ -413,3 +453,8 @@ Earlier rows describe the state at that checkpoint. The 0 recheck supersedes the
 | 21 Dec 2026 | 2B.1 E | See 2B.1 files | 31/31 references, 7/7 content, lint, typecheck, static export and git diff --check passed. After correcting a duplicate test title, a parallel run exhausted memory (91/98). Serial testing exposed a measurement race (97/98). Final npm run test:e2e -- --workers=1 passed 101/101 with zero skips. See before/after measurement files, playback.json, tab.json, focus.json and zoom/log.json | About photo pending | Continue F with permanent standards and changed player ownership documentation. |
 | 21 Dec 2026 | 2B.1 F | See 2B.1 files | Cross-checked documented dimensions with theme and section modules. Kept project selection separate from Experience | About photo pending | Finish G with the measured comparison, integrity checks, preview and owner review package. |
 | 21 Dec 2026 | 2B.1 G | See 2B.1 files | 31/31 references, 7/7 content, lint, typecheck, static build and 101/101 Chromium tests passed. After restoring the marker assertion and saving the focus checks, one repeat hit a worker memory failure and tap timeout (99/101). Full rerun passed with one worker and process-local memory limits. No skips. No staging or deployment | About photo pending | Wait for explicit owner visual approval of 2B.1. Review the gallery and concurrent playback first. |
+| 22 Dec 2026 | 2C A | See 2C files | 31/31 references, baseline export and 36 before captures passed. Both overview clips advanced on all 12 Experience visits. | Wild detail reserved | Implement B with a shared publication rule, typed study and static route, independent arrow and active ruler. |
+| 22 Dec 2026 | 2C B | See 2C files | Source wiring reviewed. Build awaits the study stylesheet and StudyMotion component. | Wild detail reserved | Finish C with the verified detail MP4 and poster, vertical flow, layout and initial export. |
+| 22 Dec 2026 | 2C C | See 2C files | First production export passed with only Cognizant generated. All 13 initial captures had zero horizontal overflow and Experience active. Return focus landed on #experience. Lint flags the native root return link. Initial mobile page height 1398px, short laptops scroll 9px and 4px. | Wild detail reserved | Calibrate D against the reference, address native link lint, test the boundaries and capture the revised export. |
+| 22 Dec 2026 | 2C D | See 2C files | 31 references, 9 content tests, lint, typecheck, export and first 123 Chromium checks passed. Verified 200% zoom and real tab suspension. Pixel comparisons found a fragment outline on Experience. Limited the fix to its noninteractive root, retained control rings and added a safe area test. | Wild detail reserved | Run E on the final export, verify all 124 checks and 36 pixel comparisons, confirm preview and complete the report. |
+| 22 Dec 2026 | 2C E | Report and files above | 31/31 references, 9/9 content, lint, typecheck, production export, 124/124 Chromium tests, 36/36 unchanged screenshot pairs and whitespace checks passed. | About photo pending and Wild detail reserved | Wait for explicit owner visual approval of 2C. No staging, commit, push, deployment or 3A. |

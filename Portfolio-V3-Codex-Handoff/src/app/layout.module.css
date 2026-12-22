@@ -18,6 +18,10 @@
   min-block-size: 100svh;
 }
 
+.main:has([data-study]) {
+  min-block-size: var(--usable-height);
+}
+
 .main:focus-visible {
   outline-offset: -0.25rem;
 }

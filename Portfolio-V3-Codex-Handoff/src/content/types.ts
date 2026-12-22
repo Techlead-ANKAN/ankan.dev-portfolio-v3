@@ -1,10 +1,24 @@
 export type Media = { src: string; description: string; poster?: string }
 export type Link = { label: string; url: string }
+export type ClaimFlow = {
+  label: string
+  limit: number
+  example: number
+  review: string
+  approve: string
+  manager: string
+  correct: string
+  resolved: string
+}
 export type Study = {
+  published?: boolean
+  heading?: string
+  verification?: string
+  flow?: ClaimFlow
   title: string
   intro: string
   media?: Media
-  sections: { title: string; text: string }[]
+  sections: { title: string; text: string; caption?: string }[]
 }
 export type Entry = {
   slug: string

@@ -97,7 +97,7 @@ for (const [width, height] of [
       expect([frame.x, frame.y, frame.width, frame.height].map(Math.round)).toEqual(target.frame);
       expect(layout.lines).toEqual(width === 390 ? [4, 3] : [3, 2]);
       expect(Math.abs(marker.x + marker.width / 2 - target.pin)).toBeLessThan(1);
-      await page.screenshot({ path: `artifacts/review/2b.1/after/about-${target.name}-${width}x${height}.png` });
+      await page.screenshot({ path: `artifacts/review/2c/regression/about-${target.name}-${width}x${height}.png` });
     }
     if (width === 320) {
       // About is no longer the last section. Reveal its education rows above the ruler.

@@ -38,7 +38,7 @@ test("export has three live anchors, three unavailable labels and keyboard focus
   await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: home.action.label })).toBeFocused();
-  for (const control of await page.locator("#experience button").all()) {
+  for (const control of await page.locator("#experience a, #experience button").all()) {
     await page.keyboard.press("Tab");
     await expect(control).toBeFocused();
   }

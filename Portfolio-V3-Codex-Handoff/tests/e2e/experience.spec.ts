@@ -13,7 +13,7 @@ const primary = new Map([
   [2560, { device: "monitor", x: 1274, y: [308, 751], width: 1008, marker: 1077 }],
 ]);
 
-test("professional details and disabled study entries come from the content module", async ({ page }) => {
+test("professional details and published study entries come from the content module", async ({ page }) => {
   await page.goto("/#experience");
   const region = page.getByRole("region", { name: experienceHeading + "." });
   await expect(region.getByRole("heading", { level: 2 })).toHaveText(experienceHeading + ".");
@@ -27,12 +27,15 @@ test("professional details and disabled study entries come from the content modu
     await expect(row.getByText(entry.role, { exact: true })).toBeVisible();
     await expect(row.getByText(entry.summary, { exact: true })).toBeVisible();
     const arrow = row.getByRole("link");
-    await expect(arrow).toHaveAccessibleName(`${site.labels.caseStudy} — ${entry.title}`);
-    await expect(arrow).toHaveAttribute("aria-disabled", "true");
-    await expect(arrow).not.toHaveAttribute("href");
-    await expect(row.locator("a")).toHaveCount(0);
+    if (entry.slug === "cognizant") {
+      await expect(arrow).toHaveAccessibleName(`${site.labels.caseStudy} — ${entry.title}`);
+      await expect(arrow).toHaveAttribute("href", "/experience/cognizant/");
+    } else {
+      await expect(arrow).toHaveCount(0);
+      await expect(row.locator("a")).toHaveCount(0);
+    }
     await expect(players(page).nth(index)).toHaveAccessibleDescription(entry.preview!.description);
-    expect((await page.request.get(`/experience/${entry.slug}/`)).status()).toBe(404);
+    expect((await page.request.get(`/experience/${entry.slug}/`)).status()).toBe(index ? 404 : 200);
   }
 });
 
@@ -235,9 +238,11 @@ for (const [width, height] of [
     if (target) {
       expect(layout.scale).toEqual([1, 1]);
       expect(Math.abs(layout.pin.x + layout.pin.width / 2 - target.marker)).toBeLessThan(1);
-      await page.screenshot({ path: `artifacts/review/2b.1/after/experience-${target.device}-${width}x${height}.png` });
+      await page.screenshot({ path: `artifacts/review/2c/regression/experience-${target.device}-${width}x${height}.png` });
     }
-    // Tab from the fragment to each preview, keeping its focus outline above the ruler.
+    // The published study precedes both players in the tab order.
+    await page.keyboard.press("Tab");
+    await expect(section(page).getByRole("link")).toBeFocused();
     for (const button of await players(page).all()) {
       await page.keyboard.press("Tab");
       await expect(button).toBeFocused();

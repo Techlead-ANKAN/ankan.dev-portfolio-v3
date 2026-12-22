@@ -20,6 +20,11 @@
   font-family: "Inter Variable", "Inter fallback", var(--font-body);
 }
 
+/* The fragment restores the reading position. Keep rings on its links and players. */
+.experience:focus-visible {
+  outline: none;
+}
+
 .composition {
   margin-inline: auto;
   padding: clamp(1.25rem, 3.2svh, 2rem) 0.125rem 1rem;
@@ -89,6 +94,23 @@
 .arrow {
   flex: none;
   inline-size: 1.2rem;
+}
+
+a.arrow {
+  position: relative;
+}
+
+a.arrow::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  inline-size: max(100%, 44px);
+  block-size: max(100%, 44px);
+}
+
+a.arrow:focus-visible {
+  outline-color: var(--ink);
 }
 
 .role {

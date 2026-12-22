@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { PlaybackVisibility } from "./PlaybackScope";
+import { useContext, useEffect, useRef, useState } from "react";
 import { site } from "../content/site";
 import type { Media } from "../content/types";
 import styles from "./PreviewPlayer.module.css";
@@ -9,10 +10,11 @@ type Props = {
   id: string;
   title: string;
   media: Media;
-  visible: boolean;
+  onTime?: (seconds: number) => void;
 };
 
-export function PreviewPlayer({ id, title, media, visible }: Props) {
+export function PreviewPlayer({ id, title, media, onTime }: Props) {
+  const visible = useContext(PlaybackVisibility);
   const video = useRef<HTMLVideoElement>(null);
   const [intent, setIntent] = useState<"auto" | "play" | "pause">("auto");
   const [reduced, setReduced] = useState(true);
@@ -72,6 +74,7 @@ export function PreviewPlayer({ id, title, media, visible }: Props) {
           loop={site.motion.videoLoop}
           preload="none"
           aria-hidden="true"
+          onTimeUpdate={onTime && (event => onTime(event.currentTarget.currentTime))}
           onPlaying={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onError={() => setFailed(true)}

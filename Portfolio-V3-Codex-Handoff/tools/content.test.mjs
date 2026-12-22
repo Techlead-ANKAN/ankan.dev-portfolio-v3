@@ -7,7 +7,7 @@ import { home } from "../src/content/home.ts"
 import { about } from "../src/content/about.ts"
 import { projects, work } from "../src/content/projects.ts"
 import { experiences } from "../src/content/experience.ts"
-import { visible, publicLinks, draftURL, studyParams, studyMedia } from "../src/content/selectors.ts"
+import { visible, publicLinks, draftURL, studyParams, studyMedia, requiresManager } from "../src/content/selectors.ts"
 
 function unique(list) {
   assert.ok(list.every(value => value.trim().length > 0))
@@ -49,6 +49,11 @@ test("an experience can be added with or without a study", () => {
   assert.equal(visible(rows).length, visible(experiences).length + 1)
   assert.deepEqual(studyParams(rows), studyParams(experiences))
   sample.study = { title: "Details", intro: "Test", sections: [] }
+  assert.deepEqual(studyParams(rows), studyParams(experiences))
+  sample.study.published = true
+  sample.study.sections.push({title:"Background", text:"Context"})
+  assert.deepEqual(studyParams(rows), studyParams(experiences))
+  sample.study.media = { src: "/media/example.mp4", description: "Example" }
   assert.equal(studyParams(rows).at(-1).slug, sample.slug)
   sample.hidden = true
   assert.deepEqual(studyParams(rows), studyParams(experiences))
@@ -84,4 +89,31 @@ test("an empty contact email never starts a draft and special characters survive
   assert.equal(url.protocol, "mailto:")
   assert.equal(url.searchParams.get("body"), body)
   if (contact.email) assert.ok(draftURL(contact.email,contact.form.subject,body))
+})
+
+test("only complete published experience studies generate routes", () => {
+  assert.deepEqual(studyParams(experiences), [{ slug: "cognizant" }])
+  for (const modify of [
+    entry => { entry.hidden = true },
+    entry => { entry.study.published = false },
+    entry => { delete entry.study.published },
+    entry => { entry.study.sections[0].text = " " },
+    entry => { entry.study.title = "" },
+    entry => { entry.study.heading = " " },
+    entry => { entry.study.sections[0].caption = "" },
+    entry => { entry.study.media.src = "" },
+  ]) {
+    const entry = structuredClone(experiences[0])
+    modify(entry)
+    assert.deepEqual(studyParams([entry]), [])
+  }
+})
+
+test("the exact claim limit is inclusive and the next rupee requires manager approval", () => {
+  const { flow, sections } = experiences[0].study
+  assert.equal(requiresManager(flow, 100000), false)
+  assert.equal(requiresManager(flow, 100001), true)
+  assert.equal(requiresManager(flow, flow.example), true)
+  assert.match(sections[0].caption, /up to ₹1,00,000\. Larger claims also need a manager/)
+  assert.match(sections[1].caption, /manager returns.*adjuster corrects and resubmits/)
 })

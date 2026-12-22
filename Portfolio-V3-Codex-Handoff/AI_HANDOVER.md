@@ -1,62 +1,54 @@
 # AI handover · Portfolio V3
 
-**Milestone 2B.1 · Engineering verified, visual approval pending.** Wait for explicit owner visual approval of 2B.1. Review the gallery and concurrent playback first. No authorization for 2C.
+**Milestone 2C · Engineering verified, manual visual approval pending.** Review [Cognizant](http://localhost:3000/experience/cognizant/) and the [local screenshots](artifacts/review/2c/index.html). Stop before 3A.
 
 ## Owner decisions
 
 Ankan wants local Codex edits visible in the same project folder in VS Code. Retain his Contact and Message Form references. Use one Inventory flow video in Selected work and its case study. Include source, live demo and documentation options per project. Ankan will edit every section directly in code. Use static content modules for copy, skills, social handles, links, experiences, case studies, projects, ordering and theme settings. No database, admin area or sign-in.
 
-## Current checkpoint
+## Milestone 2C Cognizant
 
-Master at `c3a0160` with pre-existing uncommitted 2B and owner edits. Preserve prior work, all 31 references, earlier captures and the About placeholder.
+Owner approved 2B and 2B.1 on mobile, laptop and monitor. Clean baseline master at `14ede27`. Keep the permanent 2B.1 review rules, pending About photo and independent overview motion. Preserve private inputs. No staging, commit, push or deployment.
 
-**Cumulative changed files** `DEVELOPMENT_PROGRESS.md`, `AI_HANDOVER.md`, `tests/e2e/home.spec.ts`, `tests/e2e/about.spec.ts`, `tests/e2e/experience.spec.ts`, `src/content/theme.css`, `src/components/sections/Home.module.css`, `src/components/sections/About.module.css`, `src/components/sections/Experience.module.css`, `src/components/sections/Experience.tsx`, `src/components/PreviewPlayer.tsx`, `src/content/experience.ts`, `docs/REFERENCES.md`, `public/media/Experience-Wild-By-Nature-Motion.mp4`, `public/media/Experience-Wild-By-Nature-Motion.webp`, `src/app/globals.css`, `tests/e2e/navigation.spec.ts`, `AGENTS.md`, `docs/DESIGN.md`, `docs/ACCEPTANCE.md`, `docs/ARCHITECTURE.md`, `docs/RESPONSIVE_AUDIT.md`. Review output in `artifacts/review/2b.1/` is ignored.
+**Files through D** `AI_HANDOVER.md`, `DEVELOPMENT_PROGRESS.md`, `src/content/experience.ts`, `src/content/types.ts`, `src/content/selectors.ts`, `src/app/experience/[slug]/page.tsx`, `src/app/layout.module.css`, `src/components/CaseStudy.tsx`, `src/components/SectionRuler.tsx`, `src/components/sections/Experience.tsx`, `src/components/sections/Experience.module.css`, `src/components/PlaybackScope.tsx`, `src/components/PreviewPlayer.tsx`, `src/components/CaseStudy.module.css`, `src/components/StudyMotion.tsx`, `public/media/Cognizant-Claim-Routing.mp4`, `public/media/Cognizant-Claim-Routing.webp`, `tests/e2e/about.spec.ts`, `tests/e2e/home.spec.ts`, `tests/e2e/experience.spec.ts`, `tests/e2e/navigation.spec.ts`, `tests/e2e/cognizant.spec.ts`, `tools/content.test.mjs`. Local evidence in `artifacts/review/2c/` stays ignored.
 
-### 2B.1 A
+### 2C A · 22 Dec 2026
 
-Read owner specification and required docs, source, registry, Next guide, test suites and dependency inventory. Owner WebPs were unavailable, so used supplied descriptions and local export. Redirected baseline captures before running unchanged assertions. Baseline records in before/measurements.json and 36 viewport PNGs cover all 12 CSS sizes, default 100% Chromium zoom, DPR 1.
+Verified repository root and clean commit, instructions, register, current sources and three private reference images. Local frame inspection shows ₹1,00,000 adjuster approval at 4.4s and ₹1,25,000 manager review, correction, resubmission at 14.45s and resolution. Wild footage shows a mentor profile lookup via API and database, not evidence for the PHP to MERN migration, payments or admin features. Retain the approved Full Stack Web Developer role and reserve that detail.
 
-31/31 references, 7/7 content, lint, typecheck and export passed. 83/84 baseline browser tests passed, 0 skipped. The temporary navigation fixture sometimes found three links instead of six (2/3 passed on isolated repeat). Audit causes in B and retain the fixture assertion.
+31/31 references, baseline export and 36 before captures passed. Both overview clips advanced on all 12 Experience visits. Implement B with a shared publication rule, typed study and static route, independent arrow and active ruler.
 
-### 2B.1 B
+### 2C B · 22 Dec 2026
 
-Inspected every baseline at the three primary sizes and nine supplementary sizes. Width-only plate and heading calculations, independent About frame height, unbounded desktop video widths and 8px second-row top padding cause the main issues. At 1440×700, initial ruler clearance for Home, About and Experience was +3, −63 and −75px. At 1536×730 it was +1, −70 and −90px. Phone About and the 1024px desktop layout have usable proportions. Preserve the approved palette, illustration, dates and body copy.
+Added opt-in publication, static parameters, metadata, server-rendered overview link, focusable Experience return target and fixed Experience location for the shared ruler. Moved the existing visibility logic into PlaybackScope. Added the reference heading and case data to the typed study, retaining the owner role, dates, summary and approval wording.
 
-No baseline horizontal overflow. Measurements confirmed a shortage of vertical space and weak mobile separation. Implement C using section-specific width and height limits and independent mobile spacing.
+Source wiring reviewed. Build awaits the study stylesheet and StudyMotion component. Finish C with the verified detail MP4 and poster, vertical flow, layout and initial export.
 
-### 2B.1 C
+### 2C C · 22 Dec 2026
 
-Introduced dynamic viewport and usable-height tokens. Home balances the name and plate artwork separately. About centers the columns and caps the frame by height. Experience uses taller mobile divider gaps and independently bounded desktop frames. Keep natural scrolling for short screens.
+Added one hash-matched 1296×766 MP4, 14.45s WebP poster and synchronized vertical diagram. The study uses independent figure visibility and the same player as the overview.
 
-Production build and 36 preliminary geometry checks passed for width. At 1440×700 About now clears the ruler by 56px. Final tuning and target assertions pending. Continue D with section-level visibility, explicit independent user intent and exact supplied filenames.
+First production export passed with only Cognizant generated. All 13 initial captures had zero horizontal overflow and Experience active. Return focus landed on #experience. Lint flags the native root return link. Initial mobile page height 1398px, short laptops scroll 9px and 4px. Calibrate D against the reference, address native link lint, test the boundaries and capture the revised export.
 
-### 2B.1 D
+### 2C D · 22 Dec 2026
 
-Replaced selection and per-entry observers with shared section and document visibility and independent play, pause and automatic states. Removed the employer label toggle. Renamed only the two untracked 2B production Wild copies to the supplied hyphenated stem. Only two URL literals changed in the owner's module. The Mentor Flow URL is reserved for future detail despite the different existing architecture description. No detail media shipped.
+Calibrated the 39/56 desktop columns, bounded 1296:766 frame and short-height spacing. The 390×844 scroll capture is 1359px tall, the 390×1360 page fits and the last line clears the ruler by 24px or more. Used the reference captions and retained original descriptions. Kept one native return anchor with a local lint exception for fragment focus. Retained 101 checks, updated the single published link, tab order and capture directory. Added routing, playback, correction, boundary, safe area and layout coverage.
 
-Fixed a local visible selector name collision caught by the build. Rebuilt and verified concurrent playback in Chromium at 390×844 (both 0.539→1.097s). On return the paused clip stayed at 1.171s and the other resumed. Continue E with production regression tests, real zoom and full before/after evidence.
+31 references, 9 content tests, lint, typecheck, export and first 123 Chromium checks passed. Verified 200% zoom and real tab suspension. Pixel comparisons found a fragment outline on Experience. Limited the fix to its noninteractive root, retained control rings and added a safe area test. Run E on the final export, verify all 124 checks and 36 pixel comparisons, confirm preview and complete the report.
 
-### 2B.1 E
+### 2C E · 22 Dec 2026 · Verification and recovery
 
-Reviewed all 36 before and 36 after views at DPR 1. Updated measured frame targets, tested scroll end and added 8px of room for focus outlines. Wait for hydrated fragments before injecting navigation fixtures and the animation frame before reading sticky geometry. Verified concurrent loops, independent controls, real background tab, simulated playback denial and reduced motion. Native 200% reflow down to 320 CSS px passed.
+31/31 references, 9/9 content, lint, typecheck, production export, 124/124 Chromium tests, 36/36 unchanged screenshot pairs and whitespace checks passed. Final one-worker browser run took 57.2s with zero failures or skips. The fresh export contains only the Cognizant study. Its HTML matched the Playwright static server response. Reconfirmed the local development preview and all three runtime MP4 hashes. Reused the 13 measured sizes, native 200% zoom checks and the real background-tab log. The noninteractive fragment outline was corrected before the final pixel comparisons.
 
-31/31 references, 7/7 content, lint, typecheck, static export and git diff --check passed. After correcting a duplicate test title, a parallel run exhausted memory (91/98). Serial testing exposed a measurement race (97/98). Final npm run test:e2e -- --workers=1 passed 101/101 with zero skips. See before/after measurement files, playback.json, tab.json, focus.json and zoom/log.json. Continue F with permanent standards and changed player ownership documentation.
+The interrupted session left the earlier 123/124 result. Preserved its error context under `artifacts/review/2c/recovery/interrupted-results/`. The link had resolved and stalled before click. Earlier Chromium resource errors make memory pressure plausible, but the saved log cannot establish a single cause. The existing diagnostic checks for location, viewport and player state passed 5/5 isolated runs and the entire suite without increasing timeouts or forcing interaction. Recovery required no application edits.
 
-### 2B.1 F
+Additional files include `docs/ARCHITECTURE.md`, `docs/EDIT_CONTENT.md`, `docs/REFERENCES.md`, [docs/COGNIZANT_REVIEW.md](docs/COGNIZANT_REVIEW.md) and both tracking files. See the report for exact paths, responsive measurements and limitations. Final logs in `artifacts/review/2c/recovery/` are ignored. Standalone About photo outstanding. Wild By Nature detail remains unpublished pending reconciliation of the mentor demo and commerce narrative.
 
-Made the 12-size review, zoom, safe-area and focus handling, bounded responsive values, independent motion and owner acceptance mandatory for later sections and case studies. Updated only the two architecture rows affected by moving visibility to Experience and playback intent to the individual player.
-
-Cross-checked documented dimensions with theme and section modules. Kept project selection separate from Experience. Finish G with the measured comparison, integrity checks, preview and owner review package.
-
-### 2B.1 G
-
-See [the engineering report](docs/RESPONSIVE_AUDIT.md) and [local comparison gallery](artifacts/review/2b.1/index.html). Checked all 92 links, 72 primary and supplementary viewport captures and 14 continuous scroll views. Direct entry and reload passed on the export and localhost:3000. The two Wild URL changes are the only owner content edits. The private references and historical 2B review folder retain their original hashes.
-
-31/31 references, 7/7 content, lint, typecheck, static build and 101/101 Chromium tests passed. After restoring the marker assertion and saving the focus checks, one repeat hit a worker memory failure and tap timeout (99/101). Full rerun passed with one worker and process-local memory limits. No skips. No staging or deployment. Wait for explicit owner visual approval of 2B.1. Review the gallery and concurrent playback first.
+Wait for explicit owner visual approval of 2C. No staging, commit, push, deployment or 3A.
 
 ## Recovery
 
-Wait for explicit owner visual approval of 2B.1. Review the gallery and concurrent playback first. Check `git status --short -uall`, AGENTS.md, docs/DESIGN.md, docs/ACCEPTANCE.md and both logs first. Work in Portfolio-V3-Codex-Handoff on Node 24. Preserve owner content and the historic 2B record. Run the reference checker against ../Reference, content tests, lint, typecheck, build, test:e2e and git diff --check. Playwright serves the export on port 4173. No stage, commit, push, deploy or 2C.
+Wait for explicit owner visual approval of 2C. No staging, commit, push, deployment or 3A. Check Git status, both logs and the 2C review before editing. Resume from the owner’s feedback. Preserve all prior work and evidence. If UI changes, rerun the 2B.1 review gate and rebuild before the one-worker suite on free port 4173. No need to regenerate unchanged captures.
 
 ## Inputs to resolve before affected reviews
 

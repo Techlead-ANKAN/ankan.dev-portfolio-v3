@@ -10,14 +10,14 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | --- | --- |
 | `/#home` | Hero CTA leads to Projects. |
 | `/#about` | Location, story and education |
-| `/#experience` | Render visible roles together. Experience owns section and document visibility. Each player owns independent playback. Enable a detail link only for an available route. |
+| `/#experience` | Render visible roles together. Experience owns section and document visibility. Each player owns independent playback. Use the same hasPublicStudy predicate for links and static parameters. Keep the approved inactive arrow decorative for drafts. |
 | `/#projects` | Default to the configured project or first visible one. Restore `/?project=inventory-api#projects` on return. Read query state in the browser after hydration. |
 | `/#skills` | Render every group and item from skills data independently of the illustrative flow SVG. |
 | `/#contact` | Social and email links, plus the local message composer |
-| `/experience/[slug]/` | Experience case study and return link |
+| `/experience/[slug]/` | Static case study with an Experience marker and native return to /#experience |
 | `/projects/[slug]/` | Project case study and return link |
 
-## Proposed application files
+## Application files and planned extensions
 
 | Path | Responsibility |
 | --- | --- |
@@ -28,8 +28,10 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | `src/components/sections/` | Home, About, Experience, SelectedWork, Skills, Contact and generic text section |
 | `src/components/SectionRuler.tsx` | Marker, anchor links, accessible focus and browser history |
 | `src/components/PreviewPlayer.tsx` | Reusable per-clip state, user pause, poster, blocked autoplay and reduced motion. Expansion is planned for Inventory. |
+| `src/components/PlaybackScope.tsx` | One visibility boundary for both overview players or the detail figure, including tab suspension |
+| `src/components/StudyMotion.tsx` | Use PreviewPlayer and synchronize the optional narrow HTML diagram to the same video clock |
 | `src/components/LinkList.tsx` | Render verified social and project links with wrapping |
-| `src/components/CaseStudy.tsx` | Map detail sections in order and use studyMedia for the correct preview |
+| `src/components/CaseStudy.tsx` | Render the published role, context, media and editable sections. Use studyMedia for the correct asset |
 | `src/components/MessageForm.tsx` | Render configured fields, local validation, draft handoff and copy fallback |
 | `src/content/` | Supplied public data, types, selectors and CSS tokens |
 | `public/media/` | Selected production assets only |
@@ -72,7 +74,7 @@ export function ExperienceList() {
 }
 ```
 
-These snippets illustrate data binding. Apply the approved layout and add the preview and study controls in the implementation. Static pages should resolve only visible studies. Keep project detail media inherited from the preview unless a separate detail asset is provided. Unknown slugs should show a 404.
+These snippets illustrate data binding. Apply the approved layout and add the preview and study controls in the implementation. For Experience, generate only explicit, complete, visible studies through `studyParams` and `hasPublicStudy`. Resolve each slug with the same predicate before rendering. Render the overview from the server so unpublished narratives stay out of the client payload. The detail ruler retains the three real anchors without discovering sections inside the article. The native return anchor targets a focusable reading position and works without script. Keep project detail media inherited from the preview unless a separate detail asset is provided. Unknown slugs should show a 404.
 
 ## Contact behavior
 

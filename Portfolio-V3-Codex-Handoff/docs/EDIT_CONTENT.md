@@ -46,7 +46,11 @@ Paste a new object inside `experiences`. Replace the sample values and give each
 },
 ```
 
-For a full study, copy the existing Cognizant entry and edit the nested `study` fields. A study gets its own page on the next build. Without one, the detail link stays hidden. The same rule applies to projects.
+For an experience detail, copy the Cognizant structure and set `study.published` to false while editing. A visible entry requires explicit publication, nonblank title, role, summary, study title and intro, at least one complete section, and media with a source and description. A missing study or unpublished draft has no active link or exported page. Project preview inheritance is unchanged.
+
+- The page uses `study.heading` when present. The media title uses `study.title`. The summary and optional `study.verification` provide context. A section's optional `caption` holds the short reference wording and takes precedence over `text`. Keep both versions consistent. `study.intro` is used in metadata.
+- Use `study.media` for a dedicated video. Supply a same-stem WebP poster or an explicit poster URL. The optional `flow` describes the narrow claim-routing diagram. Its timing follows the supplied film in StudyMotion.tsx. Omit that field for unrelated studies. Changing the threshold or example also requires reviewing the amounts and timing embedded in the video.
+- Rebuild and test the direct route, its overview link and the return path before review. Leave the Wild By Nature detail unpublished until its evidence matches its narrative.
 
 ## Add a project, screenshot or link
 

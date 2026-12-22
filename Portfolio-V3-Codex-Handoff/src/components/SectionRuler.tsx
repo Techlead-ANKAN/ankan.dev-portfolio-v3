@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { site } from "../content/site";
 import styles from "./SectionRuler.module.css";
@@ -20,12 +21,13 @@ function Scale() {
 }
 
 // Render working anchors in the static HTML, then observe changes to the document.
-function useSections(initialIds: string[]) {
+function useSections(initialIds: string[], fixed?: string) {
   const ruler = useRef<HTMLElement>(null);
   const [ids, setIds] = useState(initialIds);
   const [active, setActive] = useState("home");
 
   useEffect(() => {
+    if (fixed) return;
     const main = document.getElementById("main")!;
     let sections: HTMLElement[] = [];
     let frame = 0;
@@ -78,13 +80,14 @@ function useSections(initialIds: string[]) {
       window.removeEventListener("hashchange", schedule);
       window.removeEventListener("pageshow", schedule);
     };
-  }, []);
+  }, [fixed]);
 
-  return { ids, active, ruler };
+  return { ids: fixed ? initialIds : ids, active: fixed ?? active, ruler };
 }
 
 export function SectionRuler({ initialIds }: { initialIds: string[] }) {
-  const { ids, active, ruler } = useSections(initialIds);
+  const path = usePathname();
+  const { ids, active, ruler } = useSections(initialIds, path.startsWith("/experience/") ? "experience" : undefined);
   const marker = useRef<HTMLSpanElement>(null);
   const previous = useRef<HTMLAnchorElement | null>(null);
 
