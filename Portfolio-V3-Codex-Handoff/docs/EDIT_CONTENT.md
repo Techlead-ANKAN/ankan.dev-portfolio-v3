@@ -23,13 +23,9 @@ Insert one object inside `contact.socials` and replace the example URL with your
 
 ## Add a skill
 
-In `skills.ts`, append the name inside the relevant items list. For example, after learning Redis, the database group could read as follows.
+In `skills.ts`, edit each group's `items` in display order. Every published item renders. A group with just a unique title and items adds a plain list. Keep the two illustrated groups in backend then frontend order. The starter database and tool entries under `unpublished` are available for later use.
 
-```ts
-{ title: "Databases", items: ["PostgreSQL", "MongoDB", "Redis"] },
-```
-
-Add a group by copying that row and changing the title and list. The SVG illustrates one workflow. Its artwork stays independent of the live skills list.
+For a workflow row, use the same name in `signals` to set its role and time intervals in seconds. A third value of `"return"` reverses a pulse. Keep unrelated additions out of the demonstration. Edit the title, subtitle, controls, field, name, request and messages here. Keep the five stages in processing order. If changing the sequence or duration, update `src/components/sections/skillTimeline.ts`, the equivalent description and timing tests together. Never enter visitor data. See [Skills review](SKILLS_REVIEW.md).
 
 ## Add an experience
 

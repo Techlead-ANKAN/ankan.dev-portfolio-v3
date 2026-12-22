@@ -97,7 +97,7 @@ test("direct entry, keyboard selection, refresh, Back and Forward retain query s
   await expect(page).toHaveURL("/?ref=keep&project=inventory-api#home");
   await expect(video(page)).toHaveJSProperty("paused", true);
   const length = await page.evaluate(() => history.length);
-  await page.mouse.wheel(0, 5000);
+  await page.mouse.wheel(0, await page.locator("#projects").evaluate(n => n.getBoundingClientRect().top));
   await expect(page.locator("nav [aria-current]")).toHaveText("/Projects");
   expect(await page.evaluate(() => history.length)).toBe(length);
   expect(errors).toEqual([]);
@@ -286,7 +286,11 @@ for (const [width, height] of sizes) {
       expect(box.height).toBeGreaterThanOrEqual(44);
       expect(box.width).toBeGreaterThanOrEqual(44);
     }
-    if (width === 320) await page.keyboard.press("End");
+    if (width === 320) {
+      // Projects now has a following section. Reveal its end above the sticky ruler.
+      await page.locator("#projects").evaluate(n =>
+        window.scrollBy(0, n.getBoundingClientRect().bottom - document.querySelector("nav")!.getBoundingClientRect().top));
+    }
     const ruler = (await page.locator("nav").boundingBox())!.y;
     await expect.poll(() => page.locator("#projects button, #project-panel p, #project-panel ul")
       .evaluateAll(nodes => Math.max(...nodes.map(node => node.getBoundingClientRect().bottom))))

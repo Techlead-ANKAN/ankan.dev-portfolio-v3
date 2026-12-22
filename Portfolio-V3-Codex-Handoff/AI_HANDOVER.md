@@ -1,10 +1,46 @@
 # AI handover · Portfolio V3
 
-**Milestone 3B · Engineering verified, owner visual review pending.** Await explicit owner visual approval of 3B. Do not start 4A.
+**Milestone 4A · Engineering verified, owner visual review pending.** Await explicit owner visual approval of 4A. Do not start 4B.
 
 ## Owner decisions
 
 Ankan wants local Codex edits visible in the same project folder in VS Code. Retain his Contact and Message Form references. Use one Inventory flow video in Selected work and its case study. Include source, live demo and documentation options per project. Ankan will edit every section directly in code. Use static content modules for copy, skills, social handles, links, experiences, case studies, projects, ordering and theme settings. No database, admin area or sign-in.
+
+## Milestone 4A Skills in Practice
+
+Owner approved 3B at `a712f4c`. Scope limited to Skills. Preserve the three studies, all prior sections, 190 browser and 12 content cases. No staging, commit, push, deployment or 4B.
+
+**Files through E** `AI_HANDOVER.md`, `DEVELOPMENT_PROGRESS.md`, `src/content/skills.ts`, `src/components/sections/index.ts`, `src/components/sections/Skills.tsx`, `src/components/sections/Skills.module.css`, `src/components/sections/skillTimeline.ts`, `tools/content.test.mjs`, `tests/e2e/cognizant.spec.ts`, `tests/e2e/navigation.spec.ts`, `tests/e2e/projects.spec.ts`, `tests/e2e/inventory.spec.ts`, `tests/e2e/skills.spec.ts`, `docs/ARCHITECTURE.md`, `docs/DESIGN.md`, `docs/ACCEPTANCE.md`, `docs/REFERENCES.md`, `docs/EDIT_CONTENT.md`, `docs/SKILLS_REVIEW.md`.
+
+### 4A A · 22 Dec 2026
+
+Clean master, Node 24.7, Next 16.5.3. Read-only `../Reference/Skillset Page/` contains `Skills-Monitor-2560x1440.png`, `Skills-Laptop-1440x900.png`, `Skills-Mobile-390x844.png`, `Skills-Flow.svg`. SVG markup inspected as text only. No script, external fetch or event handlers. It embeds the shell, two licensed Inter fonts and a 20-second animation. Use live labels, HTML and inline SVG with that timeline, existing fonts and one ruler. Reconcile the starter groups with the illustrated stack and retain unused entries. No missing assets. Physical device measurements unavailable.
+
+31/31 references matched. Previous saved results show 190 browser and 12 content passes. Implement Skills and activate its ruler link, then verify a working preview.
+
+### 4A B · 22 Dec 2026
+
+Implemented editable rows, role labels, animated inline SVG connectors, timeline, local simulated response and static text equivalent. Integrated the existing section registry and visibility scope. The reference adds HTML + CSS, groups PostgreSQL with the backend and places JavaScript before React. Preserved unused MongoDB, Git and VS Code separately.
+
+Typecheck passed. Scoped an initially rejected CSS Modules selector and confirmed http://localhost:3000/#skills returned 200 with /Skills active at all three primary widths. Initial screenshots saved in artifacts/review/4a/initial/. Calibrate against the references, verify motion states, measure the matrix and compare prior sections.
+
+### 4A C · 22 Dec 2026
+
+Corrected vertically wrapped stage labels, phone rejection feedback, connector alignment, phone and tall-screen spacing. Added Skills and data cases and adapted exact active-link counts, tab order and Projects scrolling to the fifth section. Local evidence in `artifacts/review/4a/` includes initial, final, zoom, regression and recheck images and JSON.
+
+15/15 CSS sizes at DPR 1 without horizontal overflow or page errors. Three native 200% zoom checks passed. All 41 study images matched. Projects differences limited to the ruler and a few rounded video corner pixels. Check targeted results, diagnose failures, run all tests with one worker and verify the static export and prior overviews.
+
+### 4A D · 22 Dec 2026
+
+Navigation, Projects and Skills targeted run passed 68/71. The three failures matched Play and Replay by substring. Required exact accessible names, then repeated lint and typecheck and ran the full suite. No removed tests or timeouts changed. Updated design, acceptance, editing, architecture and reference notes. Saved `full.log`, `full-results/.last-run.json`, `overviews.json` and `export.json`. Six of nine previous overview PNGs matched exactly. The other three had ruler-only label changes.
+
+31/31 references, 14/14 content, lint, typecheck, 6/6 build and static route inspection passed. 211/211 Playwright tests passed in 2.3m with one worker. Git diff check clean. Verify the review URLs, geometry and gallery links, finish docs/SKILLS_REVIEW.md, then check Git and wait for owner review.
+
+### 4A E · 22 Dec 2026
+
+[Skills review](docs/SKILLS_REVIEW.md) lists all changes, measurements, regression differences, commands and limitations. [Gallery](artifacts/review/4a/index.html) loaded 36/36 images, all 165 local links resolved. Both the development server and static export returned 200 on all six URLs including http://localhost:3000/#skills. Projects matched all 13 previous geometry records. The unscripted ruler retains the initial Home marker. Chromium only, no physical device sign-off.
+
+31/31 references, 14/14 content, lint, typecheck, 6/6 build, export, 211/211 browser tests with one worker, 15 viewport and three zoom checks passed. Git diff check clean. Await explicit owner visual approval of 4A.
 
 ## Milestone 3B Inventory API full case study
 
@@ -100,7 +136,7 @@ Checked 13 normal and three native 200% zoom records. Independently recounted th
 
 ## Recovery
 
-Await explicit owner visual approval of 3B. Check the current Git state and artifacts/review/3b/ before repeating checks. Keep 3A and Wild evidence. Use Node 24, a fresh static build and one Playwright worker on free port 4173. No 4A authorization.
+Await explicit owner visual approval of 4A. Check the current Git state and artifacts/review/4a/ before repeating checks. Keep 3A and Wild evidence. Use Node 24, a fresh static build and one Playwright worker on free port 4173. No 4B authorization.
 
 ## Inputs to resolve before affected reviews
 

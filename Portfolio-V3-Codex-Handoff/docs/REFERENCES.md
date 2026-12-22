@@ -15,6 +15,8 @@ These are the 31 indexed reference files, including the two additional Wild By N
 | Contact | `Contact-Desktop-v2.png`<br>`Contact-Mobile.png` |
 | Message form | `Message-Form-Desktop.png`<br>`Message-Form-Mobile.png` |
 
+The four Skills references are under `Skillset Page/`. The PNGs show the successful response. The 20-second SVG includes the heading, ruler and licensed Inter fonts. Read the markup as data only. The live section reuses the site's shell and type with responsive SVG curves and HTML labels. The original asset and license remain unchanged. See [4A mapping and captures](SKILLS_REVIEW.md).
+
 The Inventory detail PNGs and `Inventory-API-Flow.mp4` are under `Selected Work Page/Full Case Study Page/`. Both screens use one runtime file at `/media/Inventory-API-Flow.mp4`. Compare the 422 detail frame at 4 seconds and the 201 overview at 17.5 seconds. Check the 390×1180 full composition and scrolling at 390×844. The endpoint appears in the diagram but was not independently verified. See the [3B review](INVENTORY_API_REVIEW.md).
 
 Both Contact surfaces have desktop and mobile references. Interpolate the laptop layout from the existing desktop and mobile screens.

@@ -1,6 +1,6 @@
 # Development progress · Portfolio V3
 
-**Milestone 3B · Engineering verified, owner visual review pending.** Await explicit owner visual approval of 3B. Do not start 4A.
+**Milestone 4A · Engineering verified, owner visual review pending.** Await explicit owner visual approval of 4A. Do not start 4B.
 
 ## Milestone register
 
@@ -18,14 +18,50 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | 2C · Cognizant case study | Approved and closed | A–E recorded below | None | See 2C files and engineering report | 31/31 references, 9/9 content, lint, typecheck, production export, 124/124 Chromium tests, 36/36 unchanged screenshot pairs and whitespace checks passed. | Browser evidence only. About photo missing, Wild study reserved | Approved at c7f217c. Preserve this baseline. |
 | 3A · Selected Work | Approved at d08c099 | A–E below | None | See 3A files and report | 31/31 references, 11/11 content, lint, typecheck, export, 148/148 Chromium, 13 viewports, 3 zoom sizes and whitespace passed | URLs and two previews missing. Seven small pixel differences documented | Preserve the approved layout and behavior. |
 | Wild By Nature · Experience study | Engineering verified | A–C below | Manual visual review | See B and C | 31/31 references, 11/11 content, lint, typecheck, export, 166/166 Chromium tests and whitespace passed | Chromium only. No separate Wild layout PNG | Review the study. Leave 3B pending. |
-| 3B · Inventory API case study | Engineering verified, owner visual review pending | Through E below | Await explicit owner visual approval of 3B. | See 3B files | 31/31 references, 12/12 content, lint, typecheck, 6/6 static generation, 190/190 Chromium tests, 26/26 study comparisons, 9/9 primary overview matches and git diff --check passed. | No API source or public links | Await explicit owner visual approval of 3B. |
-| 4A · Skills in Practice | Pending | None | Editable lists, connected flow, text equivalent, mobile and reduced motion | None | Not run | SVG includes shell, skill data differs | Compare SVG layers with skills.ts and identify live labels before integrating the flow. |
+| 3B · Inventory API case study | Approved at a712f4c | Through E below | Preserve approved behavior. | See 3B files | 31/31 references, 12/12 content, lint, typecheck, 6/6 static generation, 190/190 Chromium tests, 26/26 study comparisons, 9/9 primary overview matches and git diff --check passed. | No API source or public links | Preserve approved behavior. |
+| 4A · Skills in Practice | Engineering verified, owner visual review pending | Through E below | Await explicit owner visual approval of 4A. | See 4A files | 31/31 references, 14/14 content, lint, typecheck, 6/6 build, export, 211/211 browser tests with one worker, 15 viewport and three zoom checks passed. Git diff check clean. | Physical devices unverified | Await explicit owner visual approval of 4A. |
 | 4B · Contact | Pending | None | Cable layout, verified links, message opener and responsive ruler | None | Not run | Cable, recipient and mobile menu state | Check contact.ts and approved cable source against both Contact images. |
 | 4C · Message form | Pending | None | Panel, mobile back, validation, focus, Escape, draft and copy | None | Not run | Missing recipient, action wording differs | Compare both form PNGs with configured fields and test blank-recipient behavior locally. |
 | 5A · Modular content verification | Pending | None | Test additions, ordering, theme, empty lists, hidden routes and static rebuild | None | Not run | Starter tests do not exercise rendered output | In a temporary copy add a social, skill, company, study and project per ACCEPTANCE.md. |
 | 5B · Responsive refinement | Pending | None | Target captures, intermediate widths, zoom, keyboard, safe areas and long pages | None | Not run | Contact interpolation, long-page overflow | Capture at 390×844, 1440×900 and 2560×1440 at 100% and scale 1, then check 320, 768 and 1024 widths. |
 | 6 · Complete QA and optimization | Pending | None | Lint, types, content, browser, static build, routes, motion, accessibility and performance | None | Not run | Requires implemented app and verified content | Run the acceptance suite and serve the export locally for direct-link and failure checks. |
 | 7 · Production preparation | Pending | None | Review metadata, privacy, rights, export, hosting, smoke-test and rollback plan | None | Not run | Host and release authorization unspecified | Review verified output and target with owner. Stop before push or deployment unless explicitly authorized. |
+
+## Milestone 4A Skills in Practice
+
+Owner approved 3B at `a712f4c`. Scope limited to Skills. Preserve the three studies, all prior sections, 190 browser and 12 content cases. No staging, commit, push, deployment or 4B.
+
+**Files through E** `AI_HANDOVER.md`, `DEVELOPMENT_PROGRESS.md`, `src/content/skills.ts`, `src/components/sections/index.ts`, `src/components/sections/Skills.tsx`, `src/components/sections/Skills.module.css`, `src/components/sections/skillTimeline.ts`, `tools/content.test.mjs`, `tests/e2e/cognizant.spec.ts`, `tests/e2e/navigation.spec.ts`, `tests/e2e/projects.spec.ts`, `tests/e2e/inventory.spec.ts`, `tests/e2e/skills.spec.ts`, `docs/ARCHITECTURE.md`, `docs/DESIGN.md`, `docs/ACCEPTANCE.md`, `docs/REFERENCES.md`, `docs/EDIT_CONTENT.md`, `docs/SKILLS_REVIEW.md`.
+
+### 4A A · 22 Dec 2026
+
+Clean master, Node 24.7, Next 16.5.3. Read-only `../Reference/Skillset Page/` contains `Skills-Monitor-2560x1440.png`, `Skills-Laptop-1440x900.png`, `Skills-Mobile-390x844.png`, `Skills-Flow.svg`. SVG markup inspected as text only. No script, external fetch or event handlers. It embeds the shell, two licensed Inter fonts and a 20-second animation. Use live labels, HTML and inline SVG with that timeline, existing fonts and one ruler. Reconcile the starter groups with the illustrated stack and retain unused entries. No missing assets. Physical device measurements unavailable.
+
+31/31 references matched. Previous saved results show 190 browser and 12 content passes. Implement Skills and activate its ruler link, then verify a working preview.
+
+### 4A B · 22 Dec 2026
+
+Implemented editable rows, role labels, animated inline SVG connectors, timeline, local simulated response and static text equivalent. Integrated the existing section registry and visibility scope. The reference adds HTML + CSS, groups PostgreSQL with the backend and places JavaScript before React. Preserved unused MongoDB, Git and VS Code separately.
+
+Typecheck passed. Scoped an initially rejected CSS Modules selector and confirmed http://localhost:3000/#skills returned 200 with /Skills active at all three primary widths. Initial screenshots saved in artifacts/review/4a/initial/. Calibrate against the references, verify motion states, measure the matrix and compare prior sections.
+
+### 4A C · 22 Dec 2026
+
+Corrected vertically wrapped stage labels, phone rejection feedback, connector alignment, phone and tall-screen spacing. Added Skills and data cases and adapted exact active-link counts, tab order and Projects scrolling to the fifth section. Local evidence in `artifacts/review/4a/` includes initial, final, zoom, regression and recheck images and JSON.
+
+15/15 CSS sizes at DPR 1 without horizontal overflow or page errors. Three native 200% zoom checks passed. All 41 study images matched. Projects differences limited to the ruler and a few rounded video corner pixels. Check targeted results, diagnose failures, run all tests with one worker and verify the static export and prior overviews.
+
+### 4A D · 22 Dec 2026
+
+Navigation, Projects and Skills targeted run passed 68/71. The three failures matched Play and Replay by substring. Required exact accessible names, then repeated lint and typecheck and ran the full suite. No removed tests or timeouts changed. Updated design, acceptance, editing, architecture and reference notes. Saved `full.log`, `full-results/.last-run.json`, `overviews.json` and `export.json`. Six of nine previous overview PNGs matched exactly. The other three had ruler-only label changes.
+
+31/31 references, 14/14 content, lint, typecheck, 6/6 build and static route inspection passed. 211/211 Playwright tests passed in 2.3m with one worker. Git diff check clean. Verify the review URLs, geometry and gallery links, finish docs/SKILLS_REVIEW.md, then check Git and wait for owner review.
+
+### 4A E · 22 Dec 2026
+
+[Skills review](docs/SKILLS_REVIEW.md) lists all changes, measurements, regression differences, commands and limitations. [Gallery](artifacts/review/4a/index.html) loaded 36/36 images, all 165 local links resolved. Both the development server and static export returned 200 on all six URLs including http://localhost:3000/#skills. Projects matched all 13 previous geometry records. The unscripted ruler retains the initial Home marker. Chromium only, no physical device sign-off.
+
+31/31 references, 14/14 content, lint, typecheck, 6/6 build, export, 211/211 browser tests with one worker, 15 viewport and three zoom checks passed. Git diff check clean. Await explicit owner visual approval of 4A.
 
 ## Milestone 3B Inventory API full case study
 
@@ -562,3 +598,8 @@ Earlier rows describe the state at that checkpoint. The 0 recheck supersedes the
 | 22 Dec 2026 | 3B C | See 3B files | Static export passed. All 15 views at DPR 1 had zero horizontal overflow. Mobile full scroll is 1180px at 390px width. Native 200% zoom passed at 720×450, 768×365 and 320×640. Evidence in artifacts/review/3b/. | No API source or URLs | Run focused and full verification in D, resolve defects and record comparison results. |
 | 22 Dec 2026 | 3B D | See 3B files | 31/31 references, 12/12 content tests, lint, typecheck, 6/6 static generation, 190/190 Chromium tests with one worker and git diff --check passed. | No API source or URLs | Finish E by checking the local gallery, report and working tree, then await owner review. |
 | 22 Dec 2026 | 3B E | See 3B files | 31/31 references, 12/12 content, lint, typecheck, 6/6 static generation, 190/190 Chromium tests, 26/26 study comparisons, 9/9 primary overview matches and git diff --check passed. | No API source or URLs | Await explicit owner visual approval of 3B. |
+| 22 Dec 2026 | 4A A | See 4A files | 31/31 references matched. Previous saved results show 190 browser and 12 content passes. | Physical devices unverified | Implement Skills and activate its ruler link, then verify a working preview. |
+| 22 Dec 2026 | 4A B | See 4A files | Typecheck passed. Scoped an initially rejected CSS Modules selector and confirmed http://localhost:3000/#skills returned 200 with /Skills active at all three primary widths. Initial screenshots saved in artifacts/review/4a/initial/. | Physical devices unverified | Calibrate against the references, verify motion states, measure the matrix and compare prior sections. |
+| 22 Dec 2026 | 4A C | See 4A files | 15/15 CSS sizes at DPR 1 without horizontal overflow or page errors. Three native 200% zoom checks passed. All 41 study images matched. Projects differences limited to the ruler and a few rounded video corner pixels. | Physical devices unverified | Check targeted results, diagnose failures, run all tests with one worker and verify the static export and prior overviews. |
+| 22 Dec 2026 | 4A D | See 4A files | 31/31 references, 14/14 content, lint, typecheck, 6/6 build and static route inspection passed. 211/211 Playwright tests passed in 2.3m with one worker. Git diff check clean. | Physical devices unverified | Verify the review URLs, geometry and gallery links, finish docs/SKILLS_REVIEW.md, then check Git and wait for owner review. |
+| 22 Dec 2026 | 4A E | See 4A files | 31/31 references, 14/14 content, lint, typecheck, 6/6 build, export, 211/211 browser tests with one worker, 15 viewport and three zoom checks passed. Git diff check clean. | Physical devices unverified | Await explicit owner visual approval of 4A. |

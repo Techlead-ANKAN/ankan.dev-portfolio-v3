@@ -98,3 +98,9 @@ The ruler and the native return action use the route slug to restore `/?project=
 The owner has not supplied a public email address here. Leave it blank until verified. Keep socials and copy available when the address is empty. Never open an empty recipient or claim delivery.
 
 After validating the form locally, build plain text from the configured labels and supplied values. Pass the configured address, subject and text to `draftURL`. Offer “Open email draft” when it returns a URL and “Copy message” as a fallback for long text or a missing email app. Preserve the visitor's text on errors. Do not log, persist or transmit the form contents to analytics. The visitor sends the email from their mail app.
+
+### Skills in 4A
+
+The section registry supplies `#skills` to the existing ruler on the index and all study pages. The client section prerenders the complete list, final example and equivalent narrative. Its own PlaybackScope observes section and document visibility. Only this workflow consumes its elapsed time. The clock stops outside the viewport, in a hidden document or on pause. Reduced motion starts on the static result with optional playback.
+
+`skillTimeline.ts` maps elapsed seconds to a request phase, typed name and UI state. The section combines these with the content signals. An inline SVG curve and its marker share the same cubic coordinates. Narrow layouts use vertical rails. No profile form, API, network write, extra font or video is required. See [Skills review](SKILLS_REVIEW.md).

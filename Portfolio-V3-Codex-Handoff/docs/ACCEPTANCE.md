@@ -50,3 +50,10 @@ git status --short --untracked-files=all
 ```
 
 For release, review indexability, private data exclusion, media rights, link accuracy and rollback steps. Publish only on the owner's request. Smoke-test the actual deployment and record the working revision.
+
+### Skills regression gate
+
+- [ ] Confirm five live ruler destinations, unavailable Contact, direct entry, reload, scrolling, back/forward and project query retention from the index.
+- [ ] Check the 20-second loop. The single letter fails validation. No write or storage signal fires until the corrected name passes validation. The successful response arrives before the React update.
+- [ ] Verify SVG and mobile markers, stage text separation, 44px controls, keyboard and touch, pause across hiding and scrolling, replay, reduced motion and no-script text. Verify concurrent employer previews and independent project playback.
+- [ ] Compare the [4A measurements](SKILLS_REVIEW.md) and screenshots at normal and 200% zoom. On short phones check the last row and form after scrolling above the ruler.

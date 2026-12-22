@@ -32,8 +32,8 @@ test("direct entry, static HTML, reload, metadata and unpublished routes", async
   await expect(page.locator("section h2")).toHaveText(study.sections.map(s => s.title));
   await expect(page.locator("section p")).toHaveText(study.sections.map(s => s.caption ?? s.text));
   await expect(current(page)).toHaveText("/Experience");
-  await expect(page.locator("nav a")).toHaveCount(4);
-  await expect(page.locator("nav [aria-disabled]")).toHaveCount(2);
+  await expect(page.locator("nav a")).toHaveCount(5);
+  await expect(page.locator("nav [aria-disabled]")).toHaveCount(1);
 });
 
 test("keyboard opens the study independently, Back, Forward and native return restore Experience", async ({ page }) => {

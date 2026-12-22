@@ -43,8 +43,8 @@ test("only Inventory is exported with the shared clip, editable notes and projec
   await expect(current(page)).toHaveText("/Projects");
   await expect(current(page)).toHaveAttribute("href", overview);
   await expect(back(page)).toHaveAttribute("href", overview);
-  await expect(page.locator("nav a")).toHaveCount(4);
-  await expect(page.locator("nav [aria-disabled]")).toHaveCount(2);
+  await expect(page.locator("nav a")).toHaveCount(5);
+  await expect(page.locator("nav [aria-disabled]")).toHaveCount(1);
 });
 
 test("keyboard action, reload, Back, Forward and native return restore the selection and focus", async ({ page }) => {

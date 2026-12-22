@@ -173,3 +173,24 @@ test("project study publication keeps routes, overview actions and inherited med
   assert.deepEqual(studyParams([renamed]), [{ slug: renamed.slug }])
   assert.equal(projectOptions([renamed])[0].studyPath, "/projects/another-example/")
 })
+
+test("the illustrated stack has named roles and timed signals for every published row", () => {
+  assert.deepEqual(skills.groups.map(group => group.panel), ["backend", "frontend"])
+  assert.equal(skills.flow.stages.length, 5)
+  for (const name of skills.groups.flatMap(group => group.items)) {
+    const { role, pulses } = skills.signals[name]
+    assert.ok(role.trim() && pulses.length)
+    for (const [start, end] of pulses) assert.ok(0 <= start && start < end && end <= skills.flow.duration)
+  }
+})
+
+test("storage signals only occur on the retry and the UI receives both responses", () => {
+  const [first, rejected, retry, success] = skills.flow.bridge
+  assert.equal(rejected[2], "return")
+  assert.equal(success[2], "return")
+  assert.ok(first[1] < rejected[0] && rejected[1] < retry[0] && retry[1] < success[0])
+  for (const name of ["Python", "SQLAlchemy", "PostgreSQL"]) {
+    assert.ok(skills.signals[name].pulses.every(([start, end]) => retry[1] < start && end < success[0]))
+  }
+  assert.equal(skills.signals.React.pulses.filter(pulse => pulse[2] === "return").length, 2)
+})
