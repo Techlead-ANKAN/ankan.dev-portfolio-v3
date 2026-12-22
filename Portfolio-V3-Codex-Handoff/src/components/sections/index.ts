@@ -3,6 +3,7 @@ import { About } from "./About";
 import { Experience } from "./Experience";
 import { SelectedWork } from "./SelectedWork";
 import { Skills } from "./Skills";
+import { Contact } from "./Contact";
 import { Home } from "./Home";
 
 const components = new Map([
@@ -11,6 +12,7 @@ const components = new Map([
   ["experience", Experience],
   ["projects", SelectedWork],
   ["skills", Skills],
+  ["contact", Contact],
 ]);
 
 export const sections = site.navigation.flatMap(({ id }) => {

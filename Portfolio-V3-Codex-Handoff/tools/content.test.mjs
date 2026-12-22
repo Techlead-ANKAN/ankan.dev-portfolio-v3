@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { contact } from "../src/content/contact.ts"
+import { contact, emailLink } from "../src/content/contact.ts"
 import { skills } from "../src/content/skills.ts"
 import { site } from "../src/content/site.ts"
 import { home } from "../src/content/home.ts"
@@ -193,4 +193,24 @@ test("storage signals only occur on the retry and the UI receives both responses
     assert.ok(skills.signals[name].pulses.every(([start, end]) => retry[1] < start && end < success[0]))
   }
   assert.equal(skills.signals.React.pulses.filter(pulse => pulse[2] === "return").length, 2)
+})
+
+test("public contact links are usable and independent of form field values", () => {
+  assert.ok(contact.email)
+  assert.equal(emailLink(contact.email), "mailto:" + contact.email)
+  assert.deepEqual(publicLinks(contact.socials).map(link => link.label), ["LinkedIn", "GitHub"])
+  for (const value of ["", "invalid", "a@example.com?subject=oops", "a@example.com\nbcc:other"]) {
+    assert.equal(emailLink(value), null)
+  }
+})
+
+test("the contact UI defines required labelled fields and an honest unavailable message", () => {
+  const { fields, unavailable, alternative } = contact.form
+  assert.deepEqual(fields.map(f => [f.kind, f.autoComplete]), [
+    ["text", "name"], ["email", "email"], ["textarea", undefined],
+  ])
+  unique(fields.map(field => field.label))
+  assert.ok(fields.every(field => field.required))
+  assert.match(unavailable, /unavailable/i)
+  assert.ok(alternative.trim())
 })

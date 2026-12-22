@@ -13,6 +13,10 @@ Open **src/content**. One file controls each area. Save the change to preview it
 | Contact copy, email, handles, form labels and fields | `contact.ts` | `contact` |
 | Colors, fonts, gutters and ruler height | `theme.css` | CSS variables |
 
+## Edit Contact
+
+Set `contact.email` to the verified public recipient. The email link opens that address alone. Blank or malformed values disable the email path. Change the cable path, intro, opener, return label, unavailable notice and social links in `contact.ts`. Keep each field ID unique. Edit label, kind, autocomplete and required status in `form.fields`. Check the desktop and phone layouts after edits. Preserve the disabled Send button until separately authorized Web3Forms integration. Keep provider configuration out of the content file.
+
 ## Add a social handle
 
 Insert one object inside `contact.socials` and replace the example URL with your own. No icon import or extra button component is required. Reorder entries by moving the lines.

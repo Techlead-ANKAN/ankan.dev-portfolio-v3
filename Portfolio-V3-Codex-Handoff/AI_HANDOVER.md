@@ -1,6 +1,44 @@
 # AI handover · Portfolio V3
 
-**Milestone 4A · Engineering verified, owner visual review pending.** Await explicit owner visual approval of 4A. Do not start 4B.
+**Milestone 4B · Engineering verified, visual review pending.** Await explicit owner visual approval of 4B. No 4C implementation or Git publication.
+
+## Milestone 4B Contact
+
+### 4B A · 22 Dec 2026
+
+Owner approved 4A, clean master 8da373f. Node 24.7, Next 16.5.3. Reviewed guidance, reference index, content and navigation. Under `../Reference/Contact Page/`, `Contact-Desktop-v2.png` and `Message-Form-Desktop.png` are 2400×1440. `Contact-Mobile.png` and `Message-Form-Mobile.png` are 1170×2532 at 3×. Interpolate laptop. No standalone cable. Package just the approved cable artwork. Public email blank, asked owner. Social destinations supplied. Keep Send disabled, reserve Web3Forms for 4C. Only both tracking files and ignored evidence changed.
+
+31/31 references and 14/14 content passed, 211 cases listed and saved 4A run passed. Existing six-target export inspected, 24 before captures saved. Implement Contact, its local message fields and active ruler, then verify the preview.
+
+### 4B B · 22 Dec 2026
+
+Implemented Contact.tsx, Contact.module.css, section registry, content/contact.ts, SectionRuler.tsx and its CSS. Used the isolated cable and shadow in public/media/contact-cable.webp. Owner confirmed public email. Native disclosure supports the local fields with disabled submission. Direct email and both configured profiles are independent. Mobile All sections reveals the six existing links.
+
+Typecheck and 6/6 build passed. Static /#contact opened at all four initial sizes. In artifacts/review/4b/initial/ the desktop status overlaps the first field and the divider crosses the form. Move the desktop notice and divider into the outer grid, compare refinements and run all viewport checks.
+
+### 4B C · 22 Dec 2026
+
+Contact.module.css moved the desktop notice and divider to independent grid cells. The verified email links directly with no draft fields. New tests/e2e/contact.spec.ts and tools/content.test.mjs cover the fields and fallback. Adjusted navigation, Skills, Cognizant and Inventory tests for six links, added tab stops and the end of Skills. Initial, refined and final images and measurements in artifacts/review/4b/.
+
+32/32 views at 16 sizes showed zero horizontal overflow. 49/49 targeted tests passed. Native 200% direct entry, reload, field focus and final clearance passed for 720×450, 768×365 and 320×640. Run the complete Playwright suite with one worker, verify the static and development URLs and compare saved regressions.
+
+### 4B D1 · 22 Dec 2026
+
+First full attempts stopped after failures. Native lazy loading stalled document-wide image decoding in About at 768×1024 and 412×924. A diagnostic eager decode in the test helped identify inconsistent distant WebP requests on Home. The next attempt caught those in both Cognizant and Experience request checks. Restored About tests, left media assertions intact. Contact.tsx now reserves artwork dimensions in Contact.module.css, mounts the image within 240px of the viewport and includes a no-script fallback. The static Contact test verifies decoding. Logs and traces in full-results/ and complete-results/. Updated docs/ARCHITECTURE, DESIGN, EDIT_CONTENT, STACK, REFERENCES and ACCEPTANCE.
+
+31/31 references, 16/16 content, lint, typecheck and 6/6 build passed. Full one-worker rerun underway. Inspect artifacts/review/4b/regression.log and regression-results/.last-run.json for completion before rerunning. Verify gallery, route checks, review report and Git status.
+
+### 4B D · 22 Dec 2026
+
+The final one-worker run generated `artifacts/review/4b/regression.log` and `regression-results/.last-run.json`. All original 211 cases and 23 new Contact cases passed in 2.9 minutes with no skips or retries. Verified all nine routes on localhost and the export. Repeated the 16-size matrix, zoom and 24 prior-view comparisons on the final build. No differences in pixels or measured prior geometry.
+
+31/31 references, 16/16 content, lint, typecheck, build 6/6, 234/234 Playwright and git diff --check passed. Complete the review report, verify the gallery and confirm the final unstaged file list.
+
+### 4B E · 22 Dec 2026
+
+[Engineering report](docs/CONTACT_REVIEW.md) contains all 22 changed paths, comparison details, limitations and recovery steps. [Gallery](artifacts/review/4b/index.html) verified with 55 images and 107 local links. [Review Contact](http://localhost:3000/#contact) and open Write a message. Public email confirmed, profiles preserved and delivery disabled. Web3Forms is reserved for separate 4C authorization. No live submissions. Physical devices remain unverified.
+
+31/31 references, 16/16 content, lint, typecheck, 6/6 static build, 234/234 Chromium, 24/24 pixel comparisons and three native zoom checks passed. Await explicit owner visual approval of 4B.
 
 ## About photo update ? 22 Dec 2026
 
@@ -142,12 +180,12 @@ Checked 13 normal and three native 200% zoom records. Independently recounted th
 
 ## Recovery
 
-Await explicit owner visual approval of 4A. Check the current Git state and artifacts/review/4a/ before repeating checks. Keep 3A and Wild evidence. Use Node 24, a fresh static build and one Playwright worker on free port 4173. No 4B authorization.
+Await explicit owner visual approval of 4B. Inspect Git and artifacts/review/4b/ before repeating any work. Use Node 24 and one Playwright worker with port 4173 free. Await separate 4C authorization.
 
 ## Inputs to resolve before affected reviews
 
-- Standalone bridge photo and orange cable are absent. Wild By Nature overview includes the tiger. The screenshots are visual guides only. Inter now ships locally through Fontsource with its OFL notice. The Skills SVG embeds Inter with its license, heading, list and ruler. Avoid duplicate UI and keep editable text independent.
+- The owner-selected Kolkata JPEG and isolated cable artwork are integrated. Keep the reference images private. Inter ships locally with the OFL notice.
 - Compare Experience roles, study copy and skill groups with the screenshots before changing factual content. Verify public project links and endpoint examples. Hide missing links. Keep one Inventory URL in both views.
-- Contact and form use 2400×1440 desktop and 3× mobile images. Their mobile ruler has an All sections control. Reconcile that variant with six destinations. The PNGs say “Send message” while the brief specifies “Open email draft” and copy fallback. The recipient is blank. Do not send messages, claim delivery or expose private data.
+- Direct email uses the owner-confirmed public address. The message UI has no transport. After separate 4C authorization, check current Web3Forms documentation for Techlead-ANKAN.com_Contact_Form. See docs/ARCHITECTURE.md for configuration and live-test safeguards.
 
 Keep credentials, tokens and private contact messages out of this log.

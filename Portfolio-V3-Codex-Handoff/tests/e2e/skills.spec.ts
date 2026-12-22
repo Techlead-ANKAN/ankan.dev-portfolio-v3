@@ -44,7 +44,8 @@ test("direct Skills entry, refresh, keyboard ruler, selection, scroll and histor
   await page.mouse.wheel(0, page.viewportSize()!.height);
   await expect(active(page)).toHaveText("/Skills");
   expect(await page.evaluate(() => history.length)).toBe(length);
-  await expect(page.locator("nav [aria-disabled]")).toHaveText("/Contact");
+  await expect(page.locator("nav [aria-disabled]")).toHaveCount(0);
+  await expect(page.locator('nav a[href$="#contact"]')).toHaveText("/Contact");
 });
 
 test("orange signals move with the rejected request, correction, validated write and response", async ({ page }) => {
@@ -216,7 +217,11 @@ for (const [width, height] of sizes) {
       expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
       expect(box.y + box.height).toBeLessThan(bounds.ruler);
     }
-    if (width === 320) await page.keyboard.press("End");
+    if (width === 320) {
+      // Skills now precedes Contact. Reveal the end of Skills above the ruler.
+      await page.locator("#skills").evaluate(n =>
+        window.scrollBy(0, n.getBoundingClientRect().bottom - document.querySelector("nav")!.getBoundingClientRect().top));
+    }
     await expect.poll(() => page.locator("#skills [data-panel=frontend]").evaluate(n => n.getBoundingClientRect().bottom))
       .toBeLessThan(bounds.ruler - 15);
   });

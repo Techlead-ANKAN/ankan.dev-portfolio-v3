@@ -29,7 +29,7 @@ Apply [the design rules](DESIGN.md#responsive-rules) to every milestone, section
 - [ ] Select each project with a keyboard and touch. No stale caption or URL remains. Open the case study directly, then return to the same item.
 - [ ] Verify the same Inventory media URL in both places. Test pause, expansion, Escape, focus return, reduced motion and network failure. Stop inactive project previews.
 - [ ] Confirm that the two Cognizant videos appear in the right views. Test the described threshold at 100,000 and immediately above it against the supplied narrative.
-- [ ] Test the local form with no email address, a valid address, invalid input, long text and a missing email app. Verify the email draft fields and copy fallback. Do not send a real email.
+- [ ] Check the public email recipient and both profile URLs. Verify Write a message, the three labelled fields, required markers, autocomplete, Escape, mobile Back and return focus. Ensure Send stays disabled and Enter or a submission attempt cannot transmit data. Check mobile keyboard clearance and the All sections control. See [4B review](CONTACT_REVIEW.md).
 - [ ] In a temporary copy, add a social handle, one skill, a company, a case study and a project. Change heading text, an accent color and navigation order. Confirm updates without component edits. Check long names, empty lists, hidden records and missing icons.
 - [ ] Build the static site. Confirm all visible case studies open on direct navigation and hidden or absent studies have no exported route. Confirm responsive tabs or lists can grow and no example URLs remain.
 - [ ] Check optional links, metadata, social previews and unknown slugs. Remove placeholders and confirm there are no broken links or runtime errors before release.
@@ -53,7 +53,7 @@ For release, review indexability, private data exclusion, media rights, link acc
 
 ### Skills regression gate
 
-- [ ] Confirm five live ruler destinations, unavailable Contact, direct entry, reload, scrolling, back/forward and project query retention from the index.
+- [ ] Confirm six live ruler destinations including Contact, direct entry, reload, scrolling, back/forward and project query retention from the index.
 - [ ] Check the 20-second loop. The single letter fails validation. No write or storage signal fires until the corrected name passes validation. The successful response arrives before the React update.
 - [ ] Verify SVG and mobile markers, stage text separation, 44px controls, keyboard and touch, pause across hiding and scrolling, replay, reduced motion and no-script text. Verify concurrent employer previews and independent project playback.
 - [ ] Compare the [4A measurements](SKILLS_REVIEW.md) and screenshots at normal and 200% zoom. On short phones check the last row and form after scrolling above the ruler.

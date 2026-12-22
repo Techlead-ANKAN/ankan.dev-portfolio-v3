@@ -3,6 +3,7 @@
 import { projectReturnHref, usePageSearch } from "./usePageSearch";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { contact } from "../content/contact";
 import { site } from "../content/site";
 import styles from "./SectionRuler.module.css";
 
@@ -86,6 +87,22 @@ function useSections(initialIds: string[], fixed?: string) {
   return { ids: fixed ? initialIds : ids, active: fixed ?? active, ruler };
 }
 
+function ContactToggle() {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <button type="button" className={styles.toggle} aria-expanded={expanded} aria-controls="section-links"
+      onClick={() => {
+        setExpanded(true);
+        requestAnimationFrame(() => document.querySelector<HTMLAnchorElement>("#section-links a")?.focus());
+      }}>
+      {contact.allSections}
+      <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M0 0h6v6H0zm10 0h6v6h-6zM0 10h6v6H0zm10 0h6v6h-6z" />
+      </svg>
+    </button>
+  );
+}
+
 export function SectionRuler({ initialIds }: { initialIds: string[] }) {
   const path = usePathname();
   const search = usePageSearch();
@@ -124,7 +141,7 @@ export function SectionRuler({ initialIds }: { initialIds: string[] }) {
     <nav ref={ruler} className={styles.ruler} aria-label={site.labels.sections} data-sticky={ids.length > 1}>
       <div className={styles.track}>
         <Scale />
-        <ul className={styles.items}>
+        <ul id="section-links" className={styles.items}>
           {site.navigation.map(({ id, label }) => (
             <li key={id}>
               {ids.includes(id) ? (
@@ -139,6 +156,7 @@ export function SectionRuler({ initialIds }: { initialIds: string[] }) {
             </li>
           ))}
         </ul>
+        {active === "contact" && <ContactToggle />}
       </div>
     </nav>
   );

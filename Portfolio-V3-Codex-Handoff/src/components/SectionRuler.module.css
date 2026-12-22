@@ -144,3 +144,65 @@
     padding-inline: 0.5em;
   }
 }
+
+.toggle {
+  display: none;
+}
+
+/* The phone Contact artwork uses a compact entry into the same six links. */
+@media (width < 48rem) {
+  .track:has(.toggle[aria-expanded="false"]) {
+    --label-offset: 45px;
+    --stem: 29px;
+    min-inline-size: 0;
+  }
+
+  .track:has(.toggle[aria-expanded="false"]) .items {
+    margin: 0;
+    font-size: clamp(1rem, 4.3vw, 1.125rem);
+  }
+
+  .track:has(.toggle[aria-expanded="false"]) li:not(:has([aria-current])) {
+    display: none;
+  }
+
+  .track:has(.toggle[aria-expanded="false"]) .items li {
+    margin: 0;
+  }
+
+  .track:has(.toggle[aria-expanded="false"]) a {
+    position: static;
+  }
+
+  .track:has(.toggle[aria-expanded="false"]) .marker {
+    right: 3.5%;
+  }
+
+  .toggle[aria-expanded="false"] {
+    display: flex;
+    align-items: center;
+    gap: 0.85em;
+    position: absolute;
+    top: calc(var(--rail-top) + var(--label-offset));
+    translate: 0 -50%;
+    right: 0;
+    min-block-size: 44px;
+    padding: 0 0.4em;
+    background: none;
+    border: 0;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    letter-spacing: -0.03em;
+    cursor: pointer;
+  }
+
+  .toggle svg {
+    inline-size: 1em;
+  }
+}
+
+@media (width < 19rem) {
+  .track:has(.toggle[aria-expanded="false"]) .items, .toggle[aria-expanded="false"] {
+    font-size: min(1rem, 4.8vw);
+  }
+}

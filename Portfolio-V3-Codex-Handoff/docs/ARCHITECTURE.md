@@ -33,9 +33,8 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | `src/components/ProjectPreview.tsx` | Expand the existing figure in place, isolate the background and restore keyboard focus |
 | `src/components/PlaybackScope.tsx` | One visibility boundary for both overview players or the detail figure, including tab suspension |
 | `src/components/StudyMotion.tsx` | Use PreviewPlayer and synchronize the optional narrow HTML diagram to the same video clock |
-| `src/components/LinkList.tsx` | Planned social links. Projects use `ProjectLinks`. |
+| `src/components/sections/Contact.tsx` | Public contact links, native disclosure, keyboard handling and local message fields |
 | `src/components/CaseStudy.tsx` | Render the published role, context, media and editable sections. Use studyMedia for the correct asset |
-| `src/components/MessageForm.tsx` | Render configured fields, local validation, draft handoff and copy fallback |
 | `src/content/` | Supplied public data, types, selectors and CSS tokens |
 | `public/media/` | Selected production assets only |
 | `tests/e2e/` | Browser tests and responsive screenshot checks |
@@ -95,9 +94,11 @@ The ruler and the native return action use the route slug to restore `/?project=
 
 ## Contact behavior
 
-The owner has not supplied a public email address here. Leave it blank until verified. Keep socials and copy available when the address is empty. Never open an empty recipient or claim delivery.
+In [4B](CONTACT_REVIEW.md), `contact.ts` supplies the copy, orange cable path, public recipient, profile URLs and typed field definitions. The existing registry exposes Contact on the homepage and in every study ruler. With Contact active on a phone, All sections exposes the original six destinations. Native anchors and the details disclosure work without hydration. Open focuses the first input. Escape or close restores the opener. Form values live only in the controls.
 
-After validating the form locally, build plain text from the configured labels and supplied values. Pass the configured address, subject and text to `draftURL`. Offer “Open email draft” when it returns a URL and “Copy message” as a fallback for long text or a missing email app. Preserve the visitor's text on errors. Do not log, persist or transmit the form contents to analytics. The visitor sends the email from their mail app.
+The direct email link contains only the owner-approved recipient. The old draft helper remains for its existing utility regression test and has no role in the form. Send is disabled, the form uses dialog semantics, and a submit handler prevents navigation. Only the idle state is rendered. Never log or persist visitor input.
+
+The owner selected Web3Forms and created `Techlead-ANKAN.com_Contact_Form` with localhost for testing. Work requires separate 4C authorization. At that point check current provider documentation before configuring client HTTPS submission. Treat the public form access key as exposed in the built client, keep local configuration out of Git and never request private credentials. Plan validation, supported spam protection, duplicate prevention, pending, success and recoverable error states, email fallback and mocked tests. Require explicit owner approval before any live submission.
 
 ### Skills in 4A
 

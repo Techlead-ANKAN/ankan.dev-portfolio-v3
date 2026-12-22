@@ -19,7 +19,7 @@ The four Skills references are under `Skillset Page/`. The PNGs show the success
 
 The Inventory detail PNGs and `Inventory-API-Flow.mp4` are under `Selected Work Page/Full Case Study Page/`. Both screens use one runtime file at `/media/Inventory-API-Flow.mp4`. Compare the 422 detail frame at 4 seconds and the 201 overview at 17.5 seconds. Check the 390×1180 full composition and scrolling at 390×844. The endpoint appears in the diagram but was not independently verified. See the [3B review](INVENTORY_API_REVIEW.md).
 
-Both Contact surfaces have desktop and mobile references. Interpolate the laptop layout from the existing desktop and mobile screens.
+All four Contact inputs live under `Contact Page/`. The desktop PNGs are 2400×1440 and the phone PNGs are 1170×2532 (390×844 at 3×). Interpolate the laptop using the desktop composition. The standalone cable is absent. The local lossless WebP contains only the cable and shadow region from the desktop design. Keep the original PNGs private. The owner’s 4B instructions supersede the reply promise and the old draft workflow. See [Contact measurements](CONTACT_REVIEW.md).
 
 ## Check the folder
 
