@@ -80,6 +80,7 @@ for (const [width, height] of viewports) {
     const device = height === 700 ? undefined : captureNames.get(width);
     if (device) {
       expect(await page.evaluate(() => [devicePixelRatio, visualViewport?.scale])).toEqual([1, 1]);
+      await expect(page.locator("#splash")).toBeHidden();
       await page.screenshot({ path: `artifacts/review/3a/regression/home-${device}-${width}x${height}.png`, fullPage: false });
     }
   });

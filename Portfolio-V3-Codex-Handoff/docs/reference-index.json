@@ -153,5 +153,20 @@
     "group": "Message form",
     "name": "Message-Form-Mobile.png",
     "bytes": 114485
+  },
+  {
+    "group": "Splash",
+    "name": "Ankan-Splash-Intro.mp4",
+    "bytes": 57928
+  },
+  {
+    "group": "Splash",
+    "name": "Ankan-Splash-Preview.html",
+    "bytes": 13068
+  },
+  {
+    "group": "Splash",
+    "name": "Ankan-Splash-React.zip",
+    "bytes": 8375
   }
 ]

@@ -1,9 +1,10 @@
 # Local design inventory
 
-These are the 31 indexed reference files, including the two additional Wild By Nature videos. The supplied ZIP contains the inventory only. Local copies with different names can be mapped by visual inspection. Ankan’s latest local Contact and Message Form references take priority over any older copies.
+These are the 34 indexed reference files, including the two additional Wild By Nature videos. The Splash ZIP contains the React motion reference. Local copies with different names can be mapped by visual inspection. Ankan’s latest local Contact and Message Form references take priority over any older copies.
 
 | Section | Expected files |
 | --- | --- |
+| Splash | `Splash-Screen/` · `Ankan-Splash-Intro.mp4`, `Ankan-Splash-Preview.html`, `Ankan-Splash-React.zip` |
 | Home | `Home-Monitor.png`<br>`Home-Laptop.png`<br>`Home-Mobile.png` |
 | About | `About-Monitor-2560x1440.png`<br>`About-Laptop-1440x900.png`<br>`About-Mobile-390x844.png` |
 | Experience | `Experience-Monitor-2560x1440.png`<br>`Experience-Laptop-1440x900.png`<br>`Experience-Mobile-390x844.png`<br>`Experience-Cognizant-Motion.mp4`<br>`Experience-Wild-By-Nature-Motion.mp4` |
@@ -33,9 +34,9 @@ node tools/check-references.mjs "../Reference"
 - **CHANGED** means the local file size differs. Compare visually before choosing the latest version.
 - **MULTIPLE** means several files share a name. Select the intended version without overwriting the others.
 - **MISSING** may mean a renamed file or an unextracted archive. Look for equivalents by section. A missing later screen should not block Home.
-- Exit 0 means all 31 names and sizes match. Exit 1 flags items for review. Exit 2 means the folder or a nested path could not be read.
+- Exit 0 means all 34 names and sizes match. Exit 1 flags items for review. Exit 2 means the folder or a nested path could not be read.
 
-For Home and About, also look for standalone artwork such as `Four-layer exploded software stack.png` and `Fogbound Howrah Bridge and River Boat.png`. These optional original assets sit outside the 31-file count. Compare them against the mockups before use.
+For Home and About, also look for standalone artwork such as `Four-layer exploded software stack.png` and `Fogbound Howrah Bridge and River Boat.png`. These optional original assets sit outside the 34-file count. Compare them against the mockups before use.
 
 ## Inspection coverage
 

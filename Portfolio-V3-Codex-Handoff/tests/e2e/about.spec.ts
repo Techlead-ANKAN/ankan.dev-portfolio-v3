@@ -47,6 +47,7 @@ for (const [width, height] of [
     await page.goto("/#about");
     const active = page.locator('nav [aria-current="location"]');
     await expect(active).toHaveText("/About");
+    await expect(page.locator("#splash")).toBeHidden();
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all(Array.from(document.images, image => image.decode()));

@@ -1,6 +1,32 @@
 # AI handover · Portfolio V3
 
-**4C · Engineering verified with mocks on 23 Dec 2026.** 4B approved. Await owner visual, inbox and Reply-To checks. No automated live submissions, publishing or 5A.
+**4D · Engineering verified, owner visual approval pending.** 4C is committed at 986f8d7. Inbox and Reply-To checks remain unconfirmed. No 5A, SEO or deployment authorization.
+
+## Milestone 4D · Cinematic Splash Screen
+
+### A · References and plan
+
+Clean master, 17/17 content, 246 existing browser cases and 31/31 previously indexed files. Read the three Splash-Screen assets as data. The 1920×1080 MP4, HTML and supplied React implementation agree on 1.65s. The existing Inter 700 has identical measured a, n and k advances and ink heights to the preview subset. Use the root layout, its local font and a non-interactive CSS overlay with a pre-paint session gate. No reference script execution or runtime MP4. See artifacts/review/4d for initial frames, hashes and baseline. Next adapt the wordmark timeline and verify the export.
+
+### B · Initial implementation
+
+Added src/components/AnkanSplash.tsx and AnkanSplash.module.css, mounted in src/app/layout.tsx and bound text to src/content/site.ts. Adapted slash, masks, punctuation and transition with CSS using local Inter. A parse-time gate marks the session before playback. Blocked storage, disabled script or reduced motion bypass the layer. Input dismisses it. Indexed three assets in docs/reference-index.json and docs/REFERENCES.md and updated the roadmap. Reference check 34/34, initial build 6/6. Check animation timing against the watchdog, responsive centering and the final fade before C.
+
+### C · Responsive calibration
+
+The first timeout could trim the dissolve while scripts were loading. Aligned the safety timer with the first rendered frame and retained the fallback. Matched the dot's independent spring and compensated for the diagonal ink overhang. The static export rendered all 30 measured sizes without clipping or horizontal spill. Maximum ink offsets were 0.5px horizontal and 1px vertical. All three timeline captures ended at 1.65s and three native 200% zoom views passed. Stored primary stages, zoom and performance samples in artifacts/review/4d. First targeted run 29/30 due to fractional rounding of a computed 300ms end time. Normalize that derived value to nine decimal places and check all 276 cases.
+
+### D · Regression recovery
+
+Added tests/e2e/splash.spec.ts and retained all 246 original cases. Home, About and Experience captures now wait for dismissal. The first partial suite found canceled animation promises and delayed-font shifts. Reserved Inter glyph advances, with zero shifts at all three delayed-font sizes after correction. The next full run in verified-full.log passed 275/276. The CSS visibility step finished without the expected animationend mark on one run. Anchored the 1700ms watchdog to the actual CSS startTime and added an explicit hidden-property check in addition to visual dismissal and exact elapsedTime. Resume with release-build.log, repeat.log and the next single-worker full run. Keep delivery pending.
+
+### D · Verification complete
+
+The final single-worker suite passed 276/276 in 4.3 minutes with no skips. All 246 prior tests remain and 30 cover the splash. The timing test also passed five independent runs. Lint, typecheck, 17/17 content, 34/34 reference checks, 6/6 static build, 30/30 pixel pairs, 30-size splash audit, native zoom, safe-area, delayed-font and no-script checks passed. Nine fresh loads had zero CLS. The first 4D export's nine-pixel monitor form difference did not recur in the final export. Use release-full.log and release-full-results/.last-run.json for recovery.
+
+### E · Engineering handover
+
+[Report and changed paths](docs/SPLASH_REVIEW.md) · [Gallery](artifacts/review/4d/index.html) · [Local review](http://localhost:3000/). Open a fresh independent tab to review the intro once. The local gallery contains 109 unique images and three recordings. 13 modified and four new files, clean whitespace and no staged changes. The production domain https://techlead-ankan.com is recorded for future work only. 5A, 5B, 5C, 6 and 7 remain pending. Stop at owner visual approval of 4D. 4C live receipt and Reply-To still require owner confirmation.
 
 ## Milestone 4C · Web3Forms
 
@@ -204,7 +230,7 @@ Checked 13 normal and three native 200% zoom records. Independently recounted th
 
 ## Recovery
 
-Inspect Git and artifacts/review/4c/ before repeating work. Use Node 24 and one worker with port 4173 free. The configured build can send real messages. Keep automated checks intercepted and wait for owner review.
+Inspect Git, docs/SPLASH_REVIEW.md and artifacts/review/4d/release-full.log before repeating work. Use Node 24 and a single Playwright worker with port 4173 free. Keep automated Web3Forms tests intercepted. Await visual approval before switching milestones.
 
 ## Inputs to resolve before affected reviews
 

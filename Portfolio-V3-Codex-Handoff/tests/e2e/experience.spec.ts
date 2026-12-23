@@ -192,6 +192,7 @@ for (const [width, height] of [
     await page.evaluate(() => document.fonts.ready);
     const target = height === 700 ? undefined : primary.get(width);
     if (target) {
+      await expect(page.locator("#splash")).toBeHidden();
       // Freeze both decoded frames without changing either user's playback intent.
       for (const control of await players(page).all()) await expect(control).toHaveAccessibleName(/Pause/);
       await page.mouse.move(0, 0);

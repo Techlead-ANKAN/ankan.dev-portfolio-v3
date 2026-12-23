@@ -22,6 +22,7 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | Path | Responsibility |
 | --- | --- |
 | `src/app/layout.tsx` | Import theme, site metadata, fonts, skip link and shared ruler |
+| `src/components/AnkanSplash.tsx`, `AnkanSplash.module.css` | Server-rendered decorative wordmark, CSS timeline and tab-session gate |
 | `src/app/page.tsx` | Compose sections in configured order with real IDs |
 | `src/app/projects/[slug]/page.tsx` | Return `studyParams(projects)` from generateStaticParams and render the matching public study |
 | `src/app/experience/[slug]/page.tsx` | Generate experience paths in the same way with `experiences` |
@@ -92,6 +93,12 @@ The selected slug keys the preview. Changing it retires the old player. Expansio
 `ProjectStudy` and the Experience template share `StudyBack` and `StudyNotes`. The detail reuses `ProjectPreview`, `PlaybackScope`, `PreviewPlayer` and `studyMedia`. Each document owns its playback state. The detail controls sit outside the diagram. `ProjectLinks` filters destinations on both screens.
 
 The ruler and the native return action use the route slug to restore `/?project=inventory-api#projects`. Hydrated links preserve unrelated search parameters. Static anchors still target the focusable section without script. See the [3B review](INVENTORY_API_REVIEW.md).
+
+## Cinematic intro
+
+The root layout emits one hidden, inert-to-pointers layer before the skip link. A small first-party inline script enables it before hydration only on eligible first visits. It marks `ankan-splash-v1-played` in sessionStorage immediately so early refreshes and study navigation do not restart it. Blocked storage or JavaScript leaves the page available. Suppress hydration warnings only on the layer whose hidden attribute the script owns. Never hide the server content or lock scrolling.
+
+CSS runs the 1.65-second timeline independently of the application. Dismiss on interaction, history, page exit or motion preference change. CSS hides the layer at timeline end and an independent timer handles missing events or stalled animations. No new requests, dependencies or runtime video. Preserve the inline script when reviewing future hosting policies. A policy that blocks it will skip the intro. See [4D review](SPLASH_REVIEW.md).
 
 ## Contact behavior
 

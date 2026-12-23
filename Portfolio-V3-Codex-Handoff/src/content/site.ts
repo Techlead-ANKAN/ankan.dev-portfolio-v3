@@ -19,5 +19,6 @@ export const site = {
     backProjects: "Back to Projects", backExperience: "Back to Experience",
     next: "Next", previous: "Previous", fallback: "Preview unavailable",
   },
+  splashWord: "ankan",
   motion: { enabled: true, transitionMs: 240, videoLoop: true },
 }

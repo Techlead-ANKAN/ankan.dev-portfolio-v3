@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { site } from "../content/site";
 import { sections } from "../components/sections";
 import { SectionRuler } from "../components/SectionRuler";
+import { AnkanSplash } from "../components/AnkanSplash";
 import "@fontsource-variable/inter";
 import "../content/theme.css";
 import "./globals.css";
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang={site.language}>
       <body>
+        <AnkanSplash />
         <a className={styles.skip} href="#main">{site.labels.skip}</a>
         <main id="main" tabIndex={-1} className={styles.main}>
           {children}

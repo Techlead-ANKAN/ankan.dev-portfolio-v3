@@ -35,6 +35,12 @@ Apply [the design rules](DESIGN.md#responsive-rules) to every milestone, section
 - [ ] Build the static site. Confirm all visible case studies open on direct navigation and hidden or absent studies have no exported route. Confirm responsive tabs or lists can grow and no example URLs remain.
 - [ ] Check optional links, metadata, social previews and unknown slugs. Remove placeholders and confirm there are no broken links or runtime errors before release.
 
+## Splash regression gate
+
+- [ ] Check a new tab, reload before completion, another tab, direct section hashes, retained projects, all study URLs and back/forward. Verify the first route survives the transition and the same tab never replays it.
+- [ ] Check no script, blocked storage, reduced motion at entry and mid-animation, immediate keyboard and touch access, and a deliberately stalled animation.
+- [ ] Verify 1650ms normal playback, clearance inside safe insets, dynamic height, landscape, native zoom, delayed fonts and zero shifts. Compare previous views with the intro dismissed. See [4D evidence](SPLASH_REVIEW.md).
+
 ## Verification commands
 
 For the proposed npm setup run each configured command from the project root. Record pass, failure or skipped with reason. A missing test suite is an outstanding task.

@@ -1,0 +1,139 @@
+.layer {
+  display: none;
+}
+
+/* Keep the paper edge to edge and center the mark inside the safe rectangle. */
+@media (prefers-reduced-motion: no-preference) {
+  .layer:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    height: 100vh;
+    height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    container-type: size;
+    --out: cubic-bezier(0.333333, 1, 0.666667, 1);
+    --smooth: cubic-bezier(0.333333, 0, 0.666667, 1);
+    animation: dismiss 1650ms step-end forwards;
+  }
+}
+
+.layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f5f5f2;
+  animation: dissolve 380ms 1270ms var(--smooth) both;
+}
+
+.mark {
+  position: relative;
+  display: flex;
+  /* Include the rotated stroke's 0.016em overhang in the centered box. */
+  padding-left: 0.401em;
+  height: 1em;
+  font-family: var(--font-body);
+  font-size: min(180px, max(48px, 9.2cqw), 25cqh, 24cqw);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #181a1a;
+  --orange: #f45e27;
+  animation: depart 380ms 1270ms var(--smooth) both;
+}
+
+/* Grow the slash from its lower tip while sliding by 32% of the wordmark. */
+.slash {
+  position: absolute;
+  inset: 0;
+  animation: slide 300ms 130ms var(--out) both;
+}
+
+.slash::before {
+  content: "";
+  position: absolute;
+  top: 0.09em;
+  left: 0.145em;
+  width: 0.082em;
+  height: 0.82em;
+  background: var(--orange);
+  animation: stroke 275ms 25ms var(--out) both;
+}
+
+.mask {
+  position: relative;
+  top: 0.02em;
+  clip-path: inset(-0.08em -0.055em 0.09em -0.1em);
+}
+
+.mask + .mask {
+  margin-left: -0.065em;
+}
+
+.mask > span {
+  display: block;
+  position: relative;
+  top: -0.034em;
+  animation: rise 370ms var(--out) both, appear 190ms var(--out) both;
+}
+
+.dot {
+  margin: 0.716em 0 0 0.055em;
+  width: 0.134em;
+  height: 0.134em;
+  border-radius: 50%;
+  background: var(--orange);
+  animation: land 260ms 840ms var(--out) both, bounce 260ms 840ms linear both,
+    appear 110ms 840ms var(--out) both;
+}
+
+@keyframes slide {
+  from { transform: translateX(32%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes stroke {
+  from { transform: rotate(0.25rad) translateY(50%) scaleY(0); }
+  to { transform: rotate(0.37rad) translateY(0) scaleY(1); }
+}
+
+@keyframes rise {
+  from { transform: translate(0.11em, 0.44em); }
+  to { transform: translate(0, 0); }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes land {
+  from { transform: translate(0.11em, -0.2em) scale(0); }
+  to { transform: translate(0, 0) scale(1); }
+}
+
+/* Sample the reference's 8% sine overshoot independently of the cubic landing. */
+@keyframes bounce {
+  0%, 100% { scale: 1; }
+  25%, 75% { scale: 1.05657; }
+  50% { scale: 1.08; }
+}
+
+@keyframes dissolve {
+  to { opacity: 0; }
+}
+
+@keyframes depart {
+  to {
+    opacity: 0;
+    transform: scale(0.955) translateY(-0.065em);
+  }
+}
+
+@keyframes dismiss {
+  to { visibility: hidden; }
+}

@@ -13,6 +13,10 @@ Open **src/content**. One file controls each area. Save the change to preview it
 | Contact copy, email, handles, form labels and fields | `contact.ts` | `contact` |
 | Colors, fonts, gutters and ruler height | `theme.css` | CSS variables |
 
+## Edit the splash
+
+`site.splashWord` holds the five letters between the drawn slash and dot. `site.motion.enabled` gates the intro. The approved masks, start offsets and pulse timing assume five letters. If the lettering or font changes, remeasure advances in AnkanSplash.tsx and check cold font loading, centering, mask clearance and the 1.65-second timeline. See [4D review](SPLASH_REVIEW.md).
+
 ## Edit Contact
 
 Set `contact.email` to the verified public recipient. The email link opens that address alone. Blank or malformed values disable the email path. Change the cable path, intro, opener, return label, unavailable notice and social links in `contact.ts`. Keep field IDs name, email and message aligned with the provider. Edit labels, limits, missing-field text, privacy notice and feedback under `contact.form`. Keep subject and sender fixed for all visitors. Direct email edits do not change the Web3Forms dashboard recipient.
