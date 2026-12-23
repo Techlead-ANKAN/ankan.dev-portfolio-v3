@@ -2,7 +2,9 @@ export type Social = { label: string; url: string; icon?: string }
 
 export type MessageState = "idle" | "pending" | "success" | "error"
 export type ContactField = {
-  id: string
+  id: "name" | "email" | "message"
+  maxLength: number
+  missing: string
   label: string
   kind: "text" | "email" | "textarea"
   autoComplete?: string
@@ -33,12 +35,27 @@ export const contact = {
     back: "Back to Contact",
     title: "Write a message.",
     fields: [
-      { id: "name", label: "Your name", kind: "text", autoComplete: "name", required: true },
-      { id: "email", label: "Email address", kind: "email", autoComplete: "email", required: true },
-      { id: "message", label: "Message", kind: "textarea", required: true },
+      { id: "name", maxLength: 100, missing: "Enter your name.", label: "Your name", kind: "text", autoComplete: "name", required: true },
+      { id: "email", maxLength: 254, missing: "Enter your email address.", label: "Email address", kind: "email", autoComplete: "email", required: true },
+      { id: "message", maxLength: 5000, missing: "Write a message.", label: "Message", kind: "textarea", required: true },
     ] satisfies ContactField[],
     subject: "Portfolio enquiry",
+    sender: "Ankan Maity Portfolio",
+    hint: "I’ll reply to the email you enter.",
+    privacy: "Web3Forms processes your name, email and message.",
+    invalidEmail: "Enter a valid email address.",
+    tooLong: (limit: number) => `Use at most ${limit} characters.`,
+    feedback: {
+      pending: "Sending…",
+      success: "Web3Forms accepted your message. Thank you!",
+      rejected: "Your message wasn’t accepted. Please try again or email me.",
+      limited: "Too many requests. Please try later or email me.",
+      offline: "You’re offline. Reconnect before sending.",
+      uncertain: "Couldn’t confirm sending. Retrying may send a duplicate.",
+      timeout: "Confirmation timed out. Retrying may send a duplicate.",
+    },
     action: "Send message",
+    noScript: "Sending requires JavaScript.",
     unavailable: "Sending is currently unavailable.",
     alternative: "Email me instead",
     required: "Required",

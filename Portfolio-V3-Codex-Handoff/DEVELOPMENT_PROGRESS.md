@@ -1,6 +1,30 @@
 # Development progress · Portfolio V3
 
-**Milestone 4B · Engineering verified, visual review pending.** Await explicit owner visual approval of 4B. No 4C implementation or Git publication.
+**4C · Engineering verified with mocks on 23 Dec 2026.** 4B approved. Await owner visual, inbox and Reply-To checks. No automated live submissions, publishing or 5A.
+
+## Milestone 4C · Web3Forms
+
+### A · Baseline and provider contract
+
+Owner approved 4B at fc81726 and authorized integration with mocked tests only. Clean master, Node 24.7.0, Next 16.5.3. Reviewed brief, repository guidance, responsive rules, Contact implementation and both message references. Baseline 31/31 assets, 16/16 content checks, 234 browser tests listed and previous 234 passes saved. Web3Forms documents HTTPS POST, email as Reply-To, subject, from_name, botcheck and optional free hCaptcha. Defer CAPTCHA pending owner review. Only tracking files and ignored artifacts/review/4c at A. Next configure the public build value and typed submission helper.
+
+### B · Configuration and transport
+
+Added blank .env.example, owner-supplied value in ignored .env.local (checked with git check-ignore and status), src/components/sections/submitMessage.ts and copy/limits in src/content/contact.ts. Explicit JSON allowlist, 15s abort, strict acceptance, no retry. Build and browser verification pending. Next wire accessible states and verify missing configuration.
+
+### C · UI and fallback
+
+Contact.tsx and Contact.module.css keep the disclosure and email path. Added native required/maxlength constraints, inline errors, visible processing notice, live status, botcheck, read-only pending draft and request guard. A process-only blank key override produced 6/6 targets. Ignored unconfigured.cjs verified the hydrated disabled state, email link and zero requests on 390 and 1440. Next rebuild with local configuration, mock all provider cases and inspect views.
+
+### D · Mock and responsive verification
+
+Updated tests/e2e/contact.spec.ts and tools/content.test.mjs. Added tests/e2e/message.spec.ts. Initial targeted run 34/35. Disabling focused Send lost Escape after timeout. Moved focus to the live status before disabling and asserted focus. Rebuilt and passed all 12 submission tests. At 390×844 recovered the 21px extra idle scroll by adjusting the first gap and bottom padding. final/matrix.json records 96 checks across all 16 sizes with zero overflow and >12px final clearance. Full one-worker regression in progress. Resume by inspecting full.log, comparisons and zoom in artifacts/review/4c before E.
+
+### E · Final verification and recovery
+
+[Engineering report](docs/MESSAGE_FORM_REVIEW.md) lists all 16 Git-visible paths, setup, build steps, limitations and the owner-only live check. [Contact](http://localhost:3000/#contact) and the three study pages returned 200. [Local gallery](artifacts/review/4c/index.html) contains 101 decoded images. Direct browser captures replaced six blank zoom frames and were visually checked. Chromium native 200% passed three sizes. All 24 prior page captures and three Contact overviews matched with corresponding motion preferences.
+
+References 31/31, content 17/17, lint and typecheck passed. Build 6/6, including all three static studies. Full one-worker suite 246/246 in 3.6 minutes. The saved full.log and full-results/.last-run.json confirm completion despite interruption. Whitespace clean, 12 modified and four new files, nothing staged. No live requests. Dashboard, receipt, Reply-To and physical devices unverified. Resume at owner review using the report and existing evidence. Keep the configured build and private local files intact.
 
 ## Milestone 4B Contact
 
@@ -64,8 +88,8 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | Wild By Nature · Experience study | Engineering verified | A–C below | Manual visual review | See B and C | 31/31 references, 11/11 content, lint, typecheck, export, 166/166 Chromium tests and whitespace passed | Chromium only. No separate Wild layout PNG | Review the study. Leave 3B pending. |
 | 3B · Inventory API case study | Approved at a712f4c | Through E below | Preserve approved behavior. | See 3B files | 31/31 references, 12/12 content, lint, typecheck, 6/6 static generation, 190/190 Chromium tests, 26/26 study comparisons, 9/9 primary overview matches and git diff --check passed. | No API source or public links | Preserve approved behavior. |
 | 4A · Skills in Practice | Approved at 8da373f | Through E below | Preserve Skills and prior sections. | See 4A files | 31/31 references, 14/14 content, lint, typecheck, 6/6 build, export, 211/211 browser tests with one worker, 15 viewport and three zoom checks passed. Git diff check clean. | Physical devices unverified | Preserve Skills and prior sections. |
-| 4B · Contact | Engineering verified, visual review pending | Through E below | Await explicit owner visual approval of 4B. | See checkpoints | 31/31 references, 16/16 content, lint, typecheck, 6/6 static build, 234/234 Chromium, 24/24 pixel comparisons and three native zoom checks passed. | Delivery disabled | Await explicit owner visual approval of 4B. |
-| 4C · Message form | Pending | None | Web3Forms submission, validation and recovery | None | Not run | Separate authorization required | After 4B approval and authorization, check provider documentation. |
+| 4B · Contact | Approved at fc81726 | Through E below | Preserve approved layout. | See checkpoints | 31/31 references, 16/16 content, lint, typecheck, 6/6 static build, 234/234 Chromium, 24/24 pixel comparisons and three native zoom checks passed. | Delivery disabled | Preserve approved layout. |
+| 4C · Message form | Engineering verified with mocks | A–E above | Owner visual, receipt and Reply-To checks | See [report](docs/MESSAGE_FORM_REVIEW.md) | 31/31 references, 17/17 content, lint, types, 6/6 build, 246/246 browser, 96 responsive and three zoom checks, whitespace clean | Live delivery pending | Owner review only. Preserve local evidence. |
 | 5A · Modular content verification | Pending | None | Test additions, ordering, theme, empty lists, hidden routes and static rebuild | None | Not run | Starter tests do not exercise rendered output | In a temporary copy add a social, skill, company, study and project per ACCEPTANCE.md. |
 | 5B · Responsive refinement | Pending | None | Target captures, intermediate widths, zoom, keyboard, safe areas and long pages | None | Not run | Contact interpolation, long-page overflow | Capture at 390×844, 1440×900 and 2560×1440 at 100% and scale 1, then check 320, 768 and 1024 widths. |
 | 6 · Complete QA and optimization | Pending | None | Lint, types, content, browser, static build, routes, motion, accessibility and performance | None | Not run | Requires implemented app and verified content | Run the acceptance suite and serve the export locally for direct-link and failure checks. |
@@ -580,7 +604,7 @@ Read MP4 track metadata and decoded frames locally at 2, 5, 7, 11, 14 and 19 sec
 - **2B–2C** · Both videos are verified for their respective desktop views. Resolve mobile presentation as described above. No standalone Wild By Nature tiger preview or verified destination. The architecture calls for company selection while PNGs show both rows. Preserve both visible rows when resolving interaction. Confirm roles and dates. PNGs show Pega Constellation Intern and Full Stack Developer, while `experience.ts` says System Architect Intern and Web Developer. Study heading and sections also differ, including Case data. Preserve the ≤100,000 adjuster and >100,000 manager rule with sample data.
 - **3A–3B** · Inventory source, demo and documentation URLs are blank. Task Management API and NexChat lack previews, destinations and studies. Hide unavailable links and prevent stale media. Verify `POST /products`, examples and study copy before publication. Return to `/?project=inventory-api#projects`.
 - **4A** · `skills.ts` has four groups including Databases and Tools. The reference uses two lists with per-technology roles and HTML + CSS. Reconcile editable data, roles, order and subtitle before visual sign-off. Keep lists independent of SVG text.
-- **4B–4C** · Contact input gaps resolved in 4B. Use the owner-confirmed email and configured profiles. Web3Forms supersedes draft submission. Await separate 4C authorization.
+- **4B–4C** · Contact uses Web3Forms and the confirmed public email fallback. Keep all automated checks mocked. Owner delivery check pending.
 - **Across sections** · The supplied data is starter copy. Some visible labels and captions lack fields, including the Contact opener, mobile back label and Inventory endpoint. Keep additions code-editable. Confirm factual changes with the owner. Do not invent links, jobs or substitute media.
 
 ## Session log

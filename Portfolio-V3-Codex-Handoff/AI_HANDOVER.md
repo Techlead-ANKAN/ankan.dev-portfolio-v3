@@ -1,6 +1,30 @@
 # AI handover · Portfolio V3
 
-**Milestone 4B · Engineering verified, visual review pending.** Await explicit owner visual approval of 4B. No 4C implementation or Git publication.
+**4C · Engineering verified with mocks on 23 Dec 2026.** 4B approved. Await owner visual, inbox and Reply-To checks. No automated live submissions, publishing or 5A.
+
+## Milestone 4C · Web3Forms
+
+### A · Baseline and provider contract
+
+Owner approved 4B at fc81726 and authorized integration with mocked tests only. Clean master, Node 24.7.0, Next 16.5.3. Reviewed brief, repository guidance, responsive rules, Contact implementation and both message references. Baseline 31/31 assets, 16/16 content checks, 234 browser tests listed and previous 234 passes saved. Web3Forms documents HTTPS POST, email as Reply-To, subject, from_name, botcheck and optional free hCaptcha. Defer CAPTCHA pending owner review. Only tracking files and ignored artifacts/review/4c at A. Next configure the public build value and typed submission helper.
+
+### B · Configuration and transport
+
+Added blank .env.example, owner-supplied value in ignored .env.local (checked with git check-ignore and status), src/components/sections/submitMessage.ts and copy/limits in src/content/contact.ts. Explicit JSON allowlist, 15s abort, strict acceptance, no retry. Build and browser verification pending. Next wire accessible states and verify missing configuration.
+
+### C · UI and fallback
+
+Contact.tsx and Contact.module.css keep the disclosure and email path. Added native required/maxlength constraints, inline errors, visible processing notice, live status, botcheck, read-only pending draft and request guard. A process-only blank key override produced 6/6 targets. Ignored unconfigured.cjs verified the hydrated disabled state, email link and zero requests on 390 and 1440. Next rebuild with local configuration, mock all provider cases and inspect views.
+
+### D · Mock and responsive verification
+
+Updated tests/e2e/contact.spec.ts and tools/content.test.mjs. Added tests/e2e/message.spec.ts. Initial targeted run 34/35. Disabling focused Send lost Escape after timeout. Moved focus to the live status before disabling and asserted focus. Rebuilt and passed all 12 submission tests. At 390×844 recovered the 21px extra idle scroll by adjusting the first gap and bottom padding. final/matrix.json records 96 checks across all 16 sizes with zero overflow and >12px final clearance. Full one-worker regression in progress. Resume by inspecting full.log, comparisons and zoom in artifacts/review/4c before E.
+
+### E · Final verification and recovery
+
+[Engineering report](docs/MESSAGE_FORM_REVIEW.md) lists all 16 Git-visible paths, setup, build steps, limitations and the owner-only live check. [Contact](http://localhost:3000/#contact) and the three study pages returned 200. [Local gallery](artifacts/review/4c/index.html) contains 101 decoded images. Direct browser captures replaced six blank zoom frames and were visually checked. Chromium native 200% passed three sizes. All 24 prior page captures and three Contact overviews matched with corresponding motion preferences.
+
+References 31/31, content 17/17, lint and typecheck passed. Build 6/6, including all three static studies. Full one-worker suite 246/246 in 3.6 minutes. The saved full.log and full-results/.last-run.json confirm completion despite interruption. Whitespace clean, 12 modified and four new files, nothing staged. No live requests. Dashboard, receipt, Reply-To and physical devices unverified. Resume at owner review using the report and existing evidence. Keep the configured build and private local files intact.
 
 ## Milestone 4B Contact
 
@@ -180,12 +204,12 @@ Checked 13 normal and three native 200% zoom records. Independently recounted th
 
 ## Recovery
 
-Await explicit owner visual approval of 4B. Inspect Git and artifacts/review/4b/ before repeating any work. Use Node 24 and one Playwright worker with port 4173 free. Await separate 4C authorization.
+Inspect Git and artifacts/review/4c/ before repeating work. Use Node 24 and one worker with port 4173 free. The configured build can send real messages. Keep automated checks intercepted and wait for owner review.
 
 ## Inputs to resolve before affected reviews
 
 - The owner-selected Kolkata JPEG and isolated cable artwork are integrated. Keep the reference images private. Inter ships locally with the OFL notice.
 - Compare Experience roles, study copy and skill groups with the screenshots before changing factual content. Verify public project links and endpoint examples. Hide missing links. Keep one Inventory URL in both views.
-- Direct email uses the owner-confirmed public address. The message UI has no transport. After separate 4C authorization, check current Web3Forms documentation for Techlead-ANKAN.com_Contact_Form. See docs/ARCHITECTURE.md for configuration and live-test safeguards.
+- Direct email uses the confirmed public address. Web3Forms routes through the dashboard. See docs/MESSAGE_FORM_REVIEW.md for configuration and delivery checks.
 
 Keep credentials, tokens and private contact messages out of this log.

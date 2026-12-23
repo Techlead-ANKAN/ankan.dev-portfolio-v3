@@ -8,7 +8,7 @@ Use **Next.js App Router, React and TypeScript with static export** for a fresh 
 | Content | Typed modules in `src/content/` | Edit plain lists and objects in VS Code. Git history tracks changes. |
 | Design | CSS modules and the supplied `theme.css` | Keep spacing, typography and colors easy to change. |
 | Interaction | Native video, SVG, CSS transitions and React state | Handle switching projects, expanding media and moving the ruler. |
-| Contact | Native local form UI, direct email and HTTPS profiles | Delivery disabled in 4B. Web3Forms selected for separately authorized 4C. |
+| Contact | Web3Forms client POST, direct email and HTTPS profiles | Static hosting with a public build identifier and email fallback. See [4C review](MESSAGE_FORM_REVIEW.md). |
 | Checks | Node.js 24, ESLint, TypeScript, Playwright | Verify content and responsive behavior. |
 | Hosting | Any compatible static host, for example Vercel | Deploy the generated `out/` directory. Rebuild when content changes. |
 

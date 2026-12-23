@@ -13,7 +13,7 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | `/#experience` | Render visible roles together. Experience owns section and document visibility. Each player owns independent playback. Use the same hasPublicStudy predicate for links and static parameters. Keep the approved inactive arrow decorative for drafts. |
 | `/#projects` | Default to the configured project or first visible one. Restore `/?project=inventory-api#projects` on return. Read query state in the browser after hydration. |
 | `/#skills` | Render every group and item from skills data independently of the illustrative flow SVG. |
-| `/#contact` | Social and email links, plus the local message composer |
+| `/#contact` | Social and email links, plus the Web3Forms message composer |
 | `/experience/[slug]/` | Static case study with an Experience marker and native return to /#experience |
 | `/projects/[slug]/` | Static project study. In 3B only `/projects/inventory-api/` is public. |
 
@@ -33,7 +33,8 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | `src/components/ProjectPreview.tsx` | Expand the existing figure in place, isolate the background and restore keyboard focus |
 | `src/components/PlaybackScope.tsx` | One visibility boundary for both overview players or the detail figure, including tab suspension |
 | `src/components/StudyMotion.tsx` | Use PreviewPlayer and synchronize the optional narrow HTML diagram to the same video clock |
-| `src/components/sections/Contact.tsx` | Public contact links, native disclosure, keyboard handling and local message fields |
+| `src/components/sections/Contact.tsx` | Public contact links, native disclosure, keyboard handling and validation and submission state |
+| `src/components/sections/submitMessage.ts` | Typed Web3Forms POST, cancellation and response classification |
 | `src/components/CaseStudy.tsx` | Render the published role, context, media and editable sections. Use studyMedia for the correct asset |
 | `src/content/` | Supplied public data, types, selectors and CSS tokens |
 | `public/media/` | Selected production assets only |
@@ -96,9 +97,9 @@ The ruler and the native return action use the route slug to restore `/?project=
 
 In [4B](CONTACT_REVIEW.md), `contact.ts` supplies the copy, orange cable path, public recipient, profile URLs and typed field definitions. The existing registry exposes Contact on the homepage and in every study ruler. With Contact active on a phone, All sections exposes the original six destinations. Native anchors and the details disclosure work without hydration. Open focuses the first input. Escape or close restores the opener. Form values live only in the controls.
 
-The direct email link contains only the owner-approved recipient. The old draft helper remains for its existing utility regression test and has no role in the form. Send is disabled, the form uses dialog semantics, and a submit handler prevents navigation. Only the idle state is rendered. Never log or persist visitor input.
+The direct email link contains only the approved address. The legacy draft utility has no role in submission. Native dialog semantics and a disabled button keep the static form inert. Hydration enables sending only when the public build value is present. Required fields retain native constraints and show inline errors. An explicit submit locks the draft until the single request settles. Never log or persist visitor input.
 
-The owner selected Web3Forms and created `Techlead-ANKAN.com_Contact_Form` with localhost for testing. Work requires separate 4C authorization. At that point check current provider documentation before configuring client HTTPS submission. Treat the public form access key as exposed in the built client, keep local configuration out of Git and never request private credentials. Plan validation, supported spam protection, duplicate prevention, pending, success and recoverable error states, email fallback and mocked tests. Require explicit owner approval before any live submission.
+The browser sends an allowlisted HTTPS POST to Web3Forms for `Techlead-ANKAN.com_Contact_Form`. The dashboard determines the recipient. The form access key ships in the static bundle. Use no private credentials. Only HTTP success plus a literal success flag resets the draft. A 15-second abort and other uncertain outcomes leave retry to the visitor. The hidden botcheck blocks filled traps locally. See [4C configuration, checks and owner test](MESSAGE_FORM_REVIEW.md).
 
 ### Skills in 4A
 

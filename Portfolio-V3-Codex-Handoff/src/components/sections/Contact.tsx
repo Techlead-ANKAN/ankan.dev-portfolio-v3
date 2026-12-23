@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { contact, emailLink, type MessageState } from "../../content/contact";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { contact, emailLink, type ContactField, type MessageState } from "../../content/contact";
 import { publicLinks } from "../../content/selectors";
+import { accessKey, submitMessage, type Result } from "./submitMessage";
 import styles from "./Contact.module.css";
 
 const { form } = contact;
@@ -44,28 +45,126 @@ function Arrow() {
   );
 }
 
-function MessageFields({ state }: { state: MessageState }) {
+// Keep the static, pre-hydration form inert even in a configured build.
+const subscribe = () => () => {};
+type Errors = Partial<Record<ContactField["id"], string>>;
+
+function MessageFields({ available, hint }: { available: boolean; hint: string }) {
+  const [errors, setErrors] = useState<Errors>({});
+  const [result, setResult] = useState<Result | "pending" | null>(null);
+  const request = useRef<AbortController | null>(null);
+  const status = useRef<HTMLDivElement>(null);
+  const pending = result === "pending";
+  const state: MessageState = !result ? "idle" : pending ? "pending" : result === "success" ? "success" : "error";
+
+  useEffect(() => () => {
+    request.current?.abort();
+    request.current = null;
+  }, []);
+
+  useEffect(() => {
+    const node = status.current;
+    // Don't pull someone back to Contact if they left while waiting.
+    if (!result || pending || !node?.closest("details[open]")) return;
+    const panel = node.closest("form")!.getBoundingClientRect();
+    if (panel.top < window.innerHeight && panel.bottom > 0) {
+      node.scrollIntoView({ block: "nearest" });
+    }
+  }, [result, pending]);
+
+  async function send(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!available || request.current) return;
+
+    const element = event.currentTarget;
+    const draft = { name: "", email: "", message: "" };
+    const invalid: Errors = {};
+    let first: HTMLElement | undefined;
+    for (const field of form.fields) {
+      const input = element.elements.namedItem(field.id) as HTMLInputElement | HTMLTextAreaElement;
+      const value = input.value.trim();
+      draft[field.id] = value;
+      if (field.required && !value) invalid[field.id] = field.missing;
+      else if (value.length > field.maxLength) invalid[field.id] = form.tooLong(field.maxLength);
+      else if (input.validity.typeMismatch) invalid[field.id] = form.invalidEmail;
+      if (invalid[field.id]) first ??= input;
+    }
+    setErrors(invalid);
+    if (first) {
+      setResult(null);
+      first.focus();
+      return;
+    }
+    if (new FormData(element).has("botcheck")) {
+      setResult("rejected");
+      return;
+    }
+
+    const controller = new AbortController();
+    request.current = controller;
+    // Disabling a focused submit button otherwise drops focus onto the document.
+    if (document.activeElement === element.querySelector("button")) {
+      status.current?.focus({ preventScroll: true });
+    }
+    setResult("pending");
+    const outcome = await submitMessage(draft, controller);
+    if (request.current !== controller) return;
+    request.current = null;
+    if (outcome === "success") element.reset();
+    setResult(outcome);
+  }
+
   return (
     <form className={styles.form} aria-labelledby="message-heading" aria-describedby="message-status"
-      method="dialog" data-state={state} onSubmit={event => event.preventDefault()}>
+      method="dialog" noValidate data-state={state} onSubmit={send}>
       <h3 id="message-heading"><Title text={form.title} /></h3>
       <p id="message-status">
-        {form.unavailable} {email && <a href={email}>{form.alternative}</a>}
+        {hint} {email && <a href={email}>{form.alternative}</a>}
       </p>
-      {form.fields.map(field => (
-        <label key={field.id}>
-          {field.label}{field.required && <span aria-hidden="true" title={form.required}> *</span>}
-          {field.kind === "textarea"
-            ? <textarea required={field.required} rows={4} />
-            : <input type={field.kind} autoComplete={field.autoComplete} required={field.required} />}
-        </label>
-      ))}
-      <button className={styles.action} type="submit" disabled>{form.action}<Arrow /></button>
+      {form.fields.map(field => {
+        const error = errors[field.id];
+        const props = {
+          name: field.id,
+          id: "message-" + field.id,
+          required: field.required,
+          maxLength: field.maxLength,
+          readOnly: pending,
+          "aria-invalid": !!error,
+          "aria-describedby": error ? field.id + "-error" : undefined,
+          onInput: () => {
+            if (error) setErrors(current => ({ ...current, [field.id]: undefined }));
+            if (!pending) setResult(null);
+          },
+        };
+        return (
+          <div key={field.id}>
+            <label htmlFor={props.id}>
+              {field.label}{field.required && <span aria-hidden="true" title={form.required}> *</span>}
+            </label>
+            {field.kind === "textarea"
+              ? <textarea {...props} rows={4} />
+              : <input {...props} type={field.kind} autoComplete={field.autoComplete} />}
+            {error && <span className={styles.error} id={field.id + "-error"} role="alert">{error}</span>}
+          </div>
+        );
+      })}
+      <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
+      {available && <div className={styles.privacy} id="message-privacy">{form.privacy}</div>}
+      <div ref={status} tabIndex={-1} role="status" aria-atomic="true" className={styles.feedback}>
+        {result && form.feedback[result]}
+      </div>
+      <button className={styles.action} type="submit" disabled={!available || pending}
+        aria-busy={pending} aria-describedby={available ? "message-privacy" : "message-status"}>
+        {pending ? form.feedback.pending : form.action}<Arrow />
+      </button>
     </form>
   );
 }
 
 export function Contact() {
+  const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
+  const available = hydrated && !!accessKey;
+  const hint = !hydrated ? form.noScript : available ? form.hint : form.unavailable;
   const section = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDetailsElement>(null);
 
@@ -115,9 +214,9 @@ export function Contact() {
               </svg>
             </span>
           </summary>
-          <MessageFields state="idle" />
+          <MessageFields available={available} hint={hint} />
         </details>
-        <p className={styles.notice} aria-hidden="true">{form.unavailable}</p>
+        <p className={styles.notice} aria-hidden="true">{hint}</p>
         <ul className={styles.links}>
           <li>{email ? <a href={email}>{contact.emailLabel}<Arrow /></a> : <span>{contact.emailPending}</span>}</li>
           {publicLinks(contact.socials).map(({ label, url }) => (

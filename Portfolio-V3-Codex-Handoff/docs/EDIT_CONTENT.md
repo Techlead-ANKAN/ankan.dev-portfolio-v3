@@ -15,7 +15,9 @@ Open **src/content**. One file controls each area. Save the change to preview it
 
 ## Edit Contact
 
-Set `contact.email` to the verified public recipient. The email link opens that address alone. Blank or malformed values disable the email path. Change the cable path, intro, opener, return label, unavailable notice and social links in `contact.ts`. Keep each field ID unique. Edit label, kind, autocomplete and required status in `form.fields`. Check the desktop and phone layouts after edits. Preserve the disabled Send button until separately authorized Web3Forms integration. Keep provider configuration out of the content file.
+Set `contact.email` to the verified public recipient. The email link opens that address alone. Blank or malformed values disable the email path. Change the cable path, intro, opener, return label, unavailable notice and social links in `contact.ts`. Keep field IDs name, email and message aligned with the provider. Edit labels, limits, missing-field text, privacy notice and feedback under `contact.form`. Keep subject and sender fixed for all visitors. Direct email edits do not change the Web3Forms dashboard recipient.
+
+Set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in ignored `.env.local` at the app root and in the host build environment. Use the public form identifier only. Restart development or rebuild the export after changes. See [setup and testing](MESSAGE_FORM_REVIEW.md).
 
 ## Add a social handle
 

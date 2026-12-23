@@ -214,3 +214,12 @@ test("the contact UI defines required labelled fields and an honest unavailable 
   assert.match(unavailable, /unavailable/i)
   assert.ok(alternative.trim())
 })
+
+test("message limits and field names match the three visitor inputs", () => {
+  assert.deepEqual(contact.form.fields.map(f => [f.id, f.maxLength]), [
+    ["name", 100], ["email", 254], ["message", 5000],
+  ])
+  assert.ok(contact.form.fields.every(f => f.missing.trim()))
+  assert.match(contact.form.privacy, /Web3Forms/)
+  assert.match(contact.form.noScript, /JavaScript/)
+})

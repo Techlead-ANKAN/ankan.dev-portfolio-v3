@@ -4,7 +4,7 @@ import { site } from "../../src/content/site";
 
 const active = (page: Page) => page.locator("nav [aria-current]");
 const summary = (page: Page) => page.locator("#contact summary");
-const fields = (page: Page) => page.locator("#contact input, #contact textarea");
+const fields = (page: Page) => page.locator("#contact input:not([hidden]), #contact textarea");
 const send = (page: Page) => page.locator("#contact form button");
 
 async function enter(page: Page) {
@@ -41,7 +41,7 @@ test("all channels resolve from content, retain the selected project and support
   expect(await page.evaluate(() => history.length)).toBe(length);
 });
 
-test("required fields, keyboard order, Escape, retained input and no message transport", async ({ page }) => {
+test("required fields, keyboard order, Escape, retained input and no invalid message transport", async ({ page }) => {
   await enter(page);
   const attempts: string[] = [];
   await page.route("**/*", route => {
@@ -58,8 +58,8 @@ test("required fields, keyboard order, Escape, retained input and no message tra
   await expect(form).toHaveAccessibleName(contact.form.title);
   await expect(form).toHaveAttribute("method", "dialog");
   await expect(form).toHaveAttribute("data-state", "idle");
-  await expect(page.locator("#contact details + p")).toHaveText(contact.form.unavailable);
-  await expect(send(page)).toBeDisabled();
+  await expect(page.locator("#contact details + p")).toHaveText(contact.form.hint);
+  await expect(send(page)).toBeEnabled();
   for (const [index, field] of contact.form.fields.entries()) {
     const input = fields(page).nth(index);
     await expect(input).toBeFocused();
@@ -72,7 +72,9 @@ test("required fields, keyboard order, Escape, retained input and no message tra
     await input.fill(["Example", "sample@example.org", "Testing only"][index]);
     if (index < 2) await page.keyboard.press("Tab");
   }
+  await fields(page).nth(1).fill("incomplete");
   await fields(page).nth(1).press("Enter");
+  await expect(fields(page).nth(1)).toHaveAccessibleDescription(contact.form.invalidEmail);
   await form.evaluate(el => (el as HTMLFormElement).requestSubmit());
   await expect(page).toHaveURL("/#contact");
   await expect(form).toHaveAttribute("data-state", "idle");
@@ -108,6 +110,7 @@ test.describe("static HTML", () => {
     await summary(page).click();
     await expect(fields(page).first()).toBeVisible();
     await expect(send(page)).toBeDisabled();
+    await expect(page.locator("#message-status")).toContainText(contact.form.noScript);
     await expect(page.locator("#message-status a")).toHaveAttribute("href", "mailto:" + contact.email);
     await fields(page).first().press("Enter");
     await expect(page).toHaveURL("/#contact");
@@ -155,7 +158,8 @@ for (const [width, height] of sizes) {
       if (open) {
         await summary(page).click();
         await expect(fields(page).first()).toBeFocused();
-        await expect(send(page)).toBeDisabled();
+        await expect(send(page)).toBeEnabled();
+        await expect(send(page)).toHaveAccessibleDescription(contact.form.privacy);
         await expect(page.locator("#contact img")).toBeHidden();
         await expect(page.locator("#contact h2")).toBeVisible({ visible: desktop });
         const label = (await page.locator("#contact label").first().boundingBox())!;

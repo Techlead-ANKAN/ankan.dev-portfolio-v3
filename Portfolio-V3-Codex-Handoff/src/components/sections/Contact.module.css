@@ -184,7 +184,7 @@
   color: #a33610;
 }
 
-.form input, .form textarea {
+.form input:not([hidden]), .form textarea {
   background: white;
   border: 1px solid #bfc3c2;
   border-radius: var(--radius);
@@ -203,10 +203,42 @@
   resize: vertical;
 }
 
+.form [hidden] {
+  display: none;
+}
+
+.privacy, .error, .feedback:not(:empty) {
+  display: block;
+  margin-block-start: 0.65em;
+  line-height: 1.35;
+  font-size: max(0.875rem, 0.84em);
+  letter-spacing: -0.015em;
+}
+
+.privacy {
+  color: var(--muted);
+}
+
+.feedback {
+  scroll-margin-block-end: calc(var(--ruler-height) + var(--control) + 2rem);
+}
+
+.error, .form[data-state="error"] .feedback {
+  color: #a33610;
+}
+
 .form button {
   width: 100%;
   margin-block-start: clamp(1.5rem, 4.25svh, 3rem);
   border: none;
+  cursor: pointer;
+}
+
+.privacy ~ button {
+  margin-block-start: 0.75em;
+}
+
+.form button:disabled {
   cursor: not-allowed;
   opacity: 0.91;
 }
@@ -214,6 +246,14 @@
 @container (width < 56rem) {
   .layout:has(details[open]) {
     padding-block: max(1rem, env(safe-area-inset-top)) 2.6rem;
+  }
+
+  .layout:has(.privacy):has(details[open]) {
+    padding-block-end: 1.25rem;
+  }
+
+  .form:has(.privacy) p + div label {
+    margin-block-start: clamp(1rem, 2.6svh, 2rem);
   }
 
   .layout:has(details[open]) :is(.intro, .links) {
@@ -372,7 +412,7 @@
     margin-block-start: max(1rem, var(--unit) * 1.8);
   }
 
-  .form input, .form textarea {
+  .form input:not([hidden]), .form textarea {
     min-block-size: max(44px, var(--unit) * 3.9);
     margin-block-start: 0.43em;
   }
@@ -381,7 +421,7 @@
     block-size: max(6rem, var(--unit) * 10);
   }
 
-  .form button {
+  .form button:disabled:not([aria-busy="true"]) {
     margin-block-start: max(1.4rem, var(--unit) * 2.45);
   }
 }
