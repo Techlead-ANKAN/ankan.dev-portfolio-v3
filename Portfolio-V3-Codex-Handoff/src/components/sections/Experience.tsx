@@ -1,7 +1,8 @@
 import { PlaybackScope } from "../PlaybackScope";
 import { PreviewPlayer } from "../PreviewPlayer";
 import { experienceHeading, experiences } from "../../content/experience";
-import { hasPublicStudy, shortPeriod, visible } from "../../content/selectors";
+import { hasPublicStudy, shortPeriod, usableMedia, visible } from "../../content/selectors";
+import { ProjectLinks } from "../ProjectLinks";
 import { site } from "../../content/site";
 import styles from "./Experience.module.css";
 
@@ -22,7 +23,7 @@ export function Experience() {
           {experienceHeading}<span>.</span>
         </h2>
         {entries.map(entry => {
-          const { slug, title, role, period, summary, study, preview } = entry;
+          const { slug, title, role, period, summary, study, preview, links } = entry;
           const published = hasPublicStudy(entry);
           const wholeCard = published && study?.cardLink;
           const Copy = wholeCard ? "a" : "div";
@@ -56,7 +57,7 @@ export function Experience() {
                 <p className={styles.summary}>{summary}</p>
               </Copy>
               <div className={styles.media}>
-                {preview ? (
+                {usableMedia(preview) ? (
                   <PreviewPlayer
                     id={`preview-${slug}`}
                     title={title}
@@ -64,6 +65,7 @@ export function Experience() {
                   />
                 ) : site.labels.fallback}
               </div>
+              <ProjectLinks links={links} className={styles.links} />
             </article>
           );
         })}

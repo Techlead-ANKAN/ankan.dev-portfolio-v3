@@ -87,6 +87,27 @@
   margin-block-start: 1.08em;
 }
 
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5em;
+  margin-block-start: 0.75rem;
+  font-size: var(--size-label);
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-block-size: 44px;
+}
+
+.links svg {
+  width: 1em;
+  flex: none;
+  color: var(--accent);
+}
+
 .media {
   position: relative;
   margin-block-start: 2rem;

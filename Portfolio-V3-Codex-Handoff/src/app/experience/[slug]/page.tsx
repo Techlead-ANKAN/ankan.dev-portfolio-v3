@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { CaseStudy } from "../../../components/CaseStudy";
 import { Container } from "../../../components/Container";
 import { experiences } from "../../../content/experience";
-import { hasPublicStudy, studyParams } from "../../../content/selectors";
+import { hasPublicStudy, staticStudyParams } from "../../../content/selectors";
 import { site } from "../../../content/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -10,7 +10,7 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return studyParams(experiences);
+  return staticStudyParams(experiences);
 }
 
 async function getEntry(params: Props["params"]) {

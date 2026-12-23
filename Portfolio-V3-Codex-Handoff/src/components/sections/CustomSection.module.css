@@ -1,0 +1,12 @@
+.section {
+  min-block-size: var(--usable-height);
+  max-inline-size: 66rem;
+  margin-inline: auto;
+  padding-block: var(--edge-space);
+}
+
+.section p {
+  max-inline-size: 65ch;
+  margin-block-start: 1em;
+  color: var(--muted);
+}

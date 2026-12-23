@@ -7,7 +7,10 @@
   },
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node tools/check-content.mjs",
+    "check:content": "node tools/check-content.mjs",
     "build": "next build",
+    "postbuild": "node tools/finalize-export.mjs",
     "preview": "sirv out --host 127.0.0.1 --port 4173",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",

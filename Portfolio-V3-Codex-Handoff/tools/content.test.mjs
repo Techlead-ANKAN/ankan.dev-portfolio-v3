@@ -8,6 +8,9 @@ import { about } from "../src/content/about.ts"
 import { projects, work } from "../src/content/projects.ts"
 import { experiences } from "../src/content/experience.ts"
 import { visible, projectOptions, selectedProject, publicLinks, draftURL, studyParams, studyMedia, requiresManager } from "../src/content/selectors.ts"
+import { auditContent, configuration } from "./check-content.mjs"
+import { hasPublicStudy, localMediaPath, staticStudyParams } from "../src/content/selectors.ts"
+import { identity, fullName } from "../src/content/site.ts"
 
 function unique(list) {
   assert.ok(list.every(value => value.trim().length > 0))
@@ -222,4 +225,90 @@ test("message limits and field names match the three visitor inputs", () => {
   assert.ok(contact.form.fields.every(f => f.missing.trim()))
   assert.match(contact.form.privacy, /Web3Forms/)
   assert.match(contact.form.noScript, /JavaScript/)
+})
+
+test("shared identity drives public name, title, location and sender", () => {
+  assert.equal(fullName, identity.nameLines.join(" "))
+  assert.equal(home.nameLines.join(" "), fullName + ".")
+  assert.equal(home.eyebrow, identity.profession)
+  assert.equal(about.location, identity.location)
+  assert.equal(contact.eyebrow, fullName + " / " + identity.location)
+  assert.equal(contact.form.sender, fullName + " Portfolio")
+})
+
+test("media and public destinations reject unsafe or malformed paths", () => {
+  for (const src of ["", "//other.test/a.mp4", "/media/../private.mp4", "/media/%2e%2e/private.mp4",
+    "/media/a%5cb.mp4", "/media/a.mp4?token=abc", "javascript:void(0)", "/media/%00.mp4"]) {
+    assert.equal(localMediaPath(src), false)
+    const project = { ...projects[0], preview: { src, description: "Test" } }
+    assert.equal(projectOptions([project])[0].preview, undefined)
+    assert.equal(hasPublicStudy(project), false)
+  }
+  assert.equal(localMediaPath("/media/example%20video.mp4"), true)
+  assert.deepEqual(publicLinks(["https:example.org", "https://user@example.org", "https://example.org/\n",
+    "https://example.org\\other"].map(url => ({ label: "Test", url }))), [])
+})
+
+test("incomplete study fields and optional omissions cannot manufacture a route", () => {
+  for (const field of ["title", "intro", "sections"]) {
+    const entry = structuredClone(projects[0])
+    delete entry.study[field]
+    assert.equal(hasPublicStudy(entry), false)
+    assert.deepEqual(studyParams([entry]), [])
+  }
+  const noPreview = { slug: "text-only", title: "Text", summary: "Text", stack: [] }
+  assert.equal(projectOptions([noPreview])[0].preview, undefined)
+  assert.deepEqual(studyParams([]), [])
+  assert.deepEqual(staticStudyParams([]), [{ slug: "__no-published-studies__" }])
+  assert.deepEqual(staticStudyParams(projects), studyParams(projects))
+  for (const slug of ["", "Bad", "a/b", "../draft", "a--b", "a b"]) {
+    assert.throws(() => visible([{ slug }]), /Invalid or repeated slug/)
+  }
+})
+
+function editableConfig() {
+  return JSON.parse(JSON.stringify(configuration))
+}
+
+test("the content audit accepts a complete configuration, additions and reorderings", () => {
+  const config = editableConfig()
+  assert.deepEqual(auditContent(config), { errors: [], warnings: [] })
+  config.site.navigation.reverse()
+  config.site.customSections.push({ id: "awards", title: "Awards", paragraphs: ["Example"] })
+  config.site.navigation.push({ id: "awards", label: "/Awards" })
+  config.home.action.href = "/#awards"
+  config.experiences.unshift({ slug: "sample-role", title: "Sample", role: "Developer", summary: "Example" })
+  config.projects.reverse()
+  assert.deepEqual(auditContent(config), { errors: [], warnings: [] })
+})
+
+test("integrity diagnostics identify duplicate IDs, broken destinations, missing fields and media", () => {
+  const config = editableConfig()
+  config.site.navigation.push({ id: "home", label: "/Duplicate" }, { id: "missing", label: "/Missing" })
+  config.home.action.href = "/#absent"
+  config.experiences[0].role = ""
+  config.projects.push({ ...config.projects[0] })
+  config.projects[1].stack = undefined
+  const { errors } = auditContent(config, () => false)
+  for (const pattern of [/navigation IDs contains duplicates/, /Unknown navigation section/, /home.action.href/,
+    /experiences.cognizant.role/, /repeated slug/, /stack requires an array/, /file is missing/]) {
+    assert.ok(errors.some(error => pattern.test(error)), pattern.toString())
+  }
+})
+
+test("empty collections and unavailable defaults are handled without fabricated entries", () => {
+  const config = editableConfig()
+  config.work.defaultSlug = "missing"
+  config.contact.email = "invalid"
+  config.contact.socials = [{ label: "Unsafe", url: "javascript:void(0)" }]
+  const result = auditContent(config)
+  assert.deepEqual(result.errors, [])
+  assert.equal(result.warnings.length, 3)
+  config.projects = []
+  config.experiences = []
+  config.about.education = []
+  config.skills.groups = []
+  config.contact.socials = []
+  config.contact.email = ""
+  assert.deepEqual(auditContent(config), { errors: [], warnings: [] })
 })

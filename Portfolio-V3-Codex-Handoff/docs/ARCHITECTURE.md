@@ -2,7 +2,7 @@
 
 ## Content flow
 
-Use the supplied [editing guide](EDIT_CONTENT.md) and `src/content/` as the source of truth. Every visible label, contact handle, skill, paragraph, education item, company, project, link, media reference and case study belongs in content. Keep presentation and interaction logic in the UI.
+Use the [editing guide](EDIT_CONTENT.md) and `src/content/` as the source of truth. Public identity, narrative, navigation labels, contact destinations, experience, project data and media belong in typed configuration. Keep structural UI labels, accessibility behavior, presentation and interaction logic in the components. See the [content architecture reference](CONTENT_ARCHITECTURE.md) for the 5A editing and publication flow.
 
 Render arrays with stable keys and flexible spacing. Derive section order and ruler links from the same `site.navigation` list. Resolve the six standard IDs through a component registry and additional IDs through `site.customSections`. Validate IDs and internal links before build. Use text and an arrow when an icon is missing. No fixed counts or company-specific conditions. Reuse `publicLinks` for project and social links.
 
@@ -24,8 +24,8 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | `src/app/layout.tsx` | Import theme, site metadata, fonts, skip link and shared ruler |
 | `src/components/AnkanSplash.tsx`, `AnkanSplash.module.css` | Server-rendered decorative wordmark, CSS timeline and tab-session gate |
 | `src/app/page.tsx` | Compose sections in configured order with real IDs |
-| `src/app/projects/[slug]/page.tsx` | Return `studyParams(projects)` from generateStaticParams and render the matching public study |
-| `src/app/experience/[slug]/page.tsx` | Generate experience paths in the same way with `experiences` |
+| `src/app/projects/[slug]/page.tsx` | Use `staticStudyParams(projects)` from generateStaticParams and render the matching public study |
+| `src/app/experience/[slug]/page.tsx` | Use the same export adapter with `experiences` |
 | `src/components/sections/` | Home, About, Experience, SelectedWork, Skills, Contact and generic text section |
 | `src/components/SectionRuler.tsx` | Marker, anchor links, accessible focus and browser history |
 | `src/components/PreviewPlayer.tsx` | Shared playback state, pause, poster, blocked autoplay, reduced motion and optional replay |
@@ -38,6 +38,8 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | `src/components/sections/submitMessage.ts` | Typed Web3Forms POST, cancellation and response classification |
 | `src/components/CaseStudy.tsx` | Render the published role, context, media and editable sections. Use studyMedia for the correct asset |
 | `src/content/` | Supplied public data, types, selectors and CSS tokens |
+| `tools/check-content.mjs` | Build-time audit of public configuration and media availability |
+| `tools/finalize-export.mjs` | Remove the temporary not-found output produced for empty study collections |
 | `public/media/` | Selected production assets only |
 | `tests/e2e/` | Browser tests and responsive screenshot checks |
 
@@ -88,7 +90,7 @@ The selected slug keys the preview. Changing it retires the old player. Expansio
 
 ### Inventory API in 3B
 
-`studyParams(projects)`, the route lookup and `projectOptions` share `hasPublicStudy`. A visible project with complete study content, effective media and no publication opt-out gets a study path. The overview receives the path without the study narrative. Experience still requires explicit publication. Project routes use `dynamicParams = false` and static metadata.
+`studyParams(projects)`, the route lookup and `projectOptions` share `hasPublicStudy`. A visible project with complete study content, effective media and no publication opt-out gets a study path. The overview receives the path without the study narrative. Experience requires explicit publication. Project routes use `dynamicParams = false` and static metadata. In 5A the route adapters use `staticStudyParams` to support empty collections with the installed Next.js static export. The npm postbuild step removes the reserved not-found output. Use `studyParams` for the public route inventory.
 
 `ProjectStudy` and the Experience template share `StudyBack` and `StudyNotes`. The detail reuses `ProjectPreview`, `PlaybackScope`, `PreviewPlayer` and `studyMedia`. Each document owns its playback state. The detail controls sit outside the diagram. `ProjectLinks` filters destinations on both screens.
 

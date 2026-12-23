@@ -1,6 +1,6 @@
 # 4D · Cinematic splash review
 
-Owner authorized the splash after commit `986f8d7`. **Manual visual approval is pending.** The 4C form remains configured. Inbox delivery and Reply-To remain unconfirmed. All submission tests used mocks. No SEO, deployment or 5A work was performed.
+Owner authorized the splash after commit `986f8d7`. **Owner approved 4D on 23 Dec 2026.** The 4C form remains configured. Inbox delivery and Reply-To remain unconfirmed. All submission tests used mocks.
 
 [Local review gallery](../artifacts/review/4d/index.html) · [Mobile recording](../artifacts/review/4d/motion/390x844.webm) · [Laptop recording](../artifacts/review/4d/motion/1440x900.webm) · [Monitor recording](../artifacts/review/4d/motion/2560x1440.webm)
 

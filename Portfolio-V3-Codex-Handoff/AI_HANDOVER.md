@@ -1,6 +1,28 @@
 # AI handover · Portfolio V3
 
-**4D · Engineering verified, owner visual approval pending.** 4C is committed at 986f8d7. Inbox and Reply-To checks remain unconfirmed. No 5A, SEO or deployment authorization.
+**5A · Engineering verified, owner approval pending.** Owner approved 4C and 4D on 23 Dec 2026. Commits 986f8d7 and 46999b6. Inbox and Reply-To still unconfirmed.
+
+## Milestone 5A · Modular content
+
+### A · Content audit
+
+Clean master at 46999b6. Prior 276/276 browser, 17/17 content and 34/34 reference evidence retained. Read handoff, architecture, design, responsive, acceptance and editing guidance. Reviewed all content modules, route generators and UI bindings. Visibility, defaults and most study routes already work. Gaps include unused experience links, documented but unrendered custom sections, fixed artwork anchors, and missing production configuration diagnostics. Next implement focused fixes and isolated content-only builds.
+
+### B · Content integrity and wiring
+
+Shared public identity in site.ts now drives Home, About, metadata and Contact. The selectors validate safe local media shapes, robust study completion and HTTPS links. Added build-time content audit, optional employer links and generic text sections. All 23 content cases (17 retained), reference check 34/34, lint, TypeScript and the real static build 6/6 passed. Temporary fixtures build independently in a system temp directory with a dependency junction and Webpack because Turbopack cannot resolve the external junction. The real export uses Turbopack. Expanded fixture route generation passed. Responsive fixture browser checks are in progress. Resume with artifacts/review/5a/fixtures.cjs and fixture-results.json.
+
+### C · Isolated fixture and empty export
+
+Recovered evidence on 24 Dec 2026. All 16 expanded sizes passed (144 measurements), restoration and invalid default fallback passed, and 12 views at native 200% zoom passed. Next requires a build parameter for an empty dynamic segment. Both static route generators now use staticStudyParams, which returns a reserved non-content slug only for empty publication sets. The postbuild finalize-export tool removes the generated not-found directories. The empty fixture built and checked zero exported study routes, no reserved HTML, and an HTTP 404 for the reserved project path. The normal Turbopack export contains only the three approved studies. Fixture working copies are removed. The final visual comparison saved 30/30 identical pixels. The original full run was interrupted at 90/276. A new full one-worker run is active in artifacts/review/5a/resume-verified.log after resolving sandbox access to installed Chromium. Next verify mixed empty/nonempty collections and record final test results.
+
+### D · Final verification
+
+On 24 Dec 2026 the resumed complete browser run passed 276/276 with one worker in 3.8 minutes. Installed Chromium required sandbox escalation, and the final saved result has status passed and no failed tests. Recounted 144 zero-overflow fixture measurements, 12 native zoom views and 30 exact screenshot pairs. Compared seven actual content exports with the 46999b6 baseline and verified identical public values. Both mixed empty-collection builds passed 14 HTTP checks total. Both reserved HTML and data paths returned 404, no reserved file names were present, and the opposite collection retained all its valid routes. No temporary fixture working copies remain. Prior 23/23 content tests, lint, typecheck, 34/34 references, zero audit diagnostics and successful final build/postbuild are valid for the unchanged code.
+
+### E · Handover
+
+See [5A engineering report](docs/MODULAR_CONTENT_REVIEW.md), [editing guide](docs/EDIT_CONTENT.md), [content architecture](docs/CONTENT_ARCHITECTURE.md) and [gallery](artifacts/review/5a/index.html). Gallery references 135 images. Final suite evidence is artifacts/review/5a/resume-verified.log and resume-verified-results/.last-run.json. Mixed tests are in mixed-results.json and fixture evidence in fixture-results.json. Git whitespace check passed, 24 modified and six new files, nothing staged. Static preview is running on http://127.0.0.1:4173/ with verified four public routes and two reserved 404s. The specific preview PID is saved in artifacts/review/5a/preview-pid.txt. Stop that server before running the next browser suite. Wait for owner approval of 5A and authorization of 5B. Individual live receipt and Reply-To are unconfirmed. No stage, commit, push, deployment or subsequent milestone.
 
 ## Milestone 4D · Cinematic Splash Screen
 
@@ -230,7 +252,7 @@ Checked 13 normal and three native 200% zoom records. Independently recounted th
 
 ## Recovery
 
-Inspect Git, docs/SPLASH_REVIEW.md and artifacts/review/4d/release-full.log before repeating work. Use Node 24 and a single Playwright worker with port 4173 free. Keep automated Web3Forms tests intercepted. Await visual approval before switching milestones.
+Inspect Git, docs/MODULAR_CONTENT_REVIEW.md and artifacts/review/5a/resume-verified-results/.last-run.json before repeating work. Use Node 24 and a single Playwright worker with port 4173 free. Keep automated Web3Forms tests intercepted. Use the complete npm build to run integrity and postbuild cleanup. Await 5A owner approval and explicit 5B authorization.
 
 ## Inputs to resolve before affected reviews
 

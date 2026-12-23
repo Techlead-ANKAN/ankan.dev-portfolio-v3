@@ -153,6 +153,28 @@ a.arrow:focus-visible {
   background: var(--line);
 }
 
+.links {
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5em;
+  font-size: var(--size-label);
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-block-size: 44px;
+}
+
+.links svg {
+  width: 1em;
+  flex: none;
+  color: var(--accent);
+}
+
 .entry + .entry .company {
   font-size: clamp(1.625rem, 8.33cqw, 2.5rem);
 }

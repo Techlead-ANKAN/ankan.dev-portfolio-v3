@@ -1,3 +1,5 @@
+import { fullName, identity } from "./site.ts"
+
 export type Social = { label: string; url: string; icon?: string }
 
 export type MessageState = "idle" | "pending" | "success" | "error"
@@ -16,7 +18,7 @@ export function emailLink(address: string) {
 }
 
 export const contact = {
-  eyebrow: "Ankan Maity / Kolkata, India",
+  eyebrow: `${fullName} / ${identity.location}`,
   title: "Let’s talk.",
   intro: "I’m looking for Python backend roles. Have a project or a team in mind?",
   email: "mr.ankanmaity@gmail.com",
@@ -40,7 +42,7 @@ export const contact = {
       { id: "message", maxLength: 5000, missing: "Write a message.", label: "Message", kind: "textarea", required: true },
     ] satisfies ContactField[],
     subject: "Portfolio enquiry",
-    sender: "Ankan Maity Portfolio",
+    sender: `${fullName} Portfolio`,
     hint: "I’ll reply to the email you enter.",
     privacy: "Web3Forms processes your name, email and message.",
     invalidEmail: "Enter a valid email address.",

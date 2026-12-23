@@ -48,13 +48,16 @@ For the proposed npm setup run each configured command from the project root. Re
 ```sh
 node tools/check-references.mjs "../Reference"
 node --test tools/content.test.mjs
+npm run check:content
 npm run lint
 npm run typecheck
 npm run build
-npm run test:e2e
+npm run test:e2e -- --workers=1
 git diff --check
 git status --short --untracked-files=all
 ```
+
+For modular editing checks, use an isolated content-only build. Verify added and hidden employers and projects, changed ordering and default selection, additional sections and long text, and separate media and link configuration. Confirm empty and mixed study collections export successfully and return normal HTTP 404 for unavailable paths, including the reserved build parameter and data files. Always run the complete npm build with its prebuild and postbuild steps. The [5A report](MODULAR_CONTENT_REVIEW.md) and [editing guide](EDIT_CONTENT.md) document the tested workflow.
 
 For release, review indexability, private data exclusion, media rights, link accuracy and rollback steps. Publish only on the owner's request. Smoke-test the actual deployment and record the working revision.
 

@@ -1,6 +1,6 @@
 # 4C · Web3Forms message form
 
-**Engineering verified with mocks. Owner visual review, inbox receipt and Reply-To verification are pending.** Baseline was clean master at `fc81726` with 4B approved. No live submissions, dashboard changes, publication or 5A work.
+**Owner approved 4C on 23 Dec 2026.** Automated verification used mocks. Inbox receipt and Reply-To verification remain unconfirmed. Baseline was clean master at `fc81726` with 4B approved.
 
 [Review Contact](http://localhost:3000/#contact) · [Local gallery](../artifacts/review/4c/index.html) · [All measurements](../artifacts/review/4c/final/matrix.json) · [Zoom results](../artifacts/review/4c/zoom/log.json) · [Regression log](../artifacts/review/4c/full.log)
 

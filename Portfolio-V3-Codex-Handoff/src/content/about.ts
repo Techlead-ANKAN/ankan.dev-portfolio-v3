@@ -1,7 +1,9 @@
+import { identity } from "./site.ts"
+
 export const about = {
   eyebrow: "About me",
   heading: "From full stack to Python APIs.",
-  location: "Kolkata, India",
+  location: identity.location,
   photo: {
     src: "/media/pexels-igchandankumar-16473600.jpg",
     alt: "Vidyasagar Setu seen above Prinsep Ghat in Kolkata",

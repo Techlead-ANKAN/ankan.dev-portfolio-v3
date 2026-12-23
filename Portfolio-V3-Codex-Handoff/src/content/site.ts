@@ -1,6 +1,15 @@
+// Shared public identity. The Home layout keeps its own punctuation.
+export const identity = {
+  nameLines: ["Ankan", "Maity"],
+  profession: "Python Backend Developer",
+  location: "Kolkata, India",
+}
+
+export const fullName = identity.nameLines.join(" ")
+
 export const site = {
   language: "en",
-  title: "Ankan Maity | Python Backend Developer",
+  title: `${fullName} | ${identity.profession}`,
   description: "Selected projects, experience and skills of Ankan Maity.",
   navigation: [
     { id: "home", label: "/Home" },

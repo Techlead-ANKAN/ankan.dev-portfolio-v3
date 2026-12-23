@@ -3,6 +3,7 @@ import { shortPeriod, studyMedia } from "../content/selectors";
 import { StudyBack } from "./StudyBack";
 import { PlaybackScope } from "./PlaybackScope";
 import { StudyMotion } from "./StudyMotion";
+import { ProjectLinks } from "./ProjectLinks";
 import styles from "./CaseStudy.module.css";
 
 function flowClass(study: Study) {
@@ -24,8 +25,9 @@ export function CaseStudy({ entry }: { entry: Experience & { study: Study } }) {
       </p>
       <div className={styles.context}>
         <p className={styles.role}>{role}</p>
-        <h1 className={longHeading ? styles.longHeading : undefined}>{heading}<span>.</span></h1>
+        <h1 className={longHeading ? styles.longHeading : undefined}>{heading.replace(/\.$/, "")}<span>.</span></h1>
         <p className={styles.summary}>{summary} {study.verification}</p>
+        <ProjectLinks links={entry.links} className={styles.links} />
       </div>
       {media && (
         <PlaybackScope as="figure" className={flowClass(study)}>

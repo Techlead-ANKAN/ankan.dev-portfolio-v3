@@ -2,6 +2,8 @@
 
 **Local Codex handoff · 21 December 2026**
 
+For the working Portfolio V3 application, open the current [maintenance guide](docs/EDIT_CONTENT.md) and [content architecture](docs/CONTENT_ARCHITECTURE.md). Read [AI_HANDOVER.md](AI_HANDOVER.md) for the current milestone. The original starter handoff below remains as project history.
+
 Edit all portfolio content in [src/content](docs/EDIT_CONTENT.md). Adding a social handle, skill, job or project is a list edit. No database or admin dashboard is required.
 
 Start with the Home screen and the six-section ruler. Check how the type, artwork and navigation fit on a phone before carrying those choices into every section.

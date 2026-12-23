@@ -3,6 +3,8 @@ export type Pulse = [start: number, end: number, direction?: "return"]
 export type SkillGroup = { title: string; items: string[]; panel?: "backend" | "frontend" }
 type Signal = { role: string; pulses: Pulse[] }
 
+// The profile example is tied to the timed illustration, independent of the
+// owner's public identity.
 export const skills = {
   heading: "Skills in practice",
   subtitle: "How a display name goes from a React form to PostgreSQL.",
