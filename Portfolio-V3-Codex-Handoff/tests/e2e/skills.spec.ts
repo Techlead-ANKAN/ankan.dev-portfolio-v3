@@ -98,18 +98,33 @@ test("keyboard pause survives hiding and scrolling, replay restarts at the initi
     Object.defineProperty(document, "hidden", { configurable: true, value });
     document.dispatchEvent(new Event("visibilitychange"));
   }, value);
+  // The visibility event queues React work on the message task queue.
+  // Drain that queue before fast-forwarding the paused animation clock.
+  const flushTasks = () => page.evaluate(() => new Promise<void>(resolve => {
+    const channel = new MessageChannel();
+    channel.port1.onmessage = () => {
+      channel.port1.close();
+      channel.port2.close();
+      resolve();
+    };
+    channel.port2.postMessage(null);
+  }));
   await hidden(true);
+  await flushTasks();
   await page.clock.runFor(100);
   await page.clock.fastForward(8000);
   await expect(status(page)).toHaveText(flow.backend.rejected);
   await hidden(false);
+  await flushTasks();
   await page.clock.runFor(100);
+  await flushTasks();
   await page.clock.fastForward(5000);
   await expect(status(page)).toHaveText(flow.backend.routing);
   const scroll = async (id: string) => {
     await page.locator(id).evaluate(n => n.scrollIntoView());
     await page.clock.runFor(200);
     await expect(page.locator(id)).toBeInViewport();
+    await flushTasks();
   };
   await scroll("#home");
   await expect(page.locator("#skills")).not.toBeInViewport();

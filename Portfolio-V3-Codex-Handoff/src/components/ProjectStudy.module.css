@@ -238,3 +238,73 @@
     margin-block: 1.65em;
   }
 }
+
+@media (36rem <= width < 64rem) and (height <= 30rem) {
+  .study {
+    max-inline-size: 58rem;
+    grid-template-columns: minmax(0, 41%) minmax(0, 55%);
+    justify-content: space-between;
+    align-content: start;
+    gap: 1rem 0;
+  }
+
+  .category {
+    justify-self: end;
+    text-align: end;
+    align-self: center;
+    margin: 0;
+  }
+
+  .context {
+    grid-area: 2 / 1;
+    align-self: center;
+  }
+
+  .context h1 {
+    font-size: clamp(2rem, 5.8cqw, 3.25rem);
+  }
+
+  .intro, .study section p {
+    font-size: 1rem;
+  }
+
+  .intro {
+    margin-block: 0.75em;
+  }
+
+  .stack {
+    font-size: 0.8125rem;
+  }
+
+  .demo {
+    grid-area: 2 / 2;
+    margin-block-start: 0;
+    align-self: center;
+    justify-self: end;
+    width: min(100%, max(14rem, (var(--usable-height) - 7rem) * 1.5));
+  }
+
+  .study > div:has(> section) {
+    grid-column: 1 / -1;
+    margin-block-start: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem;
+  }
+
+  .study section h2 {
+    font-size: 1.25rem;
+  }
+}
+
+/* At very narrow effective widths, the label and toolbar need separate rows. */
+@container (width < 14rem) {
+  .example {
+    min-block-size: 1.5rem;
+    padding-inline-end: 0;
+    margin-block-end: 5.5rem;
+  }
+
+  .demo:not(:has(.example)) {
+    padding-block-start: 100px;
+  }
+}

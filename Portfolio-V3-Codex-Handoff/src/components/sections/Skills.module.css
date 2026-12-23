@@ -545,3 +545,39 @@
     bottom: calc(var(--row) * 0.12);
   }
 }
+
+@media (36rem <= width < 64rem) and (height <= 30rem) {
+  @container (width < 56rem) {
+    .composition {
+      --row: 2.1875rem;
+      --label: 0.8125rem;
+      max-inline-size: 44rem;
+      padding: max(1rem, env(safe-area-inset-top)) 0 1rem;
+    }
+
+    .composition h2 {
+      font-size: clamp(2rem, 5.4cqw, 3rem);
+    }
+
+    .composition h2 + p, .summary {
+      font-size: 1rem;
+      max-inline-size: none;
+    }
+
+    .legend {
+      min-block-size: 44px;
+    }
+
+    .controls {
+      top: 50%;
+    }
+
+    .group {
+      margin-block-start: 0.85rem;
+    }
+
+    .group li {
+      font-size: 1.0625rem;
+    }
+  }
+}

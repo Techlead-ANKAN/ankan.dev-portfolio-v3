@@ -102,7 +102,7 @@ test("all eight combinations of real link components filter invalid fixture dest
   }
 });
 
-test("the independent diagram plays, loops, suspends when hidden or offscreen and remembers pause", async ({ page }) => {
+test("the independent diagram plays, loops, suspends when hidden or offscreen and remembers pause", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 320, height: 520 });
   const requests: string[] = [];
   page.on("request", req => { if (/\.mp4$/.test(req.url())) requests.push(new URL(req.url()).pathname); });
@@ -111,7 +111,11 @@ test("the independent diagram plays, loops, suspends when hidden or offscreen an
   await expect.poll(() => time(page)).toBeGreaterThan(0.15);
   await expect(video(page)).toHaveAttribute("src", item.preview!.src);
   await expect(video(page)).toHaveJSProperty("duration", 20);
-  for (const key of ["muted", "loop", "playsInline"]) await expect(video(page)).toHaveJSProperty(key, true);
+  for (const key of ["muted", "loop"]) await expect(video(page)).toHaveJSProperty(key, true);
+  await expect(video(page)).toHaveAttribute("playsinline", "");
+  if (await video(page).evaluate(node => "playsInline" in node)) {
+    await expect(video(page)).toHaveJSProperty("playsInline", true);
+  }
   await video(page).evaluate(v => { (v as HTMLVideoElement).currentTime = 19.75; });
   await expect.poll(() => time(page)).toBeLessThan(2);
   const hidden = (value: boolean) => page.evaluate(value => {
@@ -136,7 +140,13 @@ test("the independent diagram plays, loops, suspends when hidden or offscreen an
   await expect(video(page)).toBeInViewport();
   await expect(video(page)).toHaveJSProperty("paused", true);
   expect(await time(page)).toBeCloseTo(paused, 2);
-  expect([...new Set(requests)]).toEqual([media.src]);
+  // Windows WebKit's native media backend bypasses Playwright's request
+  // observer. Verify the actual loaded source; Chromium and Firefox also
+  // expose the network request stream.
+  await expect(video(page)).toHaveJSProperty("currentSrc", new URL(media.src, page.url()).href);
+  if (browserName !== "webkit" || requests.length) {
+    expect([...new Set(requests)]).toEqual([media.src]);
+  }
 });
 
 test("blocked autoplay leaves a usable manual action", async ({ page }) => {

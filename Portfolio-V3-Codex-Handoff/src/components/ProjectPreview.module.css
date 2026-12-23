@@ -107,3 +107,23 @@
     display: none;
   }
 }
+
+@container (width < 14rem) {
+  .detail {
+    --expand-space: 0px;
+  }
+
+  .detail .window:not([aria-modal]) .toggle {
+    bottom: calc(100% + 48px);
+  }
+}
+
+@media (width <= 15rem) {
+  .window[aria-modal] {
+    padding-block-start: calc(6.5rem + env(safe-area-inset-top));
+  }
+
+  .window[aria-modal] .toggle {
+    top: calc(3.5rem + env(safe-area-inset-top));
+  }
+}

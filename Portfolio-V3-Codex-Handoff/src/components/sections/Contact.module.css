@@ -425,3 +425,64 @@
     margin-block-start: max(1.4rem, var(--unit) * 2.45);
   }
 }
+
+@media (36rem <= width < 64rem) and (height <= 30rem) {
+  @container (width < 56rem) {
+    .layout:not(:has(details[open])) {
+      max-inline-size: 58rem;
+      grid-template-columns: minmax(0, 55%) minmax(0, 41%);
+      justify-content: space-between;
+      padding: max(1rem, env(safe-area-inset-top)) 0 1rem;
+    }
+
+    .layout:not(:has(details[open])) .intro {
+      grid-area: 1 / 1;
+    }
+
+    .layout:not(:has(details[open])) .intro h2 {
+      font-size: clamp(2.5rem, 8.5cqw, 4.5rem);
+    }
+
+    .layout:not(:has(details[open])) .intro p:last-child {
+      font-size: 1rem;
+    }
+
+    .layout:not(:has(details[open])) .cable {
+      grid-area: 1 / 2 / 4;
+      align-self: center;
+      margin: 0;
+      width: min(100%, max(9rem, var(--usable-height) * 0.9));
+    }
+
+    .layout:not(:has(details[open])) details {
+      grid-area: 2 / 1;
+      margin-block-start: 0.75rem;
+    }
+
+    .layout:not(:has(details[open])) .action {
+      font-size: 1rem;
+      min-height: 44px;
+    }
+
+    .layout:not(:has(details[open])) .links {
+      grid-area: 3 / 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1em;
+      margin-block-start: 0.5rem;
+      font-size: 0.9375rem;
+    }
+
+    .layout:not(:has(details[open])) .links li {
+      flex: 1 1 auto;
+    }
+
+    .form h3 {
+      font-size: clamp(2rem, 5.5cqw, 2.75rem);
+    }
+
+    .form label {
+      margin-block-start: 1rem;
+    }
+  }
+}

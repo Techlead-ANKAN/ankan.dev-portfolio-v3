@@ -44,11 +44,25 @@ export function PreviewPlayer({ id, title, media, onTime, replay }: Props) {
     let cancelled = false;
     if (!node.src) node.src = media.src;
     node.muted = true;
-    node.play().catch(() => {
-      if (!cancelled) setBlocked(true);
-    });
+    function play() {
+      node.play().catch(() => {
+        if (!cancelled) setBlocked(true);
+      });
+    }
+
+    // Some media engines seek back to zero at the native loop boundary,
+    // but leave playback paused. Recover only within this eligible session.
+    function resumeLoop() {
+      if (!cancelled && !document.hidden && node.loop &&
+          node.paused && node.currentTime < 0.25) {
+        play();
+      }
+    }
+    node.addEventListener("seeked", resumeLoop);
+    play();
     return () => {
       cancelled = true;
+      node.removeEventListener("seeked", resumeLoop);
       node.pause();
     };
   }, [visible, failed, blocked, intent, reduced, media.src, poster]);

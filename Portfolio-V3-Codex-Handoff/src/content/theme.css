@@ -73,3 +73,11 @@
     --ruler-height: calc(clamp(6rem, 7.2vw, 7.75rem) + env(safe-area-inset-bottom));
   }
 }
+
+/* A short landscape viewport needs room for reading as well as the ruler. */
+@media (36rem <= width < 64rem) and (height <= 30rem) {
+  :root {
+    --ruler-height: calc(4rem + env(safe-area-inset-bottom));
+    --edge-space: 1rem;
+  }
+}

@@ -250,3 +250,35 @@ a.arrow:focus-visible {
     text-wrap: balance;
   }
 }
+
+@media (36rem <= width < 64rem) and (height <= 30rem) {
+  .composition {
+    max-inline-size: 58rem;
+    padding: max(1rem, env(safe-area-inset-top)) 0 1rem;
+  }
+
+  .heading {
+    font-size: clamp(2rem, 5.4cqw, 3rem);
+  }
+
+  .entry {
+    grid-template-columns: minmax(0, 48%) minmax(0, 48%);
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.9rem;
+  }
+
+  .company, .entry + .entry .company {
+    font-size: clamp(1.45rem, 3.7cqw, 2rem);
+  }
+
+  .role {
+    font-size: 1rem;
+  }
+
+  .summary, .entry + .entry .summary {
+    font-size: 0.9375rem;
+    margin-block-start: 0.55em;
+    max-inline-size: none;
+  }
+}

@@ -229,3 +229,45 @@
     line-height: 1.4;
   }
 }
+
+@media (36rem <= width < 64rem) and (height <= 30rem) {
+  .composition {
+    grid-template-columns: minmax(0, 40%) minmax(0, 56%);
+    justify-content: space-between;
+    align-items: center;
+    align-content: center;
+    max-inline-size: 58rem;
+    margin-inline: auto;
+    gap: 0;
+    padding: max(1rem, env(safe-area-inset-top)) 0 1rem;
+  }
+
+  .frame {
+    aspect-ratio: 12 / 13;
+    inline-size: min(100%, max(10rem, var(--usable-height) * 0.8));
+    justify-self: center;
+  }
+
+  .heading {
+    max-inline-size: 9em;
+    font-size: clamp(2rem, 5.2cqw, 3rem);
+  }
+
+  .story {
+    max-inline-size: 28em;
+    font-size: 1rem;
+    margin-block-start: 0.65em;
+  }
+
+  .story p + p {
+    margin-block-start: 0.55em;
+  }
+
+  .education {
+    margin-block-start: 0.8em;
+  }
+
+  .education > div {
+    padding-block: 0.35em;
+  }
+}

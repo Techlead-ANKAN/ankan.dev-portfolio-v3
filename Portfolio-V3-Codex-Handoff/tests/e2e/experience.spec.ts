@@ -39,7 +39,7 @@ test("professional details and published study entries come from the content mod
   }
 });
 
-test("offscreen media stays idle, both previews play and user pause persists", async ({ page }) => {
+test("offscreen media stays idle, both previews play and user pause persists", async ({ page, browserName }) => {
   const requests: string[] = [];
   page.on("request", request => {
     if (/\.mp4$|\.webp$/.test(request.url())) requests.push(new URL(request.url()).pathname);
@@ -68,9 +68,22 @@ test("offscreen media stays idle, both previews play and user pause persists", a
     await expect(clip).toHaveJSProperty("duration", i ? 9 : 21);
     await expect(clip).toHaveJSProperty("muted", true);
     await expect(clip).toHaveJSProperty("loop", true);
-    await expect(clip).toHaveJSProperty("playsInline", true);
-    await expect(clip).toHaveJSProperty("videoWidth", i ? 1200 : 1800);
-    await expect(clip).toHaveJSProperty("videoHeight", i ? 432 : 648);
+    await expect(clip).toHaveAttribute("playsinline", "");
+    if (await clip.evaluate(video => "playsInline" in video)) {
+      await expect(clip).toHaveJSProperty("playsInline", true);
+    }
+    if (browserName === "webkit") {
+      // The Windows WebKit media backend reports the displayed frame dimensions.
+      const frame = await clip.evaluate(node => {
+        const video = node as HTMLVideoElement;
+        return { width: video.videoWidth, height: video.videoHeight, displayed: video.getBoundingClientRect().toJSON() };
+      });
+      expect(frame.width / frame.height).toBeCloseTo(25 / 9, 1);
+      expect(frame.displayed.width / frame.displayed.height).toBeCloseTo(25 / 9, 1);
+    } else {
+      await expect(clip).toHaveJSProperty("videoWidth", i ? 1200 : 1800);
+      await expect(clip).toHaveJSProperty("videoHeight", i ? 432 : 648);
+    }
     expect(requests).not.toContain(entry.study!.media!.src);
   }
   await players(page).last().focus();

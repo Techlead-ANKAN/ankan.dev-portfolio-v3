@@ -115,3 +115,12 @@ Changed in 2B.1, relative to the starting workspace, including renamed runtime c
 - `docs/RESPONSIVE_AUDIT.md`
 
 Review the gallery and live playback. Wait for explicit visual acceptance before 2C. Suggested commit message `fix(ui): refine responsive layouts and concurrent experience playback`.
+
+## Milestone 5B permanent responsive additions
+
+- Evaluate both width and height at the short-landscape breakpoint. The tested range is 36rem inclusive to 64rem exclusive, at heights of 30rem or less. Reserve 64px for the ruler, reduce individual gaps and use side-by-side content and media where appropriate. Keep full-width diagrams and naturally scrolling extended content when needed.
+- Keep the shared ultrawide cap. Resize continuously across breakpoint boundaries, with height changes around 480px and the existing short-desktop boundary. Check narrow effective viewports and allow media controls and labels to wrap below 240px.
+- Check all four native browser zoom levels, multiple device pixel ratios, simulated safe areas and mobile keyboard viewport changes. Preserve heading semantics, accessible names, keyboard focus and independent media play/pause. Windows WebKit native media looping can require playback recovery after a seek to zero. Only recover within an eligible playback session and remove the recovery listener before pausing.
+- Run local Chromium, Firefox and WebKit compatibility checks. Record actual hardware and screen reader checks separately. Keep local performance measurements distinct from production field metrics. Use the expanded content-only fixture and compare approved primary captures before requesting visual approval.
+
+See [Final responsive review](FINAL_RESPONSIVE_REVIEW.md) for measurements and evidence.

@@ -206,3 +206,17 @@
     font-size: min(1rem, 4.8vw);
   }
 }
+
+@media (36rem <= width < 64rem) and (height <= 30rem) {
+  .ruler {
+    --rail-top: 6px;
+    --label-offset: 30px;
+    --tick: 10px;
+    --stem: 26px;
+  }
+
+  .track:has(.toggle[aria-expanded="false"]) {
+    --label-offset: 30px;
+    --stem: 24px;
+  }
+}

@@ -69,6 +69,22 @@ function useSections(initialIds: string[], fixed?: string) {
     const changes = new MutationObserver(discover);
     changes.observe(main, { childList: true, subtree: true });
     discover();
+    // A reload during the splash can leave WebKit at the top even though
+    // the address still names a section. Preserve native history restoration
+    // and only recover an unapplied initial fragment.
+    const initialHash = location.hash;
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    let restoreFrame = 0;
+    function restoreFragment() {
+      if (navigation?.type === "back_forward") return;
+      restoreFrame = requestAnimationFrame(() => {
+        if (scrollY > 1 || location.hash !== initialHash) return;
+        const target = sections.find(section => "#" + section.id === initialHash);
+        if (target && target !== sections[0]) target.scrollIntoView({ block: "start" });
+      });
+    }
+    if (document.readyState === "complete") restoreFragment();
+    else window.addEventListener("load", restoreFragment, { once: true });
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     window.addEventListener("hashchange", schedule);
@@ -77,6 +93,8 @@ function useSections(initialIds: string[], fixed?: string) {
       changes.disconnect();
       sizes.disconnect();
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(restoreFrame);
+      window.removeEventListener("load", restoreFragment);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       window.removeEventListener("hashchange", schedule);

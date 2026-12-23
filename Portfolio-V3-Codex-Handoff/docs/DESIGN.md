@@ -21,6 +21,8 @@ These ranges are implementation starting points. Let content wrap earlier if nee
 
 ## Responsive rules
 
+At short landscape sizes, account for width and available height together. The tested 36rem–64rem width band at up to 30rem height uses a 64px ruler and independently bounded split compositions where the content permits. Workflow diagrams and long case studies retain vertical scrolling. Keep portrait, laptop and monitor proportions independently calibrated. At effective widths below 240px, allow media toolbar labels and controls to wrap onto separate rows. Preserve the intentional shared maximum width on ultrawide displays.
+
 These apply to every new section and long case study. Compare the unmodified references and current browser at 100% across the [review matrix](ACCEPTANCE.md#responsive-review-gate). Preserve successful layouts. Record the owner's concern and measured reason for each change. Calibrate title, text, labels, controls, artwork, whitespace and grouping individually. Avoid transforms, CSS zoom, global type reductions, forced one-screen heights and hidden overflow as fitting techniques.
 
 - **Shared space.** In `src/content/theme.css`, `--view-height` uses 100vh then 100dvh when supported. `--usable-height` subtracts `--ruler-height`. The ruler reserves 5.6875rem on phones and clamp(6rem, 6.34vw + 1.875rem, 12rem) from 48rem. At width ≥64rem and height ≤48rem use clamp(6rem, 7.2vw, 7.75rem) to recover room on short laptops. All include the bottom safe inset. Keep the global focus scroll margin of ruler height plus 0.5rem. Test the final control and its outline above the ruler.

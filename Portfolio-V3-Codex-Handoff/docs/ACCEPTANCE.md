@@ -61,6 +61,13 @@ For modular editing checks, use an isolated content-only build. Verify added and
 
 For release, review indexability, private data exclusion, media rights, link accuracy and rollback steps. Publish only on the owner's request. Smoke-test the actual deployment and record the working revision.
 
+### Final responsive regression gate
+
+- Check the complete viewport matrix in [the final responsive review](FINAL_RESPONSIVE_REVIEW.md), including landscape, intermediate widths, the 480px height boundary, 320 CSS pixel reflow and ultrawide. Verify useful content can scroll above the ruler and keep controls operable at short heights.
+- Verify native browser zoom at 100%, 125%, 150% and 200%. Sample at multiple device pixel ratios, with simulated safe areas and a reduced viewport while typing. Record physical device and assistive technology checks separately.
+- Verify Chromium, Firefox and WebKit on the built static export. Check direct fragments and early reload, native loop playback, independent pause and replay, hidden/offscreen suspension and reduced motion. Windows WebKit may expose media requests only at the HTTP server and report rendered video dimensions. Verify both the loaded asset and the displayed aspect ratio.
+- Rebuild isolated content fixtures with long text and missing optional resources. Check published and empty collections and the reserved 404 paths. Compare baseline images at approved widths and document the intended changes at landscape sizes.
+
 ### Skills regression gate
 
 - [ ] Confirm six live ruler destinations including Contact, direct entry, reload, scrolling, back/forward and project query retention from the index.

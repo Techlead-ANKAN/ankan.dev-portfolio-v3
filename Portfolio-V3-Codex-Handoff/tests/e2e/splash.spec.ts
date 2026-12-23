@@ -33,8 +33,9 @@ test("the intro follows the supplied stroke, mask, landing and 1.65s exit timeli
   await expect(splash(page)).toBeHidden();
   // The CSS visibility step can precede dispatch of the completion event.
   await expect(splash(page)).toHaveJSProperty("hidden", true);
+  // Firefox represents the elapsed event time as a 32-bit float.
   expect(await page.evaluate(() =>
-    (performance.getEntriesByName("intro-end")[0] as PerformanceMark)?.detail)).toBe(1.65);
+    Number(Number((performance.getEntriesByName("intro-end")[0] as PerformanceMark)?.detail).toFixed(6)))).toBe(1.65);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
