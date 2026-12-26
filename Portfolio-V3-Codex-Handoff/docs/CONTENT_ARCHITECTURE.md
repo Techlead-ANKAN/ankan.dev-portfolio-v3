@@ -49,6 +49,12 @@ The four Home stack leader positions and the timed Skills and claim diagrams are
 
 ## Future SEO
 
-The planned production origin is `https://techlead-ankan.com`. Future metadata, sitemap and structured data can use the existing public routes returned by `studyParams(experiences)` and `studyParams(projects)` and resolve matching records for page-specific content. Build adapter parameters are internal. Canonical metadata, structured data, sitemap generation and search registration belong to 5C and later.
+
 
 For copy-ready examples and the preview workflow, see [the editing guide](EDIT_CONTENT.md).
+
+## Publishing for search
+
+Edit entries in the content collection. Keep each slug permanent and the title, summary, study title, introduction and media description specific to the work. The same publication selector powers metadata, route discovery, the sitemap and social assets. Experiences require explicit publication. Hidden entries and unpublished studies lose their detail URLs at the next clean build. Update public profiles in contact.socials only after verifying ownership. Use the [SEO architecture](SEO_ARCHITECTURE.md) for changes to the canonical origin or route families.
+
+Run `npm run build` then `npm run test:seo`. Open out/sitemap.xml and inspect the relevant out/social PNG at full size. Check the generated title, description, article heading and its overview link with JavaScript disabled. Reject duplicated snippets, broken links, false affiliations and unfinished public copy. Preserve 404 for retired paths unless an equivalent permanent replacement exists.

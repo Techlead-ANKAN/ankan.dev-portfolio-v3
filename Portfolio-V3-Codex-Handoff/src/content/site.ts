@@ -9,8 +9,8 @@ export const fullName = identity.nameLines.join(" ")
 
 export const site = {
   language: "en",
-  title: `${fullName} | ${identity.profession}`,
-  description: "Selected projects, experience and skills of Ankan Maity.",
+  title: `${fullName} | ${identity.profession} & Software Engineer`,
+  description: "Ankan Maity is a Python backend developer in Kolkata, India. Explore his work with FastAPI and PostgreSQL, full-stack development experience and software case studies.",
   navigation: [
     { id: "home", label: "/Home" },
     { id: "about", label: "/About" },

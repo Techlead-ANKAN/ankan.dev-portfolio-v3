@@ -3,7 +3,7 @@ import { CaseStudy } from "../../../components/CaseStudy";
 import { Container } from "../../../components/Container";
 import { experiences } from "../../../content/experience";
 import { hasPublicStudy, staticStudyParams } from "../../../content/selectors";
-import { site } from "../../../content/site";
+import { pageMetadata, structuredData } from "../../../content/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,12 +22,15 @@ async function getEntry(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const entry = await getEntry(params);
-  return {
-    title: `${entry.study.heading ?? entry.study.title} · ${entry.study.companyName ?? entry.title} | ${site.title}`,
-    description: `${entry.summary} ${entry.study.intro}`,
-  };
+  return pageMetadata(entry);
 }
 
 export default async function Page({ params }: Props) {
-  return <Container><CaseStudy entry={await getEntry(params)} /></Container>;
+  const entry = await getEntry(params);
+  return (
+    <Container>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(entry) }} />
+      <CaseStudy entry={entry} />
+    </Container>
+  );
 }

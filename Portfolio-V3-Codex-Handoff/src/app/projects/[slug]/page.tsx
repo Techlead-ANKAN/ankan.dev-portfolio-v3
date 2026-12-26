@@ -3,7 +3,7 @@ import { Container } from "../../../components/Container";
 import { ProjectStudy } from "../../../components/ProjectStudy";
 import { projects } from "../../../content/projects";
 import { hasPublicStudy, staticStudyParams } from "../../../content/selectors";
-import { site } from "../../../content/site";
+import { pageMetadata, structuredData } from "../../../content/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,9 +22,15 @@ async function getProject(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const project = await getProject(params);
-  return { title: `${project.title} | ${site.title}`, description: project.study.intro };
+  return pageMetadata(project);
 }
 
 export default async function Page({ params }: Props) {
-  return <Container><ProjectStudy project={await getProject(params)} /></Container>;
+  const project = await getProject(params);
+  return (
+    <Container>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(project) }} />
+      <ProjectStudy project={project} />
+    </Container>
+  );
 }

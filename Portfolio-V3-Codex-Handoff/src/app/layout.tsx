@@ -1,3 +1,4 @@
+import { origin } from "../content/seo";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
@@ -11,8 +12,7 @@ import "./globals.css";
 import styles from "./layout.module.css";
 
 export const metadata: Metadata = {
-  title: site.title,
-  description: site.description,
+  metadataBase: new URL(origin),
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <SectionRuler initialIds={sections.map(section => section.id)} />
-        <Analytics />
+        {process.env.VERCEL_ENV === "production" && <Analytics />}
       </body>
     </html>
   );

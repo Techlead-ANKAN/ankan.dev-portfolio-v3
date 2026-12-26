@@ -1,6 +1,31 @@
 # Development progress · Portfolio V3
 
-**5B · Final Responsive Refinement engineering verified. Owner visual approval pending.** 5A committed at 9b8785c. Owner approved 4C and 4D. Inbox and Reply-To still unconfirmed.
+**5C engineering verified. Owner visual review pending.** https://techlead-ankan.in/ is the official worldwide portfolio.
+
+## 5C A - Owner correction
+
+Clean tracked baseline including Analytics. Historical .com planning superseded by https://techlead-ankan.in worldwide English. Static export, existing selectors and trailing slashes retained. Basic head only, no crawl files. 34 references checked. Next implement metadata and graph.
+
+**Historical 5B · Final Responsive Refinement engineering verified. Owner visual approval pending.** 5A committed at 9b8785c. Owner approved 4C and 4D. Inbox and Reply-To still unconfirmed.
+
+## Milestone 5C - Advanced SEO
+
+### B - Static identity and route metadata
+
+Native metadata and script-safe, connected schema graph added to the overview and both detail templates. Use src/content/seo.ts, contact.socials and public selectors. Existing heading and public links verified without scripting. Body layout preserved. The first regression flagged the Vercel-only script on local sirv and metadata contracts. Retained original project intro and employer companyName, summary and intro. Vercel Analytics now renders on VERCEL_ENV=production. Rerun the original coverage without assertion changes.
+
+### C - Discovery and publication
+
+Static robots and sitemap, build-time 1200x630 cards, npm run test:seo, favicon and local gallery evidence under artifacts/review/5c. Owner correction applies to all public outputs. The revised build passed the no-JS four-page audit. Isolated expanded, restored, empty, mixed and zoom fixtures produced 5, 4, 1, 2, 3 and 5 audited pages respectively. 225 fixture measurements and 12 fixture zoom views passed. 543 responsive records, 1576 resize probes and 120 native zoom views passed. 29/30 primary matches, nine pixels at the previously documented edges. D in progress. Check regression.log, compat.log, scores.json and audit-seo.log before repeating anything. Resume final checks, review gallery and owner docs. Remain local.
+
+
+### D - Verification
+
+Final production export generated 8/8. 34/34 references, 23 content, four focused SEO, four JavaScript-disabled export audits, 13 internal targets, 12 local HTTP checks plus four social images, 283/283 Chromium and 48/48 compatibility tests passed. No skips. Fixture builds passed all four publication states and new/draft variations. Local Lighthouse 13.9.1 scored 100 for SEO, accessibility and best practices on all eight runs. Desktop performance 100 on all pages. Mobile 98, 89, 91 and 89 respectively. Inspect artifacts/review/5c/isolated.log and scores.json. The mobile study LCP gap is recorded for later authorization. Build and inspection only. No deployment.
+
+### E - Owner handoff
+
+[Engineering report](docs/ADVANCED_SEO_REVIEW.md) includes all changed paths, constraints and results. [Gallery](artifacts/review/5c/index.html) has 23 checked links and eight simulation/report pairs. See docs/SEO_ARCHITECTURE.md, docs/PERSONAL_BRAND_AUTHORITY.md and docs/SEARCH_ENGINE_REGISTRATION.md. Preserve the canonical .in origin and verified 5C work. Live redirects, search tools, schema service validation, account changes, inbox checks and physical review pending. Wait for owner visual approval of 5C. No authorization for 6.
 
 ## Milestone 5B · Final responsive refinement
 
@@ -70,7 +95,7 @@ The final single-worker suite passed 276/276 in 4.3 minutes with no skips. All 2
 
 ### E · Engineering handover
 
-[Report and changed paths](docs/SPLASH_REVIEW.md) · [Gallery](artifacts/review/4d/index.html) · [Local review](http://localhost:3000/). Open a fresh independent tab to review the intro once. The local gallery contains 109 unique images and three recordings. 13 modified and four new files, clean whitespace and no staged changes. The production domain https://techlead-ankan.com is recorded for future work only. 5A, 5B, 5C, 6 and 7 remain pending. Stop at owner visual approval of 4D. 4C live receipt and Reply-To still require owner confirmation.
+[Report and changed paths](docs/SPLASH_REVIEW.md) · [Gallery](artifacts/review/4d/index.html) · [Local review](http://localhost:3000/). Open a fresh independent tab to review the intro once. The local gallery contains 109 unique images and three recordings. 13 modified and four new files, clean whitespace and no staged changes. The production domain https://techlead-ankan.in is recorded for future work only. 5A, 5B, 5C, 6 and 7 remain pending. Stop at owner visual approval of 4D. 4C live receipt and Reply-To still require owner confirmation.
 
 ## Milestone 4C · Web3Forms
 
@@ -163,9 +188,9 @@ Read [AI_HANDOVER.md](AI_HANDOVER.md) and [AGENTS.md](AGENTS.md) when resuming. 
 | 4D · Cinematic Splash Screen | Owner approved at 46999b6 | A–E above | Physical device checks unconfirmed | See [4D report](docs/SPLASH_REVIEW.md) | 34/34 references, 17/17 content, lint, types, 6/6 build, 276/276 browser, 30 size and 30 pixel checks, native zoom, whitespace clean | Physical devices unverified | Preserve verified behavior. |
 | 5A · Modular Content Verification | Engineering verified, committed at 9b8785c | A–E above | Physical and live checks unconfirmed | See [5A report](docs/MODULAR_CONTENT_REVIEW.md) | 34/34 references, 23/23 content, lint, types, 6/6 build, 276/276 browser, 144 fixture views, 12 native zoom views, 30/30 exact comparisons, 14/14 mixed export HTTP checks, whitespace clean | Physical devices and live delivery unconfirmed | Preserve verified behavior. |
 | 5B · Final Responsive Refinement | Engineering verified; owner review pending | A–E | Manual visual approval, physical-device and screen-reader review | See [5B report](docs/FINAL_RESPONSIVE_REVIEW.md) | 283/283 full browser, 48/48 compatibility, 23/23 content, 34/34 references, 543 Chromium and 272 cross-engine measurements, 1576 resize probes, 120 native zoom, 225 fixture and 12 fixture zoom, 29/30 exact visual comparisons, lint, types, build, 12 HTTP and whitespace checks passed | Physical devices, assistive technology, live inbox and Reply-To unconfirmed | Review [gallery](artifacts/review/5b/index.html) and authorize 5C only after approval. |
-| 5C · Advanced SEO, Personal Branding and Global Search Discoverability | Pending | None | Review metadata, personal branding, structured data and discoverability | None | Not run | Production domain reserved for planning | After 5B approval and authorization, audit public identity and search requirements for https://techlead-ankan.com. |
+| 5C - Advanced SEO | Engineering verified | A-E | Owner visual review | See [report](docs/ADVANCED_SEO_REVIEW.md) | 4 static pages, 283 browser, 48 compatibility, 23 content, 4 SEO tests, 8 Lighthouse audits | Live registration and field verification pending | Await owner review. |
 | 6 · Complete QA and Performance Optimization | Pending | None | Lint, types, content, browser, static build, routes, motion, accessibility and performance | None | Not run | Requires implemented app and verified content | Run the acceptance suite and serve the export locally for direct-link and failure checks. |
-| 7 · Production Deployment, Domain Configuration and Search Engine Registration | Pending | None | Hosting, domain, launch, search registration, smoke tests and rollback | None | Not run | Explicit production access and approval required | After 6, verify release authorization and plan for https://techlead-ankan.com. |
+| 7 · Production Deployment, Domain Configuration and Search Engine Registration | Pending | None | Hosting, domain, launch, search registration, smoke tests and rollback | None | Not run | Explicit production access and approval required | After 6, verify release authorization and plan for https://techlead-ankan.in. |
 
 ## Milestone 4A Skills in Practice
 

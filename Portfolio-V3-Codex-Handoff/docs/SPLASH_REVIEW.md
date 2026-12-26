@@ -80,6 +80,6 @@ The first targeted run exposed floating point rounding in Chromium's derived 300
 - `docs/ARCHITECTURE.md`, `docs/ACCEPTANCE.md`, `docs/DESIGN.md`, `docs/EDIT_CONTENT.md`, `docs/REFERENCES.md`, `docs/reference-index.json` and new `docs/SPLASH_REVIEW.md`
 - `AI_HANDOVER.md` and `DEVELOPMENT_PROGRESS.md`
 
-The updated roadmap reserves https://techlead-ankan.com for future milestones. The local evidence folder is ignored. Use `artifacts/review/4d/release-full.log` and `release-full-results/.last-run.json` for the final result. Older logs document intermediate problems.
+The original domain plan at this checkpoint was superseded by the 5C owner correction. See [SEO architecture](SEO_ARCHITECTURE.md). The local evidence folder is ignored. Use `artifacts/review/4d/release-full.log` and `release-full-results/.last-run.json` for the final result. Older logs document intermediate problems.
 
 Suggested commit after manual approval is `feat(splash): add responsive once-per-tab cinematic intro`.

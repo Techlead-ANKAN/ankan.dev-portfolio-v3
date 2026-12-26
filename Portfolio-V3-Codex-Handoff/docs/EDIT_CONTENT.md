@@ -201,7 +201,7 @@ You may hide every employer or project or set every study to unpublished. Use `n
 
 `src/content/selectors.ts` filters visible records, safe URLs and media, resolves a project selection and generates published study parameters. `src/content/types.ts` describes what each data object accepts. A new field that needs presentation or a new animation sequence requires coordinated changes to the types, consumers and tests. The integrity CLI is in `tools/check-content.mjs`.
 
-For the planned SEO milestone, `studyParams(experiences)` and `studyParams(projects)` provide the public slugs. The route modules already derive titles and descriptions from the matching record. Future sitemap and canonical metadata can use these same selectors with `https://techlead-ankan.com` and the existing trailing-slash paths. `staticStudyParams` belongs to the build adapter and may include the temporary reserved not-found parameter. See the [content architecture](CONTENT_ARCHITECTURE.md) for the flow.
+
 
 ## Check before release
 
@@ -219,3 +219,9 @@ Run `npm run check:content`, `node --test tools/content.test.mjs`, `npm run lint
 | The form is unavailable | Check the separate Web3Forms build configuration in `.env.local` and restart or rebuild. The public email fallback is independent. |
 | The splash is absent after refresh | Open an independent new tab with normal motion enabled. The intro plays once per eligible tab session. |
 | A long heading wraps to multiple lines | Inspect the full page at phone, laptop and monitor sizes. Use normal page scrolling and verify the last control clears the ruler. |
+
+## Publishing for search
+
+Edit entries in the content collection. Keep each slug permanent and the title, summary, study title, introduction and media description specific to the work. The same publication selector powers metadata, route discovery, the sitemap and social assets. Experiences require explicit publication. Hidden entries and unpublished studies lose their detail URLs at the next clean build. Update public profiles in contact.socials only after verifying ownership. Use the [SEO architecture](SEO_ARCHITECTURE.md) for changes to the canonical origin or route families.
+
+Run `npm run build` then `npm run test:seo`. Open out/sitemap.xml and inspect the relevant out/social PNG at full size. Check the generated title, description, article heading and its overview link with JavaScript disabled. Reject duplicated snippets, broken links, false affiliations and unfinished public copy. Preserve 404 for retired paths unless an equivalent permanent replacement exists.
