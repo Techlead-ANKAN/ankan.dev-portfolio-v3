@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
 import { site } from "../content/site";
 import { sections } from "../components/sections";
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <SectionRuler initialIds={sections.map(section => section.id)} />
+        <Analytics />
       </body>
     </html>
   );
