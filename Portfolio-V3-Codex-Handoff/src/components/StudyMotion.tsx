@@ -48,7 +48,7 @@ export function StudyMotion({ media, title, flow }: { media: Media; title: strin
   const [time, setTime] = useState(14.45);
   return (
     <>
-      <PreviewPlayer id="study-motion" title={title} media={media} onTime={flow ? setTime : undefined} />
+      <PreviewPlayer priority id="study-motion" title={title} media={media} onTime={flow ? setTime : undefined} />
       {flow && <VerticalFlow flow={flow} time={time} />}
     </>
   );

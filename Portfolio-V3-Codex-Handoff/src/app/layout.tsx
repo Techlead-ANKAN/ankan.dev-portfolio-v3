@@ -12,6 +12,7 @@ import "./globals.css";
 import styles from "./layout.module.css";
 
 export const metadata: Metadata = {
+  icons: { icon: { url: new URL("/favicon.ico", origin), type: "image/x-icon", sizes: "64x64" } },
   metadataBase: new URL(origin),
 };
 

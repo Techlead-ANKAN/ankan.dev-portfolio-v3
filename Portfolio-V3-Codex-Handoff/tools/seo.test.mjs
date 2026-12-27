@@ -52,3 +52,18 @@ test("page graph references actual identified nodes", () => {
     verify(data)
   }
 })
+test("profile identity and social dimensions use explicit public values", () => {
+  for (const entry of [undefined, ...published()]) {
+    const graph = JSON.parse(structuredData(entry))["@graph"]
+    assert.deepEqual(graph[0].sameAs, [
+      "https://www.linkedin.com/in/ankan-maity/",
+      "https://github.com/Techlead-ANKAN",
+    ])
+    const preview = graph[2].primaryImageOfPage
+    assert.equal(preview.url, preview.contentUrl)
+    assert.equal(preview.url, presentation(entry).image.url)
+    for (const [field, value] of [["width",1200], ["height",630]]) {
+      assert.deepEqual(preview[field], { "@type": "QuantitativeValue", value, unitText: "px" })
+    }
+  }
+})

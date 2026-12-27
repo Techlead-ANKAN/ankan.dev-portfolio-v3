@@ -1,5 +1,8 @@
 # 5C engineering report - Advanced SEO and global discovery
 
+**Subsequent owner PDF review.** The [Semrush remediation](SEMRUSH_REMEDIATION.md) supersedes the initial snippet, graph image dimensions, social file generation, favicon and mobile lab observations below. Vercel domain approval remains pending.
+
+
 Engineering complete. Owner review pending. Production verification remains open.
 
 ## Initial findings and scope

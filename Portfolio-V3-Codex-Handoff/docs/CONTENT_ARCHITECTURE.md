@@ -58,3 +58,7 @@ For copy-ready examples and the preview workflow, see [the editing guide](EDIT_C
 Edit entries in the content collection. Keep each slug permanent and the title, summary, study title, introduction and media description specific to the work. The same publication selector powers metadata, route discovery, the sitemap and social assets. Experiences require explicit publication. Hidden entries and unpublished studies lose their detail URLs at the next clean build. Update public profiles in contact.socials only after verifying ownership. Use the [SEO architecture](SEO_ARCHITECTURE.md) for changes to the canonical origin or route families.
 
 Run `npm run build` then `npm run test:seo`. Open out/sitemap.xml and inspect the relevant out/social PNG at full size. Check the generated title, description, article heading and its overview link with JavaScript disabled. Reject duplicated snippets, broken links, false affiliations and unfinished public copy. Preserve 404 for retired paths unless an equivalent permanent replacement exists.
+
+## 5C external audit follow-up
+
+The four social previews are static Next routes. Edit src/app/social/[card]/route.ts for their template. Keep the identity summary concise and check public identity URLs when editing contact.socials. Use npm run build followed by npm run test:seo. See [Semrush follow-up](SEMRUSH_REMEDIATION.md).

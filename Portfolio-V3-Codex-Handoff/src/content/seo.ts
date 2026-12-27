@@ -41,6 +41,7 @@ export function pageMetadata(entry?: Published): Metadata {
 
 export function structuredData(entry?: Published) {
   const { title, description, url, image, name } = presentation(entry)
+  const pixels = (value: number) => ({ "@type": "QuantitativeValue", value, unitText: "px" })
   const person = { "@id": absolute("/#person") }
   const website = { "@id": absolute("/#website") }
   const page = { "@id": url + "#page" }
@@ -49,11 +50,11 @@ export function structuredData(entry?: Published) {
   const graph: Record<string, unknown>[] = [
     { ...person, "@type": "Person", name: fullName, alternateName: brand, url: absolute("/"),
       description: identity.profession, homeLocation: { "@type": "City", name: "Kolkata, West Bengal, India" },
-      sameAs: publicLinks(contact.socials).map(link => link.url) },
+      sameAs: publicLinks(contact.socials).filter(link => ["GitHub", "LinkedIn"].includes(link.label)).map(link => link.url) },
     { ...website, "@type": "WebSite", name: brand, alternateName: fullName, url: absolute("/"), publisher: person, inLanguage: site.language },
     { ...page, "@type": entry ? "WebPage" : "ProfilePage", name: title, description, url,
       inLanguage: site.language, isPartOf: website, author: person, mainEntity: entry ? work : person,
-      primaryImageOfPage: { "@type": "ImageObject", contentUrl: image.url, width: image.width, height: image.height },
+      primaryImageOfPage: { "@type": "ImageObject", url: image.url, contentUrl: image.url, width: pixels(image.width), height: pixels(image.height) },
       ...(entry && { breadcrumb: trail }) },
   ]
   if (entry) {

@@ -66,7 +66,14 @@ function useSections(initialIds: string[], fixed?: string) {
       schedule();
     }
 
-    const changes = new MutationObserver(discover);
+    // Changes within a panel (playback, validation, project switches) do
+    // not change navigation. ResizeObserver already covers layout changes.
+    const containsSection = (node: Node) => node instanceof Element &&
+      (node.matches("section[id]") || node.querySelector("section[id]"));
+    const changes = new MutationObserver(records => {
+      if (records.some(record => Array.from(record.addedNodes).some(containsSection) ||
+          Array.from(record.removedNodes).some(containsSection))) discover();
+    });
     changes.observe(main, { childList: true, subtree: true });
     discover();
     // A reload during the splash can leave WebKit at the top even though

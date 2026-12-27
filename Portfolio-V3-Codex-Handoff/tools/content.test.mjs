@@ -223,7 +223,8 @@ test("message limits and field names match the three visitor inputs", () => {
     ["name", 100], ["email", 254], ["message", 5000],
   ])
   assert.ok(contact.form.fields.every(f => f.missing.trim()))
-  assert.match(contact.form.privacy, /Web3Forms/)
+  assert.match(contact.form.privacy, /contact details to reply/)
+  assert.doesNotMatch(contact.form.privacy + contact.form.feedback.success, /Web3Forms/i)
   assert.match(contact.form.noScript, /JavaScript/)
 })
 

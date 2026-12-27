@@ -1,5 +1,6 @@
 "use client";
 
+import { preload } from "react-dom";
 import { PlaybackVisibility } from "./PlaybackScope";
 import { useContext, useEffect, useRef, useState } from "react";
 import { site } from "../content/site";
@@ -11,10 +12,11 @@ type Props = {
   title: string;
   media: Media;
   replay?: boolean;
+  priority?: boolean;
   onTime?: (seconds: number) => void;
 };
 
-export function PreviewPlayer({ id, title, media, onTime, replay }: Props) {
+export function PreviewPlayer({ id, title, media, onTime, replay, priority }: Props) {
   const visible = useContext(PlaybackVisibility);
   const video = useRef<HTMLVideoElement>(null);
   const [intent, setIntent] = useState<"auto" | "play" | "pause">("auto");
@@ -23,6 +25,9 @@ export function PreviewPlayer({ id, title, media, onTime, replay }: Props) {
   const [failed, setFailed] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const poster = media.poster ?? media.src.replace(/\.mp4$/i, ".webp");
+
+  // Detail films are the initial visual. Keep offscreen overview posters lazy.
+  if (priority) preload(poster, { as: "image", fetchPriority: "high" });
 
   useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -87,6 +92,7 @@ export function PreviewPlayer({ id, title, media, onTime, replay }: Props) {
           muted
           playsInline
           loop={site.motion.videoLoop}
+          poster={priority ? poster : undefined}
           preload="none"
           aria-hidden="true"
           onTimeUpdate={onTime && (event => onTime(event.currentTarget.currentTime))}

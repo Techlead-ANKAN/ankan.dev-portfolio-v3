@@ -27,7 +27,11 @@ try {
   assert.deepEqual(urls, pages.map(p => p.url))
   const robots = await readFile("out/robots.txt", "utf8")
   assert(robots.includes("User-Agent: *\nAllow: /") && robots.includes("Sitemap: "+origin+"/sitemap.xml"))
-  const links = new Set(["/robots.txt","/sitemap.xml"])
+  const links = new Set(["/robots.txt","/sitemap.xml","/favicon.ico"])
+  const icon = await readFile("out/favicon.ico")
+  assert.equal(icon.readUInt16LE(2), 1)
+  assert.equal(icon[6], 64)
+  assert.equal(icon[7], 64)
   const sets = ["title","description","url"].map(() => new Set())
   for (const expected of pages) {
     const response = await page.goto(base + expected.path)
@@ -46,6 +50,15 @@ try {
       }
     })
     assert.equal(row.lang,"en")
+    assert.equal(await page.locator('link[rel="icon"]').getAttribute("href"), origin+"/favicon.ico")
+    assert.match(await page.locator('meta[name="viewport"]').getAttribute("content"), /width=device-width/)
+    assert.equal(await page.locator('img:not([alt])').count(), 0)
+    if (expected.path === "/") assert(row.description.length <= 130)
+    const primary = row.graph[2].primaryImageOfPage
+    assert.equal(primary.url, expected.image.url)
+    for (const dim of ["width","height"]) {
+      assert.deepEqual(primary[dim], {"@type":"QuantitativeValue", value:expected.image[dim], unitText:"px"})
+    }
     assert.equal(row.h1,1)
     assert.equal(row.canonicalCount,1)
     assert.equal(row.robots,"index, follow")

@@ -65,7 +65,7 @@ export function ProjectPreview({ media, title, detail = false }: { media: Media;
         onKeyDown={handleKey}
       >
         <div className={styles.picture} data-toolbar={detail && !expanded ? true : undefined}>
-          <PreviewPlayer id="project-motion" title={title} media={media} replay />
+          <PreviewPlayer priority={detail} id="project-motion" title={title} media={media} replay />
         </div>
         <button
           ref={toggle}

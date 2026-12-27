@@ -28,7 +28,7 @@ function Cable() {
     observer.observe(frame.current!);
     return () => observer.disconnect();
   }, []);
-  const artwork = <Image src={contact.cable} width={1008} height={1042} alt="" unoptimized />;
+  const artwork = <Image src={contact.cable} width={1008} height={1042} alt="" role="presentation" unoptimized />;
   return (
     <div className={styles.cable} ref={frame}>
       {near && artwork}

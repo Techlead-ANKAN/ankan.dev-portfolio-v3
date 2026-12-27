@@ -2,6 +2,16 @@
 
 **5C engineering verified. Owner visual review pending.** https://techlead-ankan.in/ is the official worldwide portfolio.
 
+## 5C remediation - Semrush follow-up
+
+A. User-supplied Free SEO Checker PDF in docs matches the Downloads original. Read-only production probes in artifacts/review/5c-remediation/live.json and www.json expose the apex 308 to www but apex canonical and sitemap. Stop any release until the owner corrects the primary host. Public GitHub confirmed. LinkedIn was rate-limited after normalization. No DNS, redirects or external accounts changed.
+
+B. Retained https://techlead-ankan.in/. Updated src/content/site.ts and seo.ts, src/app/layout.tsx, src/components/PreviewPlayer.tsx, ProjectPreview.tsx, StudyMotion.tsx, SectionRuler.tsx, sections/Contact.tsx, sections/Skills.tsx and tools/audit-seo.mjs. Explicit production icon, 122-character summary, typed image dimensions, two identity profiles, decorative artwork semantics, detail-only high priority image hints and reduced animation/observer contention. Local release built, four static pages and 14 targets passed. Native vocabulary scan, Lighthouse reports, 48 layout views and local event measurements saved. See docs/SEMRUSH_REMEDIATION.md. Resume at regression.log and compat.log with one worker. Keep owner PDF untracked. No release or next stage.
+
+### C - Final checks and owner hold
+
+The read-only review also found four production 404s for the share images on www. src/app/social/[card]/route.ts now prerenders cards during Next route generation. tools/social.mjs checks output dimensions and stale files. npm run build 12/12. 4/4 HTML and 14 local targets, 23 content, 5 focused SEO, 283 single-worker regression, 48 cross-engine checks, 225 modular fixture views, all five publication scenarios, 14 mixed path checks, 30/30 exact visual pairs, lint/types and whitespace passed. All eight local SEO/accessibility/best practices categories scored 100. Mobile performance 96/96/98/92. Maximum measured local interaction 104 to 96ms. Public INP remains unknown. See [findings](docs/SEMRUSH_REMEDIATION.md) and [local reports](artifacts/review/5c-remediation/index.html). Check artifacts/review/5c-remediation/regression.log, compat.log, native-build.log, static-final.log and preview.json first after interruption. Local preview at 127.0.0.1:4173. Owner must remove apex-to-www before reversing the redirect and confirm share assets after authorization. No live changes. Await manual 5C approval.
+
 ## 5C A - Owner correction
 
 Clean tracked baseline including Analytics. Historical .com planning superseded by https://techlead-ankan.in worldwide English. Static export, existing selectors and trailing slashes retained. Basic head only, no crawl files. 34 references checked. Next implement metadata and graph.

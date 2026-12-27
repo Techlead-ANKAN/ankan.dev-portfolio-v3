@@ -30,3 +30,7 @@ Record an initial baseline immediately after launch, including the launch date, 
 Location, language, device, time and personalization affect results. Average position is an aggregate. No ranking, eligibility, indexing or AI citation is guaranteed.
 
 Official resources: [Google verification](https://support.google.com/webmasters/answer/9008080), [canonical consolidation](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls), [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [Bing Webmaster Tools](https://www.bing.com/webmasters/), [Bing sitemaps](https://www.bing.com/webmasters/help/sitemaps-3b5cf6ed), [IndexNow](https://www.indexnow.org/documentation).
+
+## 5C external audit follow-up
+
+Owner approval required before changing hosting. The live apex redirected to www at inspection, conflicting with all four apex canonicals. Verify direct 200 for the apex before redirecting www to it. Check the icon and each listed card after release. See [Semrush findings and safe host order](SEMRUSH_REMEDIATION.md).

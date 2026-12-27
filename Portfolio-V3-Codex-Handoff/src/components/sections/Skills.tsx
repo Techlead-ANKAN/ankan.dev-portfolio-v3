@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useEffect, useRef, useState } from "react";
+import { startTransition, useContext, useEffect, useRef, useState } from "react";
 import { skills, type SkillGroup } from "../../content/skills";
 import { PlaybackScope, PlaybackVisibility } from "../PlaybackScope";
 import { frameAt, progress } from "./skillTimeline";
@@ -37,7 +37,8 @@ function useWorkflow() {
       if (now - last >= 1000 / 30) {
         elapsed.current = (elapsed.current + (now - last) / 1000) % flow.duration;
         last = now;
-        setSeconds(elapsed.current);
+        const position = elapsed.current;
+        startTransition(() => setSeconds(position));
       }
       id = requestAnimationFrame(tick);
     }
