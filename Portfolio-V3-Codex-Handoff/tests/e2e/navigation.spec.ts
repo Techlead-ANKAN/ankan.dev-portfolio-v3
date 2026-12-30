@@ -38,6 +38,10 @@ test("export has six live anchors and keyboard focus", async ({ page }) => {
   await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: home.action.label })).toBeFocused();
+  await page.keyboard.press("Tab");
+  const blog = page.locator("#home").getByRole("link", { name: "Blog" });
+  await expect(blog).toBeFocused();
+  await expect(blog).toHaveAttribute("href", "/blog/");
   for (const control of await page.locator("#experience a, #experience button, #projects [aria-selected=true], #project-panel button, #project-panel a, #skills button, #contact summary, #contact ul a").all()) {
     await page.keyboard.press("Tab");
     await expect(control).toBeFocused();

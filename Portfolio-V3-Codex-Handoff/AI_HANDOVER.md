@@ -1,5 +1,51 @@
 # AI handover · Portfolio V3
 
+## BLOG-CORRECTION-01 · engineering complete, owner visual approval pending
+
+PDF navigation follow-up verified. Reviewed LI-004 at [localhost:4213](http://localhost:4213/blog/how-failed-logins-reveal-existing-accounts/#media). Multi-page PDFs now have previous and next arrows, a counter and arrow-key support in both views. See [PDF review](docs/BLOG_REVIEW.md#pdf-page-navigation) for the affected files and tests. Source entries and assets remain untouched. If the preview expires, use `npm run blog:review -- --drafts`. Next action is owner review of the three-page draft and the outstanding layout approval. No release actions.
+
+Final checkpoint. The layout, anchor and cold-load corrections are verified. Review [the evidence and manual checklist](docs/BLOG_REVIEW.md) before any further work. At 1536×730 the three owner cards end at y667 and LI-001's first section ends at y506. The six examples fit through y1236 at 2560×1440. All ten matched phone comparisons were byte-identical. At 412×823 all 15 delayed-font tests retained title height and article position. LI-003's final mobile Lighthouse median CLS was zero.
+
+Changed `src/app/blog/page.tsx`, `src/components/blog/blog.module.css`, `src/components/blog/Controls.tsx`, `tools/check-blog.mjs`, `AGENTS.md`, `docs/DESIGN.md`, `docs/BLOG_REVIEW.md` and both tracking files. The owner added LI-003 and LI-004 during the work. The local export includes LI-003 alone. LI-001, LI-002 and LI-004 remain drafts. Preserve records and media, other pending work and the existing module configuration.
+
+Verification passed for 34 references, 27 Node tests, lint, TypeScript, 14/14 static generation tasks, five SEO tests and public route audit. Final blog checks passed on all three engines, including 144 fixture, 240 owner and 96 public geometry checks, 16 native zoom cases and 14 automated accessibility scans. Reused 283 portfolio passes and 33 navigation/responsive reruns. See `artifacts/review/correction/current/`, `regression.log` and `nav-final.log`.
+
+Next action is manual owner review on physical devices at http://127.0.0.1:4223/blog/ and http://127.0.0.1:4221/blog/ with screenshots at http://127.0.0.1:4224/ and the local release at http://127.0.0.1:4225/blog/. See the report to restart previews. No staging, commit, push, deployment or subsequent milestone. Earlier checkpoints below are historical.
+
+### Resumption history
+
+Checkpoint 4. The prior run finished the fallback exports, viewport checks and screenshots after checkpoint 3. Source comparison confirmed LI-003 is now published locally while LI-001 and LI-002 remain drafts. The release export must contain only the owner's valid-jwt-access-denied article. Production build, SEO, lint, typecheck and 27 tests passed after refreshing that input. The matching template and media are covered by the earlier 283 portfolio regressions and 33 navigation/responsive reruns.
+
+At 412×823 the original review story and both drafts kept their line counts under a forced font delay. The new LI-003 heading moved 34.55px. Applied an 11em headline measure below 28rem in `src/components/blog/blog.module.css`. Resume by checking the three isolated builds, production and article verification under `artifacts/review/correction/current/`. Repeat delayed-font checks and update the gallery, blog review and both logs. Do not modify the owner's records, publication dates or module settings.
+
+### Earlier checkpoints
+
+Checkpoint 3. All 283 portfolio tests passed on one worker. Fixed premature WebKit input and incorrect section highlighting in `src/components/blog/Controls.tsx`. The 24-size review checks and anchor checks now pass in Chromium, WebKit and Firefox. In each engine both drafts and their listing passed 48 geometry checks at DPR 1.25. All ten phone listing PNG pairs were byte-identical. Measured full prose lines reached 87 characters, so the final CSS uses a 55ch measure and 57rem shell. Resume by confirming `*-55.log`, `screenshots.log`, final build and SEO, then refresh the review pointers and repeat the blog browser checks, native zoom, accessibility and screenshot comparisons on these exact builds. No article changes. Owner visual approval remains pending.
+
+Checkpoint 2. Updated `src/components/blog/blog.module.css`, removed the index's short-title attribute from `src/app/blog/page.tsx` and expanded `tools/check-blog.mjs` for complete rows, readable sections, active anchors, nonzero scroll restoration and unbroken numbering. All 27 content tests, type checking, production export, SEO, three isolated exports and Chromium's six-story checks passed. Resume from `artifacts/review/correction/` with browser logs, the one-worker regression log, comparison measurements, zoom, lint, accessibility and final documentation. Earlier servers may still point to old builds until review URLs are refreshed.
+
+Checkpoint 1. The owner rejected the previous desktop proportions. Verified 34/34 reference files and matched the previous static preview CSS and draft source to the current working files. Captured both owner drafts and six review stories at 16 CSS sizes in `artifacts/review/correction/before/`. At 1536×730 the first six-story row ended at 1095px, LI-001's first section ended at 805px and three sidebar numbers wrapped. At 2560×1440 the second row ended at 2070px. Next bound blog typography and preview height, fix number tracks, rebuild all three isolated exports and run regressions. Preserve both drafts and the phone index. No release or staging.
+
+## Previous blog integration · superseded visual review
+
+The latest owner requirements supersede earlier ruler and one-column blog instructions. Both blog routes omit portfolio navigation. The listing uses two compact phone columns, two full tablet columns and three laptop or monitor columns. Main portfolio navigation remains unchanged. See [blog review](docs/BLOG_REVIEW.md) for changed paths, commands, evidence, performance, known limitations and the acceptance checklist. Use [Edit content](docs/EDIT_CONTENT.md#publish-an-engineering-note) for the next article.
+
+Final checkpoint D. The fresh production build, lint, typecheck, 34 references, 26 Node tests, five SEO tests and all 283 browser regressions passed. The isolated builds passed 108 responsive checks, three-engine media tests, native zoom and accessibility checks. Median mobile index lab LCP fell from 2.623 s to 1.516 s. Results are in artifacts/review/notes/compact-*. Real-user metrics, physical devices, public indexing and owner approval remain open.
+
+Next action is owner review at http://127.0.0.1:4211/blog/ and http://127.0.0.1:4214/ with gallery media at http://127.0.0.1:4212/blog/login-response-times/. If needed, restart the reference previews with npm run blog:review and npm run blog:review -- --gallery in separate terminals. Production has zero approved articles. Do not promote fixtures, invent dates, stage, commit or deploy. Keep the 5C domain hold.
+
+### Historical checkpoints, superseded by D
+
+Recovery C. Compact index and Back links passed 36 layout checks in each of Chromium, Firefox and WebKit. All six reference routes and the seventh gallery route passed direct entry, no-script and interaction checks. Reconfirmed 16 native zoom combinations, 80 portfolio views, eight axe scans, 34 original references, a byte-identical PDF download, and no drafts or reserved routes in the 72-file release. An isolated one-publication export passed SEO and exclusion checks. The earlier mobile benchmark is preserved under pre-compact. Resume with compact-regression.log, compact-scores.json and the final report. The review gallery runs on 127.0.0.1:4214.
+
+Recovery B. Restored both SectionRuler sources to their original content. PortfolioNavigation now omits the ruler and floating button from blog HTML. The index has Back to Portfolio and a compact two-column phone grid with three-line title limit. Full articles retain their contents links and Back to Blog. Updated card sizing and AVIF preparation, browser navigation and hit-area tests. Fresh production build and 26 Node tests passed. Next inspect compact-capture.log, run the three-engine checks and record the fresh one-worker suite and LCP. Keep pre-compact evidence separate.
+
+Recovery A. Rechecked the existing diff, guides, source, static export and saved reports. The six-story preview, gallery, zero-post production guard and 283-test portfolio suite were intact. Prior evidence is under artifacts/review/notes/pre-compact. The owner now requires no portfolio navigation on either blog route and a two-column phone listing. Next change the layout boundary, back links and responsive card styling, then rebuild both review exports and repeat validation. Do not release.
+
+Started from clean 33a5568 after owner revert. Read both guides and measured the two original PNGs. Added typed editorial records, isolated fixtures, prebuild media processing, static index and article, Home CTA, floating gutter link, six unchanged ruler destinations, discovery and regression checks. Release records remain empty until the owner approves articles and dates. Keep the existing 5C domain hold.
+
+The first pass exposed an edge link intercepting a mobile tap, obsolete single-Home-link assumptions and a WebKit missing-image test using a warm cache. Corrections are in the working tree. Continue from artifacts/review/notes/final.log and the AVIF review builds. No staging, publication or infrastructure edits.
+
 **5C engineering verified. Owner visual review pending.** https://techlead-ankan.in/ is the official worldwide portfolio.
 
 ## 5C remediation - Semrush follow-up

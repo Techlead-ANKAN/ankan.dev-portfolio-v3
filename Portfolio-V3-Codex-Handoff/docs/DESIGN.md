@@ -21,6 +21,17 @@ These ranges are implementation starting points. Let content wrap earlier if nee
 
 ## Responsive rules
 
+### Editorial layout checks
+
+For future pages and content changes, record actual browser inner width, inner height, zoom, DPR and safe insets. Account for browser chrome and display scaling once, through the usable viewport. Choose bounds for each heading, reading measure, control, gap and illustration separately. Check visual density and the first meaningful content at scroll zero. Allow reflow and natural scrolling on short screens and at increased zoom. Compare approved mobile views independently before changing any shared rule.
+
+- On the blog index retain two compact phone columns below 700 CSS px, two full tablet columns and three columns from 1024 px. Keep the phone listing visually stable. Use 36–42 px laptop and 40–48 px monitor headings, 20–24 px card titles, 14–16 px excerpts and 11–13 px labels as normal-zoom targets for larger screens.
+- At 100% check all three first-row bottoms at 1366×768, 1440×700 and 1536×730. At 2560×1300 and 2560×1440 verify all six cards including the gap between rows. Leave at least 16 CSS px below the required row. Measure actual category and filter wrapping. Let each row align its previews to the longest visible text. Limit only listing titles and excerpts to three lines. Keep the original poster contained, with full detail available through Expand.
+- On articles bound the title to 48 px, headings to 28 px and body to 16–18 px at default settings. Sample real mixed-case line lengths near 65–75 characters. A CSS ch measures the zero glyph and can overestimate the required width. Preserve the full title and body. Show the first meaningful section early and keep the contents number in a shared nonshrinking column. Test long labels, anchored keyboard jumps and active highlighting at the document end.
+- Use both the owner's draft preview and at least six isolated examples, including PDF and gallery cases. Verify geometry in the [blog review](BLOG_REVIEW.md), test the phone screenshots for regressions and request owner review on real devices before release. Keep the portfolio ruler and floating Blog link outside the reading routes.
+
+### Portfolio composition
+
 At short landscape sizes, account for width and available height together. The tested 36rem–64rem width band at up to 30rem height uses a 64px ruler and independently bounded split compositions where the content permits. Workflow diagrams and long case studies retain vertical scrolling. Keep portrait, laptop and monitor proportions independently calibrated. At effective widths below 240px, allow media toolbar labels and controls to wrap onto separate rows. Preserve the intentional shared maximum width on ultrawide displays.
 
 These apply to every new section and long case study. Compare the unmodified references and current browser at 100% across the [review matrix](ACCEPTANCE.md#responsive-review-gate). Preserve successful layouts. Record the owner's concern and measured reason for each change. Calibrate title, text, labels, controls, artwork, whitespace and grouping individually. Avoid transforms, CSS zoom, global type reductions, forced one-screen heights and hidden overflow as fitting techniques.

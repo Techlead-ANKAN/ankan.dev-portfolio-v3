@@ -24,7 +24,10 @@ try {
     if (doc.querySelector("parsererror") || doc.documentElement.namespaceURI !== "http://www.sitemaps.org/schemas/sitemap/0.9") throw Error("Invalid sitemap")
     return Array.from(doc.querySelectorAll("loc"), el => el.textContent)
   }, xml)
-  assert.deepEqual(urls, pages.map(p => p.url))
+  const blog = JSON.parse(await readFile(".blog-cache/articles.json", "utf8"))
+  const paths = ["/blog/", ...blog.posts.map(p => "/blog/" + p.slug + "/")]
+  const indexable = !blog.review && blog.posts.length > 0
+  assert.deepEqual(urls, [...pages.map(p => p.url), ...(indexable ? paths.map(path => origin + path) : [])])
   const robots = await readFile("out/robots.txt", "utf8")
   assert(robots.includes("User-Agent: *\nAllow: /") && robots.includes("Sitemap: "+origin+"/sitemap.xml"))
   const links = new Set(["/robots.txt","/sitemap.xml","/favicon.ico"])
@@ -127,8 +130,45 @@ try {
       }
     }
   }
+  for (const [i, path] of paths.entries()) {
+    const post = blog.posts[i - 1]
+    assert.equal((await page.goto(base + path)).status(), 200)
+    assert.equal(await page.locator("h1").count(), 1)
+    assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"), origin + path)
+    const meta = name => page.locator('meta[name="' + name + '"],meta[property="' + name + '"]').getAttribute("content")
+    assert.equal(await meta("robots"), indexable ? "index, follow" : "noindex, follow")
+    assert.equal(await meta("og:url"), origin + path)
+    assert.equal(await meta("og:type"), post ? "article" : "website")
+    assert.equal(await meta("twitter:card"), "summary_large_image")
+    const image = new URL(await meta("og:image"))
+    assert.equal(image.origin, origin)
+    assert.equal(await meta("twitter:image"), image.href)
+    assert(await meta("og:image:alt"))
+    links.add(image.pathname)
+    for (const tag of ["og", "twitter"]) {
+      assert.equal(await meta(tag + ":title"), await page.title())
+      assert.equal(await meta(tag + ":description"), await meta("description"))
+    }
+    const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())["@graph"]
+    const node = graph.at(-1)
+    assert.equal(node.url, origin + path)
+    assert.equal(node.author.name, fullName)
+    if (post) {
+      assert.equal(node["@type"], "BlogPosting")
+      assert.equal(node.headline, post.title)
+      assert.equal(node.mainEntityOfPage, node.url)
+      assert.equal(node.image, image.href)
+      assert.equal(node.datePublished, post.publishedAt)
+      assert.equal(node.dateModified, post.updatedAt)
+      if (post.media.type === "pdf") links.add(post.media.src)
+    } else {
+      assert.equal(node["@type"], "Blog")
+      assert.deepEqual(await page.locator("main h2 a").evaluateAll(nodes => nodes.map(a => a.getAttribute("href"))), paths.slice(1))
+    }
+  }
+  console.log(paths.length, "blog pages passed")
   for(const path of links) assert.equal((await fetch(base+path)).status,200,path)
-  for(const area of ["experience","projects"]) {
+  for(const area of ["experience","projects","blog"]) {
     for(const suffix of ["","index.txt"]) assert.equal((await fetch(base+"/"+area+"/__no-published-studies__/"+suffix)).status,404)
   }
   assert(!(await readdir("out",{recursive:true})).some(path=>path.includes("__no-published-studies__")))

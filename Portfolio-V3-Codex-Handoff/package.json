@@ -7,7 +7,9 @@
   },
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node tools/check-content.mjs",
+    "predev": "node tools/prepare-blog.mjs",
+    "prebuild": "node tools/check-content.mjs && node tools/prepare-blog.mjs",
+    "blog:review": "node tools/blog-review.mjs",
     "check:content": "node tools/check-content.mjs",
     "build": "next build",
     "postbuild": "node tools/finalize-export.mjs && node tools/social.mjs",
@@ -35,6 +37,7 @@
     "@types/react-dom": "19",
     "eslint": "10.17.0",
     "eslint-plugin-react-hooks": "7.1.1",
+    "pdfjs-dist": "6.5.438",
     "sirv-cli": "3",
     "typescript": "6.0.x",
     "typescript-eslint": "8.76.0"

@@ -8,7 +8,7 @@ import { studyParams } from "../src/content/selectors.ts"
 // Next emits a not-found document for the reserved empty-collection parameter.
 // Remove only that generated directory so a static host returns its normal 404.
 const out = fileURLToPath(new URL("../out/", import.meta.url))
-for (const [segment, entries] of [["experience", experiences], ["projects", projects]]) {
+for (const [segment, entries] of [["experience", experiences], ["projects", projects], ["blog", []]]) {
   if (studyParams(entries).length) continue
   const parent = path.join(out, segment)
   const reserved = path.join(parent, "__no-published-studies__")

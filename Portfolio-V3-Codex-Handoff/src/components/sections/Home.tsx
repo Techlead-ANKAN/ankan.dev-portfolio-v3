@@ -29,6 +29,12 @@ export function Home() {
               <path d="M2 18 18 2M5 2h13v13" />
             </svg>
           </SectionAction>
+          <SectionAction className={styles.notes} href="/blog/">
+            Blog
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <path d="M2 18 18 2M5 2h13v13" />
+            </svg>
+          </SectionAction>
         </div>
         <SoftwareStack />
       </div>

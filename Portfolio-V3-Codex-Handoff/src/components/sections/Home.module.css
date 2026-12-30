@@ -75,6 +75,7 @@
   letter-spacing: -0.036em;
 }
 
+.notes,
 .action {
   display: inline-flex;
   align-items: center;
@@ -98,6 +99,21 @@
   outline-color: var(--ink);
 }
 
+.notes {
+  min-inline-size: 44px;
+  padding-inline: 0.25em;
+  margin-inline-start: clamp(8px, 1.8cqw, 1.5rem);
+  color: var(--ink);
+  background: transparent;
+  gap: 0.45em;
+}
+
+.notes:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+.notes svg,
 .action svg {
   flex: none;
   width: 1em;
@@ -122,6 +138,7 @@
     margin-block-start: 2.25em;
   }
 
+  .notes,
   .action {
     font-size: 1.125rem;
     margin-block-start: 2em;
@@ -160,6 +177,7 @@
     font-size: clamp(1rem, min(1.62cqw, var(--usable-height) * 0.033), 1.875rem);
   }
 
+  .notes,
   .action {
     margin-block-start: 1.8em;
     font-size: clamp(0.9375rem, 1.36cqw, 1.5rem);
@@ -195,6 +213,7 @@
     font-size: clamp(1rem, 2.4cqw, 1.125rem);
   }
 
+  .notes,
   .action {
     margin-block-start: 0.9em;
     font-size: 1rem;

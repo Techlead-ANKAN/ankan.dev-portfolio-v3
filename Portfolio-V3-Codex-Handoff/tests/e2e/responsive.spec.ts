@@ -27,7 +27,10 @@ for (const [width, height] of [[667,375], [844,390], [877,393]]) {
     await page.setViewportSize({ width, height });
     await enter(page, "/#home", "/Home");
     await split(page, "#home h1", "#home figure");
-    const cta = (await page.locator("#home a").boundingBox())!;
+    const cta = (await page.locator('#home a[href="/#projects"]').boundingBox())!;
+    const blog = (await page.locator('#home a[href="/blog/"]').boundingBox())!;
+    expect(blog.x).toBeGreaterThan(cta.x + cta.width);
+    expect(blog.y).toBeCloseTo(cta.y, 0);
     const ruler = (await page.locator("nav").boundingBox())!;
     expect(cta.y + cta.height + 4).toBeLessThan(ruler.y);
     expect(ruler.y + ruler.height).toBeCloseTo(height, 0);
@@ -88,7 +91,7 @@ for (const [width, height] of [[390,844], [844,390], [1440,900]]) {
     });
     await enter(page, "/#home", "/Home");
     await expect(page.locator("#splash")).toBeHidden();
-    await page.locator("#home a").click();
+    await page.locator('#home a[href="/#projects"]').click();
     await expect(page.locator("nav [aria-current]")).toHaveText("/Projects");
     await expect(page.locator("#project-inventory-api")).toHaveAttribute("aria-selected", "true");
     await page.locator("#project-nexchat").click();

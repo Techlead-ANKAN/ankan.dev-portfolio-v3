@@ -1,0 +1,49 @@
+/* Keep the tab in the existing outside margin, including during scroll. */
+.link {
+  position: fixed;
+  right: env(safe-area-inset-right);
+  top: calc(var(--usable-height) * 0.5);
+  translate: 0 -50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  writing-mode: vertical-rl;
+  block-size: clamp(22px, var(--gutter) - 6px, 44px);
+  padding-inline: 1em;
+  border: var(--hairline);
+  border-right: 0;
+  border-radius: var(--radius) 0 0 var(--radius);
+  color: var(--ink);
+  background: var(--paper);
+  font: var(--weight-medium) clamp(0.8rem, 1vw, 1rem)/1 var(--font-body);
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  transition:
+    border-color 0.18s,
+    background-color 0.18s;
+}
+.link svg {
+  width: 0.88em;
+  height: 0.88em;
+  color: var(--accent);
+}
+.link:hover {
+  border-color: var(--ink);
+  background: white;
+}
+.link:focus-visible {
+  outline-offset: -2px;
+}
+:global(body:has(dialog[open])) .link {
+  display: none;
+}
+@media (min-width: 94rem) {
+  .link {
+    writing-mode: horizontal-tb;
+    right: max(env(safe-area-inset-right), (var(--gutter) - 5.25rem) / 2);
+    inline-size: 5.25rem;
+    border: var(--hairline);
+    border-radius: var(--radius);
+  }
+}

@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
 import { site } from "../content/site";
 import { sections } from "../components/sections";
-import { SectionRuler } from "../components/SectionRuler";
+import { PortfolioNavigation } from "../components/blog/BlogButton";
 import { AnkanSplash } from "../components/AnkanSplash";
 import "@fontsource-variable/inter";
 import "../content/theme.css";
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main" tabIndex={-1} className={styles.main}>
           {children}
         </main>
-        <SectionRuler initialIds={sections.map(section => section.id)} />
+        <PortfolioNavigation initialIds={sections.map(section => section.id)} />
         {process.env.VERCEL_ENV === "production" && <Analytics />}
       </body>
     </html>

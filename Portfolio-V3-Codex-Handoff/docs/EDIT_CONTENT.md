@@ -26,6 +26,41 @@ Open `Portfolio-V3-Codex-Handoff` in VS Code. Open **src/content** in the Explor
 
 All paths in the table are relative to `src/content/`. The types and selectors describe how data is interpreted. Routine edits take place in the other eight files.
 
+## Publish an engineering note
+
+1. Save the approved LinkedIn file under `src/content/blog/media/`. Create this folder if necessary. Do not change the references or put drafts in public. Use simple case-exact filenames with letters, digits, hyphens or underscores. Nested directories work. Commit only approved source assets when you decide to publish.
+2. In `src/content/blog/posts.ts`, import `fullName` from `../site.ts` and add one record to the typed array. For example, to prepare the supplied deletion story for review, copy its approved source into the folder above and adapt this draft. Replace the sample paragraph with the complete approved text.
+
+```ts
+{
+  status: "draft",
+  slug: "two-requests-one-deletion",
+  title: "Two requests, one deletion",
+  excerpt: "The first DELETE returns 204. The retry returns 404. Did anything go wrong?",
+  author: fullName,
+  category: "FastAPI",
+  tags: ["HTTP"],
+  sections: [{
+    id: "retry",
+    heading: "The retry",
+    blocks: [{ type: "paragraph", text: "The task stays deleted after the retry." }]
+  }],
+  media: {
+    type: "image",
+    src: "deletion.png",
+    alt: "The first request deletes task 42 and returns 204. A retry finds no row and returns 404."
+  }
+}
+```
+
+3. Use a stable lowercase kebab-case slug and unique section IDs. The first tag appears beside the category. The filter names come from eligible posts. The section menu appears with two or more body sections. Paragraphs and quotes take text, lists take an items array, and code takes language and text. Use `takeaway` for an optional closing statement. Only add `linkedinUrl` after checking the actual HTTPS LinkedIn post. That link never replaces the canonical URL.
+4. For an ordered gallery, set media to `{ type: "gallery", images: [{ src, alt }, { src, alt }] }` with at least two distinct images in reading order. For PDF use `{ type: "pdf", src, title, summary }`. Supply an equivalent HTML text summary. The build counts and renders pages in order. An optional `preview: { src, alt }` replaces the first render. The index uses page one. Multi-page articles automatically show previous and next arrows in the preview and expanded view. Keep the original PDF for opening and downloading. No additional artwork or manual page list is required.
+5. Run `npm run blog:review -- --drafts` and open http://127.0.0.1:4213/blog/ for your own entries, including unpublished work. The separate reference preview uses `npm run blog:review` on 4211 and `npm run blog:review -- --gallery` on 4212. These commands need the sibling media only for the reference examples. They use fresh local temporary builds. Stop the server with Ctrl+C. Never publish a review folder.
+6. Once approved, set status to `published` and enter the verified `publishedAt` in ISO format with a time and explicit offset or Z. Use `updatedAt` only for a later genuine edit. Rebuild after any scheduled time. Eligible articles sort newest first, then by slug. Reading time rounds up at 180 words per minute including headings, blocks, takeaway and PDF summary, plus 20 seconds per poster or slide.
+7. Run `npm run build`, `npm run test:seo` and `npm run preview`. Inspect the clean article URL and reload it. Check the text, poster detail, keyboard flow, social preview, sitemap and links. Restart `npm run dev` after editing entries or source media. The npm hooks regenerate the manifest and responsive assets. Keep `.blog-cache` and `public/blog-media` reserved for generated output. Use the npm scripts so the preparation and empty-route cleanup both run.
+
+See [local blog verification](BLOG_REVIEW.md) for evidence and remaining release checks.
+
 ## Site identity and Home
 
 In `src/content/site.ts` edit the shared identity. These are the current approved values.

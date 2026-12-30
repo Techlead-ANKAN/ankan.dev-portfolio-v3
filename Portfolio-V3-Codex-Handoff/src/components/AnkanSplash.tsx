@@ -12,6 +12,7 @@ const advances: Record<string, string> = {
 // Only this decorative element changes before React attaches. Fail open if
 // storage is blocked, including browsers that allow reads but reject writes.
 const startSplash = `(() => {
+  if (location.pathname.startsWith("/blog/")) return;
   const layer = document.currentScript.parentElement;
   const key = "ankan-splash-v1-played";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");

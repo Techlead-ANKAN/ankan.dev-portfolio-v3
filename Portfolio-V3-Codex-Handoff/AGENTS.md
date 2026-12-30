@@ -11,6 +11,8 @@ Ankan Maity’s public portfolio presents his Python backend work. Read [the han
 
 ## Required responsive review from 2B.1 onward
 
+Treat larger screens as extra layout capacity. Bound type, gaps and media independently by purpose on every new page or content edit. Measure the usable CSS viewport at normal zoom and check what readers can see before scrolling. Preserve approved phone compositions with before/after comparisons. For blog edits, follow the [editorial layout checks](docs/DESIGN.md#editorial-layout-checks) and verify real entries alongside isolated fixtures.
+
 Before implementing **any** future section or case study, read and apply [the responsive rules](docs/DESIGN.md#responsive-rules) and [the review gate](docs/ACCEPTANCE.md#responsive-review-gate). Keep the milestone order 2B → 2B.1 → 2C. Wait for explicit owner approval between milestones.
 
 - Calibrate phone, tablet, laptop, short desktop and monitor separately at normal zoom. Use bounded type, media and gaps, the actual usable height and safe areas. Preserve working compositions, contrast, readable labels, touch targets, keyboard focus, scroll and fragment access. No global scaling or clipping to fit. Record measurements and owner rationale for deviations.
