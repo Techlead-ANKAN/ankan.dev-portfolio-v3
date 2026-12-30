@@ -4,7 +4,8 @@ import { fullName } from "../site.ts";
 export const posts: Entry[] = [
   // POST: LI-001
   {
-    status: "draft",
+    status: "published",
+    publishedAt: "2026-12-26T09:30:00+05:30",
 
     slug: "why-a-pending-task-had-a-completion-timestamp",
 
@@ -133,7 +134,8 @@ export const posts: Entry[] = [
 
   // POST: LI-002
   {
-    status: "draft",
+    status: "published",
+    publishedAt: "2026-12-26T16:30:00+05:30",
 
     slug: "why-did-renaming-a-task-erase-its-due-date",
 
@@ -292,7 +294,7 @@ export const posts: Entry[] = [
   // POST: LI-003
   {
     status: "published",
-    publishedAt: "2026-12-26T00:00:00+05:30",
+    publishedAt: "2026-12-26T21:30:00+05:30",
 
     slug: "valid-jwt-access-denied",
     title: "Valid JWT, access denied?",
@@ -414,8 +416,8 @@ export const posts: Entry[] = [
 
   // POST: LI-004
   {
-  status: "draft",
-  publishedAt: "2026-12-27T00:00:00+05:30",
+  status: "published",
+  publishedAt: "2026-12-27T09:30:00+05:30",
 
   slug: "how-failed-logins-reveal-existing-accounts",
   title: "How failed logins can reveal which accounts exist",
