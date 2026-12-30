@@ -74,3 +74,11 @@ For release, review indexability, private data exclusion, media rights, link acc
 - [ ] Check the 20-second loop. The single letter fails validation. No write or storage signal fires until the corrected name passes validation. The successful response arrives before the React update.
 - [ ] Verify SVG and mobile markers, stage text separation, 44px controls, keyboard and touch, pause across hiding and scrolling, replay, reduced motion and no-script text. Verify concurrent employer previews and independent project playback.
 - [ ] Compare the [4A measurements](SKILLS_REVIEW.md) and screenshots at normal and 200% zoom. On short phones check the last row and form after scrolling above the ruler.
+
+## Developer Stack regression gate
+
+Use the [SCROLL-01 review](SCROLL_REVIEW.md) for measurements and local recordings. After changing sections, motion, sticky spacing or media layout, build the export and run `npm run test:e2e -- --workers=1 scroll.spec.ts navigation.spec.ts` with port 4173 free, then the full suite.
+
+- Check the five adjacent transitions in both directions. Verify the moving marker, interruption, long-section end clearance, no scroll tail and untransformed resting sections. Test short Home at 320 × 568 and WebKit desktop at an exact half-screen offset.
+- Exercise native wheel, drag, touch, keyboard focus, zoom, orientation, reduced motion and live resizing. Verify direct anchors and history without intermediate entries. Check the project dialog during a transition and edit the Contact fields without scroll interference.
+- Keep study, blog and PDF navigation independent. Test empty and extended data in an isolated build. Compare actual frame intervals, layout stability, payload sizes and screenshots at the primary sizes. Retain the physical-device and owner review gate.

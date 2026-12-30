@@ -84,6 +84,7 @@
 }
 
 .marker {
+  translate: var(--offset, 0px) 0;
   position: absolute;
   inset-block-start: calc(50% - var(--label-offset) - var(--rail-top));
   inline-size: var(--pin);
@@ -151,34 +152,34 @@
 
 /* The phone Contact artwork uses a compact entry into the same six links. */
 @media (width < 48rem) {
-  .track:has(.toggle[aria-expanded="false"]) {
+  .ruler:not([data-tracking]) .track:has(.toggle[aria-expanded="false"]) {
     --label-offset: 45px;
     --stem: 29px;
     min-inline-size: 0;
   }
 
-  .track:has(.toggle[aria-expanded="false"]) .items {
+  .ruler:not([data-tracking]) .track:has(.toggle[aria-expanded="false"]) .items {
     margin: 0;
     font-size: clamp(1rem, 4.3vw, 1.125rem);
   }
 
-  .track:has(.toggle[aria-expanded="false"]) li:not(:has([aria-current])) {
+  .ruler:not([data-tracking]) .track:has(.toggle[aria-expanded="false"]) li:not(:has([aria-current])) {
     display: none;
   }
 
-  .track:has(.toggle[aria-expanded="false"]) .items li {
+  .ruler:not([data-tracking]) .track:has(.toggle[aria-expanded="false"]) .items li {
     margin: 0;
   }
 
-  .track:has(.toggle[aria-expanded="false"]) a {
+  .ruler:not([data-tracking]) .track:has(.toggle[aria-expanded="false"]) a {
     position: static;
   }
 
-  .track:has(.toggle[aria-expanded="false"]) .marker {
+  .ruler:not([data-tracking]) .track:has(.toggle[aria-expanded="false"]) .marker {
     right: 3.5%;
   }
 
-  .toggle[aria-expanded="false"] {
+  .ruler:not([data-tracking]) .toggle[aria-expanded="false"] {
     display: flex;
     align-items: center;
     gap: 0.85em;
@@ -202,7 +203,7 @@
 }
 
 @media (width < 19rem) {
-  .track:has(.toggle[aria-expanded="false"]) .items, .toggle[aria-expanded="false"] {
+  .ruler:not([data-tracking]) .track:has(.toggle[aria-expanded="false"]) .items, .toggle[aria-expanded="false"] {
     font-size: min(1rem, 4.8vw);
   }
 }
@@ -215,7 +216,7 @@
     --stem: 26px;
   }
 
-  .track:has(.toggle[aria-expanded="false"]) {
+  .ruler:not([data-tracking]) .track:has(.toggle[aria-expanded="false"]) {
     --label-offset: 30px;
     --stem: 24px;
   }

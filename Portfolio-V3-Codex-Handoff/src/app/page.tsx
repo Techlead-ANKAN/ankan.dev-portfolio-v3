@@ -1,3 +1,4 @@
+import "./stack.css";
 import { pageMetadata, structuredData } from "../content/seo";
 import { Container } from "../components/Container";
 import { sections } from "../components/sections";

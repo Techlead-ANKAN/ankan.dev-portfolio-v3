@@ -17,6 +17,10 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | `/experience/[slug]/` | Static case study with an Experience marker and native return to /#experience |
 | `/projects/[slug]/` | Static project study. In 3B only `/projects/inventory-api/` is public. |
 
+## Developer Stack navigation
+
+The [SCROLL-01 architecture](SCROLL_ARCHITECTURE.md) describes the index-only enhancement. Keep native section boxes as measurement and fragment targets. Only their compositions move across an adjacent boundary. The ruler reads their positions and interpolates the pin. A passive wheel observer can finish deliberate desktop gestures. Keyboard focus, long content, reduced motion, modal isolation and native history take precedence. Study and blog routes stay outside the stack.
+
 ## Application files and planned extensions
 
 | Path | Responsibility |
@@ -27,7 +31,8 @@ Render arrays with stable keys and flexible spacing. Derive section order and ru
 | `src/app/projects/[slug]/page.tsx` | Use `staticStudyParams(projects)` from generateStaticParams and render the matching public study |
 | `src/app/experience/[slug]/page.tsx` | Use the same export adapter with `experiences` |
 | `src/components/sections/` | Home, About, Experience, SelectedWork, Skills, Contact and generic text section |
-| `src/components/SectionRuler.tsx` | Marker, anchor links, accessible focus and browser history |
+| `src/components/SectionRuler.tsx` | Marker, anchor links, accessible focus, browser history and index scroll measurements |
+| `src/components/developerStack.ts`, `src/components/scrollAssist.ts`, `src/app/stack.css` | Temporary two-section paint, passive gesture completion and edge graphics |
 | `src/components/PreviewPlayer.tsx` | Shared playback state, pause, poster, blocked autoplay, reduced motion and optional replay |
 | `src/components/ProjectSelector.tsx` | Keyboard tabs, selected content, optional public links and text-only summaries |
 | `src/components/usePageSearch.ts` | Stable server snapshot and browser query updates for the selector, section CTA and ruler |

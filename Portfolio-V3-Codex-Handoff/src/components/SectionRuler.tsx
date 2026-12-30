@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { contact } from "../content/contact";
 import { site } from "../content/site";
+import { developerStack } from "./developerStack";
+import { scrollAssist } from "./scrollAssist";
 import styles from "./SectionRuler.module.css";
 
 function Scale() {
@@ -32,36 +34,89 @@ function useSections(initialIds: string[], fixed?: string) {
     if (fixed) return;
     const main = document.getElementById("main")!;
     let sections: HTMLElement[] = [];
+    const stack = developerStack(main);
+    const assist = scrollAssist();
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    let reading = false;
+    let previousY = scrollY;
     let frame = 0;
+    const navElement = ruler.current;
+
+    function release(nav: HTMLElement) {
+      stack.clear();
+      if (!nav.hasAttribute("data-tracking")) return;
+      nav.removeAttribute("data-tracking");
+      nav.querySelectorAll("li a").forEach(link => {
+        if (link instanceof HTMLElement) link.style.removeProperty("--offset");
+      });
+    }
 
     // Read geometry once per frame. Native fragment navigation and history
     // restoration feed the same measurement as touch, wheel and keyboard scrolling.
     function measure() {
       frame = 0;
-      if (!sections.length) return;
-      // On short screens keep the ruler in Home's reserved space until it
-      // reaches the bottom edge. The rest of the page uses native sticky positioning.
-      const overflow = sections[0].getBoundingClientRect().bottom - innerHeight;
-      if (ruler.current) {
-        ruler.current.style.translate = overflow > 0 ? `0 ${overflow}px` : "";
-      }
-      const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
-      const current = atEnd ? sections.at(-1) :
-        sections.findLast(section => section.getBoundingClientRect().top <= innerHeight * 0.4);
-      setActive((current ?? sections[0]).id);
+      const nav = ruler.current;
+      if (!nav) return;
+      if (!sections.length) return release(nav);
+      const height = innerHeight;
+      const rail = nav.getBoundingClientRect().height;
+      const bounds = sections.map(section => section.getBoundingClientRect());
+      const overflow = bounds[0].bottom - height;
+      const end = scrollY > 0 && scrollY + height >= document.documentElement.scrollHeight - 1;
+      const current = end ? sections.length - 1 : bounds.findLastIndex(box => box.top <= height * 0.4);
+      const next = bounds.findIndex(box => box.top > 1);
+      const back = next - 1;
+      const span = next > 0 ? Math.min(height, bounds[next].top - bounds[back].top) : 0;
+      const travel = next > 0 ? span - bounds[next].top : 0;
+      const width = document.documentElement.clientWidth;
+
+      const tracking = travel > 1 && !end && !nav.inert && !reading &&
+        !stack.reduced.matches && site.motion.enabled;
+      const progress = span ? travel / span : 0;
+      const index = Math.max(0, current);
+      const links = nav.querySelectorAll<HTMLAnchorElement>("li a");
+      const centers = tracking ? Array.from(links, link => {
+        const rect = link.getBoundingClientRect();
+        return rect.left + rect.width / 2;
+      }) : [];
+
+      // Moving the sticky inset keeps short Home's original clear space.
+      // A translated last child would artificially extend the scroll range.
+      nav.style.bottom = overflow > 0 ? `-${overflow}px` : "";
+      setActive(sections[index].id);
+      if (tracking && centers.length === sections.length) {
+        const target = centers[back] + (centers[next] - centers[back]) * progress;
+        if (!nav.hasAttribute("data-tracking")) {
+          nav.querySelector("[aria-current] span")?.getAnimations().forEach(a => a.cancel());
+          nav.dataset.tracking = "";
+          // The collapsed phone Contact ruler just revealed its other anchors.
+          if (centers.includes(0)) schedule();
+        }
+        // Both positions must be correct during React's aria-current handoff.
+        links[back].style.setProperty("--offset", target - centers[back] + "px");
+        links[next].style.setProperty("--offset", target - centers[next] + "px");
+        stack.paint(sections[back], sections[next], progress, travel,
+          -bounds[back].top - travel, rail, width, bounds[next].height);
+      } else release(nav);
     }
 
     function schedule() {
       if (!frame) frame = requestAnimationFrame(measure);
     }
 
-    const sizes = new ResizeObserver(schedule);
+    function refresh() {
+      assist.cancel();
+      schedule();
+    }
+    const sizes = new ResizeObserver(refresh);
     function discover() {
       sections = Array.from(main.querySelectorAll<HTMLElement>("section[id]"))
         .filter(section => site.navigation.some(item => item.id === section.id));
       const next = sections.map(section => section.id);
       setIds(previous => next.join(" ") === previous.join(" ") ? previous : next);
       sizes.disconnect();
+      if (navElement) sizes.observe(navElement);
       sections.forEach(section => sizes.observe(section));
       schedule();
     }
@@ -75,6 +130,8 @@ function useSections(initialIds: string[], fixed?: string) {
           Array.from(record.removedNodes).some(containsSection))) discover();
     });
     changes.observe(main, { childList: true, subtree: true });
+    const modal = new MutationObserver(refresh);
+    if (ruler.current) modal.observe(ruler.current, { attributes: true, attributeFilter: ["inert"] });
     discover();
     // A reload during the splash can leave WebKit at the top even though
     // the address still names a section. Preserve native history restoration
@@ -92,20 +149,55 @@ function useSections(initialIds: string[], fixed?: string) {
     }
     if (document.readyState === "complete") restoreFragment();
     else window.addEventListener("load", restoreFragment, { once: true });
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    window.addEventListener("hashchange", schedule);
-    window.addEventListener("pageshow", schedule);
+    window.addEventListener("scroll", () => {
+      previousY = scrollY;
+      schedule();
+    }, { passive: true, signal });
+    for (const type of ["resize", "hashchange", "popstate", "pageshow", "pagehide", "pointerdown", "touchstart"]) {
+      window.addEventListener(type, refresh, { passive: true, signal });
+    }
+    stack.reduced.addEventListener("change", refresh, { signal });
+    stack.wide.addEventListener("change", refresh, { signal });
+    document.addEventListener("visibilitychange", refresh, { signal });
+    window.addEventListener("touchstart", () => { reading = false; }, { passive: true, signal });
+    window.addEventListener("wheel", event => {
+      reading = event.target instanceof Element && event.target.closest("input,textarea,select,[contenteditable]") !== null;
+      if (site.motion.enabled && stack.wide.matches && !stack.reduced.matches && !ruler.current?.inert) {
+        assist.wheel(event, previousY);
+      }
+    }, { passive: true, signal });
+    // Let the browser reveal focused controls at their real document positions.
+    window.addEventListener("keydown", event => {
+      assist.cancel();
+      if (event.key === "Tab") {
+        reading = true;
+        stack.clear();
+      } else if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "End", "Home"].includes(event.key) &&
+          !(event.target instanceof Element && event.target.closest("input,textarea,select,[contenteditable]"))) {
+        reading = false;
+      }
+      schedule();
+    }, { signal });
+    window.addEventListener("focusin", event => {
+      if (event.target instanceof Element && event.target.matches("input,textarea,select,[contenteditable]")) {
+        reading = true;
+        stack.clear();
+      }
+      refresh();
+    }, { signal });
     return () => {
+      listeners.abort();
+      assist.cancel();
+      if (navElement) {
+        release(navElement);
+        navElement.style.bottom = "";
+      }
+      modal.disconnect();
       changes.disconnect();
       sizes.disconnect();
       cancelAnimationFrame(frame);
       cancelAnimationFrame(restoreFrame);
       window.removeEventListener("load", restoreFragment);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      window.removeEventListener("hashchange", schedule);
-      window.removeEventListener("pageshow", schedule);
     };
   }, [fixed]);
 
@@ -150,7 +242,7 @@ export function SectionRuler({ initialIds }: { initialIds: string[] }) {
     if (box.left < 0) nav.scrollBy(box.left - 8, 0);
     if (box.right > nav.clientWidth) nav.scrollBy(box.right - nav.clientWidth + 8, 0);
 
-    if (!from?.isConnected || from === link || !site.motion.enabled ||
+    if (nav.hasAttribute("data-tracking") || !from?.isConnected || from === link || !site.motion.enabled ||
         matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const start = from.getBoundingClientRect();
     const end = link.getBoundingClientRect();

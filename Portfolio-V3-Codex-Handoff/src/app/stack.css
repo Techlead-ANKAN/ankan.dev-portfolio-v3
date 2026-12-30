@@ -1,0 +1,93 @@
+/* A moving descendant must never anchor the scrollport. In WebKit that
+   feedback can otherwise move the viewport as the back sheet lifts. */
+@media (min-width: 64rem) and (min-height: 32rem) and (prefers-reduced-motion: no-preference) {
+  #main:has(#home) section[id] {
+    overflow-anchor: none;
+  }
+}
+
+/* Temporary paint only. Section boxes and fragment targets stay in normal flow. */
+#main[data-stack] {
+  isolation: isolate;
+  overflow: clip;
+}
+
+#main[data-stack]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, var(--accent) 0 1px, transparent 1px 18px) 2.25% 0 / 6px 100% no-repeat,
+    repeating-linear-gradient(0deg, var(--accent) 0 1px, transparent 1px 18px) 97.75% 0 / 6px 100% no-repeat,
+    linear-gradient(90deg, transparent 2.2%, #ff571955 2.2% calc(2.2% + 1px), transparent 0 calc(97.8% - 1px), #ff571955 0 97.8%, transparent 0),
+    radial-gradient(#ffffff10 0.65px, transparent 1px) 0 0 / 16px 16px,
+    var(--ink);
+}
+
+[data-sheet] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-sheet] > div:first-child {
+  position: relative;
+  will-change: transform;
+  transform-origin: 50% var(--pivot, 0px);
+  transform: translate3d(0, var(--lift), 0) scale(var(--depth));
+  opacity: var(--shade, 1);
+}
+
+/* All six compositions have different maximum widths but share a center line. */
+[data-sheet] > div:first-child::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: 50%;
+  top: 0;
+  translate: -50% 0;
+  width: var(--paper-width);
+  height: 100%;
+  min-height: var(--usable-height);
+  border-radius: clamp(8px, 1vw, 20px) clamp(8px, 1vw, 20px) 0 0;
+  background: var(--paper);
+}
+
+[data-sheet="front"] > div:first-child::after {
+  --edge: clamp(5px, 0.85vw, 15px);
+  --cross: linear-gradient(#d95c24, #d95c24);
+  background:
+    var(--cross) 3.6% 19px / 9px 1px no-repeat,
+    var(--cross) calc(3.6% + 4px) 15px / 1px 9px no-repeat,
+    var(--cross) 96.4% 19px / 9px 1px no-repeat,
+    var(--cross) calc(96.4% - 4px) 15px / 1px 9px no-repeat,
+    var(--paper);
+  box-shadow:
+    0 calc(-1.45 * var(--edge)) 0 calc(-0.45 * var(--edge)) var(--accent),
+    0 calc(-2.9 * var(--edge)) 0 calc(-0.9 * var(--edge)) var(--line),
+    0 calc(-4.35 * var(--edge)) 0 calc(-1.35 * var(--edge)) var(--ink),
+    0 -1rem 2.5rem #0004;
+  transform-origin: top;
+  /* Keep the projected edge shallow, including on unusually tall entries. */
+  transform: perspective(max(100vh, var(--sheet-height))) rotateX(var(--pitch));
+}
+
+[data-sheet="front"]::after {
+  content: attr(data-station) / "";
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, calc(var(--lift) - 100% - clamp(10px, 1.65vw, 30px)));
+  opacity: var(--guide);
+  padding: 0.55em 1em 0.7em 2.2em;
+  border-radius: var(--radius) var(--radius) 0 0;
+  font: clamp(0.6875rem, 0.78vw, 1rem) / 1.3 var(--font-label);
+  letter-spacing: 0.06em;
+  white-space: pre;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: linear-gradient(var(--accent), var(--accent)) 1em 46% / 0.55em 0.55em no-repeat, var(--ink);
+}
